@@ -17,18 +17,18 @@ Each run folder lists its tables in `tables/results_index.csv`.
 
 | # | Claim | Value | Run | Paper |
 |---|---|---|---|---|
-| 0.1 | The data split is chronological. | 80% training, 20% test, 600-row gap | S1 `split_and_folds` | 3.2 |
-| 0.2 | Model selection uses forward-chaining cross-validation. | 5 folds | S1 `split_and_folds` | 3.2 |
-| 0.3 | Cross-validation selects the feature configuration. | base+drift, 206 features | S1 `feature_config_selection` | 3.3 |
-| 0.4 | Stage 2 uses the features without the `dev` group. | 178 features | S2 `feature_set` | 3.4 |
-| 0.5 | The case base holds up to 100 cases per scenario. | 3,143 cases | S2 `case_base_size` | 3.4 |
-| 0.6 | A gap separates the case base from the test rows. | 120 rows | S2 `input_split` | 3.4 |
+| 0.1 | The data split is chronological. | 80% training, 20% test, 600-row gap | S1 `split_and_folds` | 3.3.1 |
+| 0.2 | Model selection uses forward-chaining cross-validation. | 5 folds | S1 `split_and_folds` | 3.3.1 |
+| 0.3 | Cross-validation selects the feature configuration. | base+drift, 206 features | S1 `feature_config_selection` | 4.1 |
+| 0.4 | Stage 2 uses the features without the `dev` group. | 178 features | S2 `feature_set` | 3.4.1, 4.2 |
+| 0.5 | The case base holds up to 100 cases per scenario. | 3,143 cases | S2 `case_base_size` | 4.2 |
+| 0.6 | A gap separates the case base from the test rows. | 120 rows | S2 `input_split` | 3.4.1 |
 
 ## Claim 1: Stage 1 detection
 
 | # | Claim | Value | Run | Paper |
 |---|---|---|---|---|
-| 1.1 | Logistic regression is the primary detector. | threshold θ = 14.866 (logit), 3-of-5 rule | S1 `primary_selection_rule`, `handoff` | 3.3, 4.1 |
+| 1.1 | Logistic regression is the primary detector. | threshold θ = 14.866 (logit), 3-of-5 rule | S1 `primary_selection_rule`, `handoff` | 3.3.4, 4.1 |
 | 1.2 | LR detects two of nine test events at the 1 FA/h budget. | 2/9 events, 0.04 FA/h | S1 `test_results`, `test_events` | 4.1 |
 | 1.3 | The median detection delay of LR is 193 s. | 193 s | S1 `test_events` | 4.1 |
 | 1.4 | A higher false-alarm budget detects more events. | 0.5 / 1 / 2 / 5 FA/h: 2 / 2 / 4 / 9 events | S3 `figure2_source_data` | 4.1, Figure 2a |
@@ -40,9 +40,9 @@ Each run folder lists its tables in `tables/results_index.csv`.
 
 | # | Claim | Value | Run | Paper |
 |---|---|---|---|---|
-| 2.1 | CBR-KNN reaches the same F1-macro as Random Forest. | 0.861 [0.792, 0.900] vs 0.852 | S2 `test_results`, `bootstrap_ci` | 4.2 |
-| 2.2 | The F1-macro difference between CBR-KNN and Random Forest is not significant. | 95% CI [−0.064, 0.054] | S2 `bootstrap_ci` | 4.2 |
-| 2.3 | The Revise score separates correct and wrong diagnoses better than the classifier confidence. | AUROC 0.957 vs 0.910 | S2 `revise` | 4.2 |
+| 2.1 | CBR-KNN reaches an F1-macro comparable to random forest (RF). | 0.861 [0.792, 0.900] vs 0.852 | S2 `test_results`, `bootstrap_ci` | 4.2 |
+| 2.2 | The F1-macro difference between CBR-KNN and RF is not significant. | 95% CI [−0.064, 0.054] | S2 `bootstrap_ci` | 4.2 |
+| 2.3 | The Revise score separates correct and wrong diagnoses better than RF with a Normal class. | AUROC 0.957 vs 0.910 | S2 `revise` | 4.2 |
 | 2.4 | Revise keeps most diagnoses, and almost all kept diagnoses are correct. | 87.2% kept, 99.9% of kept correct | S2 `revise`, `revise_tradeoff` | 4.2 |
 | 2.5 | Revise rejects most wrong diagnoses. | 98.2% rejected | S2 `revise` | 4.2 |
 | 2.6 | Revise labels most Normal test rows as Normal. | 84.5% | S2 `revise` | 4.2 |
@@ -53,10 +53,11 @@ Each run folder lists its tables in `tables/results_index.csv`.
 
 | # | Claim | Value | Run | Paper |
 |---|---|---|---|---|
-| 3.1 | Stage 1 forwards a small share of rows to Stage 2. | 0.58% of rows | S2 `e2e_summary` | 4.3 |
-| 3.2 | The pipeline latency per row is low. | 8.5 ms | S2 `e2e_compute` | 4.3 |
-| 3.3 | Revise labels alarmed attack rows of unseen behaviour as unknown or Normal (Protocol B). | 58.7% unknown, 41.3% Normal | S2 `e2e_baselines` | 4.3, Table 8 |
-| 3.4 | Revise reduces false-alarm rows that receive a scenario label. | 100% → 3.3% | S2 `e2e_false_alarms` | 4.3, Table 8 |
+| 3.1 | Stage 1 forwards a small share of rows to Stage 2. | 522 of 89,983 rows (0.58%) | S2 `e2e_compute` | 4.3 |
+| 3.2 | The median latency of both stages on an alarmed row is 8.5 ms (Stage 1: 5.3 ms, Stage 2: 3.1 ms). | 8.5 ms | S2 `e2e_compute` | 4.3 |
+| 3.3 | The Stage 1 filter reduces the batch diagnosis time of the test period. | 171.7 s → 1.0 s | S2 `e2e_compute` | 4.3 |
+| 3.4 | Revise labels alarmed attack rows of unseen behaviour as unknown or Normal (Protocol B). | 58.7% unknown, 41.3% Normal | S2 `e2e_baselines` | 4.3, Table 8 |
+| 3.5 | Revise reduces false-alarm rows that receive a scenario label. | 100% → 3.3% | S2 `e2e_false_alarms` | 4.3, Table 8 |
 
 ## Claim 4: Leakage ablation
 
