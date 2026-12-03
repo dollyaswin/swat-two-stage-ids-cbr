@@ -1,0 +1,3 @@
+,θ,test events detected,test events with margin ≥ 0,median event margin (logit),best event max score / θ
+xgb_hybrid,0.8078413009643555,0.0,0.0,-3.86389572894432,0.8771089315414429
+lr,14.866458134371442,2.0,2.0,-6.382474622077316,6.035609413111726

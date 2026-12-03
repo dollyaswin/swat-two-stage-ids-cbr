@@ -1,0 +1,37 @@
+event_id,scenario_id,attack_id,targets,attack_type,intent_met,fold,rows,lr detected,lgb_default detected,if detected,lr delay_s
+1,1,1,MV101,actuator manipulation,Yes,0,940,False,False,False,
+2,2,2,P102,actuator manipulation,Yes,1,443,True,True,False,0.0
+3,3,3,LIT101,sensor spoofing,Yes,4,383,False,False,False,
+4,4,4,MV504,actuator manipulation,No,2,390,False,False,False,
+5,5,5,AIT202,sensor spoofing,No,0,196,False,False,False,
+6,6,6,LIT301,sensor spoofing,Yes,1,429,True,False,False,0.0
+7,7,7,DPIT301,sensor spoofing,Yes,2,964,True,False,False,673.0
+8,8,8-9,FIT401,sensor spoofing,Yes,3,721,True,True,True,172.0
+9,8,8-9,FIT401,sensor spoofing,Yes,3,721,False,False,False,
+10,9,10,MV304,actuator manipulation,No,3,233,False,False,False,
+11,10,11,MV303,actuator manipulation,No,4,431,False,False,False,
+12,11,12,LIT301,sensor spoofing,Yes,4,276,False,False,False,
+13,12,13,MV303,actuator manipulation,Yes,0,717,False,False,False,
+14,13,14-15,AIT504,sensor spoofing,No,0,259,False,False,False,
+15,13,14-15,AIT504,sensor spoofing,No,0,395,False,False,False,
+16,14,16,MV101;LIT101,combined,Yes,1,721,False,False,False,
+17,15,17,UV401;AIT502;P501,combined,No,2,463,True,True,True,0.0
+18,16,18,DPIT301;MV302;P602,combined,Yes,3,697,True,False,False,0.0
+19,17,19,P203;P205,actuator manipulation,No,1,321,False,False,False,
+20,18,20,LIT401;P205,combined,Yes,4,612,False,False,False,
+21,19,21,P101;LIT301,combined,Yes,0,1445,True,False,False,7.0
+22,20,22,P302;LIT401,combined,Yes,1,1692,True,False,False,554.0
+23,21,23,P302,actuator manipulation,Yes,2,34208,True,False,True,2242.0
+24,22,24,P201;P203;P205,actuator manipulation,No,3,121,False,False,False,
+25,23,25,P101;MV101;LIT101,combined,Yes,2,1171,True,True,False,1127.0
+26,24,26,LIT401,sensor spoofing,Yes,1,367,False,False,False,
+27,25,27,LIT301,sensor spoofing,Yes,2,601,False,False,False,
+28,26,28,LIT101,sensor spoofing,Yes,3,444,True,False,False,55.0
+29,27,29,P101,actuator manipulation,No,4,101,True,False,False,56.0
+30,28,30,P101;P102,actuator manipulation,Yes,0,481,False,False,False,
+31,29,31,LIT101,sensor spoofing,Yes,4,540,False,False,False,
+32,30,32,P501;FIT502,combined,No,3,469,True,False,True,73.0
+33,31,33,AIT402;AIT502,sensor spoofing,No,0,281,True,False,True,40.0
+34,32,34,FIT401;AIT501,sensor spoofing,No,1,401,True,False,False,0.0
+35,33,35,FIT401,sensor spoofing,No,2,297,True,False,True,49.0
+36,34,36,LIT301,sensor spoofing,No,3,1690,False,False,False,

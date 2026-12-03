@@ -1,0 +1,9 @@
+item,value
+feature_set,stage1_primary
+weighting,mi
+size,100
+k,3
+vote,distance
+cv_f1_macro,0.8420429383704179
+cv_f1_macro_best_any_size,0.8420429383704179
+one_se,0.06174313397264591

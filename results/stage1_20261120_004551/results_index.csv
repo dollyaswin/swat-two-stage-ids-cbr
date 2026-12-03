@@ -1,0 +1,63 @@
+kind,name,caption,file,rows,exploratory
+table,run_info,Run information and library versions,tables/run_info.csv,16.0,False
+table,data_ledger,Data cleaning ledger (row and column counts after each step),tables/data_ledger.csv,10.0,False
+table,sensor_status,Status of the 51 SWaT sensors,tables/sensor_status.csv,51.0,False
+table,sampling_gaps,Time between consecutive rows (should be 1 s),tables/sampling_gaps.csv,2.0,False
+table,renamed_columns,Column names that had leading/trailing spaces,tables/renamed_columns.csv,8.0,False
+table,events_all,"All attack events in the data, linked to the SWaT attack list",tables/events_all.csv,36.0,False
+table,scenario_coverage,Events and attack rows per scenario in the data used,tables/scenario_coverage.csv,34.0,False
+table,attack_link_check,Check of the link between attack rows and the attack list,tables/attack_link_check.csv,4.0,False
+table,feature_groups,Number of features per group,tables/feature_groups.csv,7.0,False
+table,split_and_folds,"Train/test split at an event boundary (target position 359,936, used 359,936) and CV folds",tables/split_and_folds.csv,13.0,False
+table,leakage_audit,Leakage audit,tables/leakage_audit.csv,4.0,False
+table,single_feature_ap,Strongest single features on the training period (prevalence 0.1389),tables/single_feature_ap.csv,15.0,False
+table,shared_dataset,Shared dataset handed to Stage 2,tables/shared_dataset.csv,5.0,False
+table,feature_config_selection,"Feature configuration chosen by CV (LightGBM defaults, threshold rule 'conservative', budget 1.0/h) -> 'base+drift'",tables/feature_config_selection.csv,2.0,False
+table,optuna_trials_xgb,All Optuna trials for XGB (trial 0 = defaults),tables/optuna_trials_xgb.csv,30.0,False
+table,optuna_trials_lgb,All Optuna trials for LGB (trial 0 = defaults),tables/optuna_trials_lgb.csv,30.0,False
+table,lr_tuning,Logistic Regression: C chosen by CV -> 1.0,tables/lr_tuning.csv,4.0,False
+table,tuning_summary,Tuning summary,tables/tuning_summary.csv,2.0,False
+table,best_params,Selected hyper-parameters,tables/best_params.csv,14.0,False
+table,oof_model_selection,Out-of-fold results at the 1.0/h budget; primary model = Logistic Regression,tables/oof_model_selection.csv,8.0,False
+table,primary_selection_rule,Primary-model selection rule (fixed before the run),tables/primary_selection_rule.csv,8.0,False
+table,threshold_rules,Threshold per rule (OOF); the rule in CONFIG is marked 'used',tables/threshold_rules.csv,24.0,False
+table,test_results,"Test results at the OOF threshold (conservative, 1.0/h budget, 3-of-5 alarm rule); fit on 160,097 rows",tables/test_results.csv,8.0,False
+table,test_events,Per-event detection on the test period (all models) with the attack list,tables/test_events.csv,9.0,False
+table,event_recall_by_group,Event recall per attack type and per 'attacker intent met' (share of events detected),tables/event_recall_by_group.csv,5.0,False
+table,event_recall_vs_budget,Event recall on test at several false-alarm budgets (thresholds chosen on OOF),tables/event_recall_vs_budget.csv,32.0,False
+table,event_recall_vs_budget_testscan,Best achievable event recall per budget when the threshold is scanned on the test set,tables/event_recall_vs_budget_testscan.csv,32.0,True
+table,bootstrap_ci,"PR-AUC with 95% block-bootstrap CI (B=1000, block 600 rows) and paired difference to the primary model",tables/bootstrap_ci.csv,8.0,False
+table,tuning_gain,Effect of tuning on the test set (block bootstrap),tables/tuning_gain.csv,2.0,False
+table,paired_tests,Paired comparisons with the primary model,tables/paired_tests.csv,7.0,False
+figure,pr_curves,Precision-recall curves on the test period,figures/pr_curves.png,,False
+figure,confusion_matrix_primary,Row-level confusion matrix of the primary model,figures/confusion_matrix_primary.png,,False
+table,confusion_matrix_primary,Row-level confusion matrix of Logistic Regression,tables/confusion_matrix_primary.csv,2.0,False
+table,confusion_matrix_xgb_tuned,Row-level confusion matrix of XGBoost (tuned) (threshold 0.7756),tables/confusion_matrix_xgb_tuned.csv,2.0,False
+table,confusion_matrix_lgb_tuned,Row-level confusion matrix of LightGBM (tuned) (threshold 0.8837),tables/confusion_matrix_lgb_tuned.csv,2.0,False
+table,confusion_matrix_xgb_default,Row-level confusion matrix of XGBoost (default) (threshold 0.9878),tables/confusion_matrix_xgb_default.csv,2.0,False
+table,confusion_matrix_lgb_default,Row-level confusion matrix of LightGBM (default) (threshold 0.9346),tables/confusion_matrix_lgb_default.csv,2.0,False
+table,confusion_matrix_xgb_hybrid,Row-level confusion matrix of XGBoost hybrid (tuned + IF score) (threshold 0.8078),tables/confusion_matrix_xgb_hybrid.csv,2.0,False
+table,confusion_matrix_lgb_hybrid,Row-level confusion matrix of LightGBM hybrid (tuned + IF score) (threshold 0.9825),tables/confusion_matrix_lgb_hybrid.csv,2.0,False
+table,confusion_matrix_lr,Row-level confusion matrix of Logistic Regression (threshold 14.8665),tables/confusion_matrix_lr.csv,2.0,False
+table,confusion_matrix_if,Row-level confusion matrix of Isolation Forest (Normal only) (threshold 0.5508),tables/confusion_matrix_if.csv,2.0,False
+figure,confusion_matrices_all,Confusion matrices of every model on the test period (top: row level; bottom: alarm level),figures/confusion_matrices_all.png,,False
+table,confusion_matrices,"Confusion matrices of every model on the test period, row level and alarm level (each model at its own threshold)",tables/confusion_matrices.csv,16.0,False
+table,multiseed_runs,Test results per seed,tables/multiseed_runs.csv,30.0,False
+table,multiseed_summary,"Mean, std, min and max over seeds [42, 43, 44, 45, 46]",tables/multiseed_summary.csv,6.0,False
+table,streaming_feature_check,Streaming features vs batch features (float32 rounding expected),tables/streaming_feature_check.csv,4.0,False
+table,latency,"End-to-end latency per row (streaming features + model), 300 rows, 2 threads; SWaT delivers 1 row per second",tables/latency.csv,8.0,False
+table,strategy_c_folds,Strategy C folds (scenarios dealt round-robin per attack type; Normal blocks of 21600 s),tables/strategy_c_folds.csv,5.0,False
+table,strategy_c_summary,Strategy C: every scenario tested once as an unseen attack (operating thresholds of section 3.d),tables/strategy_c_summary.csv,3.0,False
+table,strategy_c_per_fold,Strategy C: PR-AUC and lift per fold,tables/strategy_c_per_fold.csv,15.0,False
+table,strategy_c_events,Strategy C: detection of every attack event when its scenario is unseen,tables/strategy_c_events.csv,36.0,False
+table,strategy_c_by_group,Strategy C: event recall per attack type and per 'attacker intent met',tables/strategy_c_by_group.csv,5.0,False
+table,shap_by_sensor,"Top sensors of Logistic Regression (SHAP on 5,000 test rows)",tables/shap_by_sensor.csv,20.0,False
+table,shap_by_feature,Top features (SHAP),tables/shap_by_feature.csv,20.0,False
+figure,shap_summary,SHAP summary of Logistic Regression,figures/shap_summary.png,,False
+table,shap_attacked_point_per_event,Attacked-point hit@k per test event (SHAP ranking of sensors of the primary model),tables/shap_attacked_point_per_event.csv,9.0,False
+table,shap_attacked_point_summary,Attacked-point hit@k vs random ranking (44 sensors used by the model),tables/shap_attacked_point_summary.csv,5.0,False
+table,permutation_importance,Permutation importance (circular shift) of the top 8 features of Logistic Regression,tables/permutation_importance.csv,8.0,False
+table,group_ablation,Feature-group ablation (refit without the group; same threshold),tables/group_ablation.csv,8.0,False
+table,handoff,Hand-off to Stage 2,tables/handoff.csv,9.0,False
+table,stage_times,Wall time and peak memory per stage,tables/stage_times.csv,22.0,False
+table,resources,Resource use of the run,tables/resources.csv,5.0,False

@@ -1,0 +1,10 @@
+item,value
+primary model,lr
+threshold,14.866458
+alarm rule,3-of-5
+false-alarm budget/h,1.0
+threshold rule,conservative
+feature configuration,base+drift
+training features,206
+features used by primary,206
+shared dataset fingerprint,7d6072905ffe0e58

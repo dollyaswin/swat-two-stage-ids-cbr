@@ -1,0 +1,32 @@
+{
+  "version": "stage3_v5",
+  "workdir_colab": "/content/drive/MyDrive/RSBP",
+  "stage1_dir": "stage1_20261120_004551",
+  "out_dir": "",
+  "models": [
+    "xgb_hybrid",
+    "lr"
+  ],
+  "shap_model": "xgb_hybrid",
+  "linear_model": "lr",
+  "rows_per_event": 600,
+  "train_normal_rows": 20000,
+  "score_check_rows": 5000,
+  "random_state": 42,
+  "stage2_dir": "stage2_20261130_143952",
+  "fig_a_models": {
+    "Logistic Regression": "LR (primary)",
+    "Isolation Forest (Normal only)": "IF",
+    "LightGBM (default)": "LightGBM (default)",
+    "XGBoost hybrid (tuned + IF score)": "XGBoost (hybrid)"
+  },
+  "fig_b_cbr": "CBR-KNN (tuned)",
+  "fig_b_ref": "Random Forest (tuned)",
+  "fig_b_cbr_label": "CBR-KNN",
+  "fig_b_ref_label": "RF (tuned)",
+  "fig_c_selected_quantile": 0.95,
+  "fig_size_in": [
+    7.2,
+    2.3
+  ]
+}

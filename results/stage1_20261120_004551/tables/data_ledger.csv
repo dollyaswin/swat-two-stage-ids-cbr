@@ -1,0 +1,11 @@
+step,value
+raw rows,1441719
+raw columns,53
+column names stripped,8
+duplicate column names coalesced,0
+identical duplicate timestamps removed,495000
+rows before attack_period_start removed,496800
+sensors removed as columns (empty),0
+rows removed by dropna,0
+rows used,449919
+sensors used,51

@@ -1,0 +1,8 @@
+comparison,events only primary,events only other,event-level p (exact),rows only primary correct,rows only other correct,row-level McNemar p (optimistic)
+Logistic Regression vs XGBoost (tuned),2,0,0.5,317,206,1.3846152109761182e-06
+Logistic Regression vs LightGBM (tuned),1,0,1.0,110,157,0.004782898442367545
+Logistic Regression vs XGBoost (default),2,0,0.5,317,206,1.3846152109761182e-06
+Logistic Regression vs LightGBM (default),1,0,1.0,127,158,0.07537586295509453
+Logistic Regression vs XGBoost hybrid (tuned + IF score),2,0,0.5,317,206,1.3846152109761182e-06
+Logistic Regression vs LightGBM hybrid (tuned + IF score),2,0,0.5,317,206,1.3846152109761182e-06
+Logistic Regression vs Isolation Forest (Normal only),1,2,1.0,216,152,0.0009966999586195986

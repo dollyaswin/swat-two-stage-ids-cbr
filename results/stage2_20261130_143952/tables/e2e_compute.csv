@@ -1,0 +1,9 @@
+item,value
+rows in Stage 1 test period,89983.0
+rows sent to the CBR,522.0
+share sent to the CBR (%),0.5801095762532923
+"CBR time if every row were diagnosed (s, batch)",171.6838934208336
+"CBR time with Stage 1 filter (s, batch)",0.9959547066187519
+"Stage 1 latency per row, median (ms)",5.344214999695396
+"Stage 2 latency per alarmed row, median (ms)",3.135264500087942
+"two-stage latency on an alarmed row, median (ms)",8.479479499783338

@@ -1,0 +1,18 @@
+item,value
+single-stage: fit rows (Normal thinned),111771
+single-stage: classes (incl. Normal),26
+single-stage: threshold window rows,89834
+single-stage: threshold window start,2015-12-31 12:51:42
+single-stage: threshold window events,4
+single-stage: threshold (1 - P(Normal)),0.9999929394558291
+single-stage: window false alarms/h,0.9068633063869742
+single-stage: window event recall,0.0
+"single-stage: fit time (s, both fits)",570.9137566670006
+Stage 1 explanation baseline,lr: linear contributions
+Stage 1 model reloaded: max |score difference| on alarmed rows,2.6645352591003757e-14
+k-of-n rule,3-of-5
+false-alarm budget/h,1.0
+recovery tolerance (s),60
+CBR rows diagnosed in 6.b,89983
+"CBR time in 6.b (s, batch)",170.23486312500063
+single-stage: budget met on the threshold window,True

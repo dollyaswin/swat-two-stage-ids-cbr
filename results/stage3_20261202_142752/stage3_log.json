@@ -1,0 +1,62 @@
+{
+  "timestamp": "20261202_142752",
+  "config": {
+    "version": "stage3_v5",
+    "workdir_colab": "/content/drive/MyDrive/RSBP",
+    "stage1_dir": "stage1_20261120_004551",
+    "out_dir": "",
+    "models": [
+      "xgb_hybrid",
+      "lr"
+    ],
+    "shap_model": "xgb_hybrid",
+    "linear_model": "lr",
+    "rows_per_event": 600,
+    "train_normal_rows": 20000,
+    "score_check_rows": 5000,
+    "random_state": 42,
+    "stage2_dir": "stage2_20261130_143952",
+    "fig_a_models": {
+      "Logistic Regression": "LR (primary)",
+      "Isolation Forest (Normal only)": "IF",
+      "LightGBM (default)": "LightGBM (default)",
+      "XGBoost hybrid (tuned + IF score)": "XGBoost (hybrid)"
+    },
+    "fig_b_cbr": "CBR-KNN (tuned)",
+    "fig_b_ref": "Random Forest (tuned)",
+    "fig_b_cbr_label": "CBR-KNN",
+    "fig_b_ref_label": "RF (tuned)",
+    "fig_c_selected_quantile": 0.95,
+    "fig_size_in": [
+      7.2,
+      2.3
+    ]
+  },
+  "workdir": "/content/drive/MyDrive/RSBP",
+  "stage1_dir": "/content/drive/MyDrive/RSBP/stage1_20261120_004551",
+  "stage2_dir": "/content/drive/MyDrive/RSBP/stage2_20261130_143952",
+  "stage1_run": "20261120_004551",
+  "shared_fingerprint": "7d6072905ffe0e58",
+  "versions": {
+    "python": "3.13.18",
+    "scikit-learn": "1.6.1",
+    "xgboost": "3.4.1",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6"
+  },
+  "tables": {
+    "versions": "Library versions (Stage 1 vs this run); models are loaded, so these should match",
+    "score_check": "Recomputed test scores vs Stage 1 test_predictions",
+    "event_score_margin": "Per test event: maximum score / \u03b8 and margin of the 3-of-5 rule (logit scale; < 0 = not detectable at \u03b8)",
+    "threshold_position": "Position of \u03b8 among Normal scores and event maxima: training (in-sample) vs test",
+    "shap_groups_xgb_hybrid": "TreeSHAP of xgb_hybrid per feature group (log-odds): mean contribution and share of |contribution|",
+    "linear_groups_lr": "Linear contributions of lr per feature group (logit): mean contribution and share of |contribution|",
+    "range_exceedance": "Share of test rows with a feature outside the training range, per group and model",
+    "Figure2_results": "figure (Figure2_results.png / .pdf, 300 dpi)",
+    "figure2b_recall_per_scenario": "Recall per scenario on the Stage 2 test rows (Figure 2b)",
+    "figure2_source_data": "Values plotted in Figure 2 (a\u2013c)",
+    "FigureS1_revise_ratios": "figure (FigureS1_revise_ratios.png / .pdf, 300 dpi)",
+    "figureS1_rejection": "Share of Stage 2 test rows rejected by Revise, by correctness of the vote",
+    "summary": "Summary per model"
+  }
+}

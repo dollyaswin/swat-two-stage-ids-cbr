@@ -1,0 +1,9 @@
+item,value
+best gradient-boosting candidate,LightGBM (default)
+OOF event recall (best boosting),0.16666666666666666
+best candidate overall,Logistic Regression
+OOF event recall (best overall),0.3333333333333333
+difference,0.16666666666666666
+preference margin δ,0.05
+primary model,Logistic Regression
+reason,best overall (difference > δ)

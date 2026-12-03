@@ -1,0 +1,6 @@
+item,features,groups
+stage1_primary,178,"diff, mean_long, mean_short, raw, std_long, std_short"
+stage1_train,178,"diff, mean_long, mean_short, raw, std_long, std_short"
+all,178,"diff, mean_long, mean_short, raw, std_long, std_short"
+no_raw,135,"diff, mean_long, mean_short, std_long, std_short"
+residual,80,"diff, std_long, std_short"

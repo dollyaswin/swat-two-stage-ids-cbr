@@ -1,0 +1,15 @@
+item,value
+shared dataset,/content/drive/MyDrive/RSBP/shared_dataset_attack_period
+fingerprint,7d6072905ffe0e58
+parquet checksum ok,True
+fingerprint ok,True
+fingerprint keys,listed
+rows,449919
+features,227
+sensors,51
+Stage 1 run,stage1_20261120_004551_attack_period_v9
+Stage 1 primary model,Logistic Regression
+Stage 1 threshold,14.866458134371442
+Stage 1 alarm rule,3-of-5
+Stage 1 feature configuration,base+drift
+hand-off fields filled from the run,none

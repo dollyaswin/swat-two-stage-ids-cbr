@@ -1,0 +1,4 @@
+split,rows,attack_rows,scenarios
+gap,600,0,0
+test,89983,4704,9
+train,359336,49917,25

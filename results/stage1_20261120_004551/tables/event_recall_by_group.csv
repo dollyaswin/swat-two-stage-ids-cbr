@@ -1,0 +1,6 @@
+grouping,group,events,XGBoost (tuned),LightGBM (tuned),XGBoost (default),LightGBM (default),XGBoost hybrid (tuned + IF score),LightGBM hybrid (tuned + IF score),Logistic Regression,Isolation Forest (Normal only)
+attack_type,actuator manipulation,2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+attack_type,combined,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+attack_type,sensor spoofing,6,0.0,0.16666666666666666,0.0,0.16666666666666666,0.0,0.0,0.3333333333333333,0.3333333333333333
+intent_met,No,6,0.0,0.16666666666666666,0.0,0.16666666666666666,0.0,0.0,0.3333333333333333,0.5
+intent_met,Yes,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0

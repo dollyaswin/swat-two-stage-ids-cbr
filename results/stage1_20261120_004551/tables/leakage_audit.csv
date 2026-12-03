@@ -1,0 +1,5 @@
+item,value
+suspicious feature names,[]
+causality test passed,True
+test rows identical to a train row,0.0
+"label conflicts (identical sensors, different label)",2

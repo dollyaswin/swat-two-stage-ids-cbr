@@ -1,0 +1,8 @@
+item,value
+Normal rows with an alarm,210
+alarm runs on Normal rows,5
+"reported as Normal operation, case base A (%)",38.57142857142858
+"reported as unknown, case base A (%)",44.285714285714285
+"wrongly given a scenario, case base A (%)",17.142857142857142
+"reported as Normal or unknown, case base B (%)",96.66666666666667
+most frequent wrong scenarios (A),32 (36)

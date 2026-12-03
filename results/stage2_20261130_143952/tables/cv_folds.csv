@@ -1,0 +1,4 @@
+fold,train rows,scenarios with training cases,validation rows,validation scenarios,validation scenarios scored (have training cases),validation rows used in search
+0,22968,25,13231,34,25,3540
+1,20973,14,13238,34,14,3544
+2,22994,25,13252,34,25,3555

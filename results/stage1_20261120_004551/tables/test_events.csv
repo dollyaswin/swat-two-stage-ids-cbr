@@ -1,0 +1,10 @@
+event_id,scenario_id,attack_id,targets,attack_type,intent_met,start,duration_s,xgb_tuned detected,lgb_tuned detected,xgb_default detected,lgb_default detected,xgb_hybrid detected,lgb_hybrid detected,lr detected,if detected,lr delay_s,lr max score
+28,26,28,LIT101,sensor spoofing,Yes,2016-01-01 14:21:12,444.0,False,False,False,False,False,False,False,False,,13.73405278150195
+29,27,29,P101,actuator manipulation,No,2016-01-01 17:12:40,101.0,False,False,False,False,False,False,False,False,,11.353262046380227
+30,28,30,P101;P102,actuator manipulation,Yes,2016-01-01 17:18:56,481.0,False,False,False,False,False,False,False,False,,6.297331944097125
+31,29,31,LIT101,sensor spoofing,Yes,2016-01-01 22:16:01,540.0,False,False,False,False,False,False,False,False,,1.9670294169893943
+32,30,32,P501;FIT502,combined,No,2016-01-02 11:17:02,469.0,False,False,False,False,False,False,False,True,,8.665171249172959
+33,31,33,AIT402;AIT502,sensor spoofing,No,2016-01-02 11:31:38,281.0,False,False,False,False,False,False,False,True,,0.632777561552228
+34,32,34,FIT401;AIT501,sensor spoofing,No,2016-01-02 11:43:48,401.0,False,False,False,False,False,False,True,False,332.0,17.112368994401123
+35,33,35,FIT401,sensor spoofing,No,2016-01-02 11:51:42,297.0,False,True,False,True,False,False,True,True,54.0,89.72813465544367
+36,34,36,LIT301,sensor spoofing,No,2016-01-02 13:13:02,1690.0,False,False,False,False,False,False,False,False,,-0.6196732084922378
