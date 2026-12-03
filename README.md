@@ -180,6 +180,10 @@ Each run folder has the same layout:
 | `figures/` | Figures at 300 dpi |
 | `models/` | Trained models (Stage 1 and Stage 2) |
 
+Model files larger than 50 MB are not part of this repository.
+GitHub does not accept files larger than 100 MB.
+The notebooks recreate these files when they run.
+
 Tables marked as exploratory use the test set for a choice.
 The paper does not report these tables as results.
 
