@@ -1,0 +1,25 @@
+item,value
+Stage 1 alarms rebuilt at its budget: rows differing from test_predictions,0
+single-stage: threshold source,"OOF on 4 Stage 1 CV folds, rule 'conservative'"
+single-stage: fit rows (Stage 1 sampling),160097
+single-stage: classes (incl. Normal),26
+single-stage: threshold (1 - P(Normal)),0.9999782915380522
+single-stage: OOF false alarms/h,0.31165862991403415
+single-stage: OOF event recall,0.1111111111111111
+single-stage: budget met (OOF),True
+"single-stage: fit time (s, folds + final)",924.3592378280009
+CBR only: threshold source,"OOF on 4 Stage 1 CV folds, rule 'conservative'"
+CBR only: threshold on -log(r_normal),0.19506386053040883
+CBR only: OOF false alarms/h,0.43632208187964777
+CBR only: OOF event recall,0.1111111111111111
+CBR only: budget met (OOF),True
+CBR only: OOF time (s),382.654918481001
+Stage 1 explanation baseline,lr: linear contributions
+Stage 1 model reloaded: max |score difference| on alarmed rows,2.6645352591003757e-14
+k-of-n rule,3-of-5
+false-alarm budget/h,1.0
+recovery tolerance (s),60
+CBR rows diagnosed in 6.b,89983
+"CBR time in 6.b (s, batch)",133.04422770100064
+threshold source of baselines 1 and 2,oof
+budgets compared,"1, 2, 5"

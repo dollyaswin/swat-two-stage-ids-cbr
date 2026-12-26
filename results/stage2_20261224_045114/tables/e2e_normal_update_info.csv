@@ -1,0 +1,12 @@
+item,value
+alarm runs (Stage 1),5
+alarm runs with an updated library,5
+alarm runs on the static library only (too few rows),0
+"library rows per run, median (runs updated)",300.0
+library rows that are attack rows (%; label used only here),36.733333333333334
+alarm runs whose library holds attack rows,3
+window (s),1800
+distance from any alarm (s),600
+max rows per window,300
+min rows per window,60
+"τ_N (A, B)","1.0445, 1.1717 (unchanged)"

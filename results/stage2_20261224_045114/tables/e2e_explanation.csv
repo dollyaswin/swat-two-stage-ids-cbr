@@ -1,0 +1,3 @@
+event_id,scenario_id,targets,first alarm,baseline,baseline rows,top-5 deviating sensors,hit@1,hit@3,hit@5
+34,32,AIT501;FIT401,2016-01-02 11:49:20,local (1800 s before alarm),1740,"FIT401, AIT503, P201, AIT203, AIT201",True,True,True
+35,33,FIT401,2016-01-02 11:52:36,local (1800 s before alarm),1629,"FIT504, FIT401, UV401, P501, FIT503",False,True,True

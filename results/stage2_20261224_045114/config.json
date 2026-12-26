@@ -1,0 +1,114 @@
+{
+  "version": "stage2_v9",
+  "random_state": 42,
+  "n_jobs": null,
+  "data_source": "attack_period",
+  "stage1_dir": "stage1_20261120_004551",
+  "expect_fingerprint": "",
+  "train_fraction": 0.8,
+  "gap_rows": 120,
+  "exclude_groups": [
+    "dev"
+  ],
+  "allow_leaky_gap": false,
+  "min_test_rows": 30,
+  "min_train_rows": 20,
+  "n_cv_splits": 3,
+  "cv_val_cap_per_scenario": 200,
+  "feature_sets": [
+    "stage1_primary",
+    "stage1_train",
+    "all",
+    "no_raw",
+    "residual"
+  ],
+  "weightings": [
+    "none",
+    "mi",
+    "relieff"
+  ],
+  "stage_a_case_base_size": 300,
+  "case_base_sizes": [
+    0,
+    1000,
+    300,
+    100
+  ],
+  "case_base_rule": "one_se",
+  "k_grid": [
+    3,
+    5,
+    7,
+    9
+  ],
+  "votes": [
+    "uniform",
+    "distance"
+  ],
+  "weight_rows": 4000,
+  "relieff_neighbors": 10,
+  "best_params_from": "",
+  "rf_n_estimators": 200,
+  "lgb_n_estimators": 200,
+  "ref_tuning": true,
+  "ref_tuning_trials": 20,
+  "ref_prune_margin": 0.1,
+  "boot_n": 1000,
+  "boot_block": 30,
+  "ci_level": 95,
+  "onset_seconds": 60,
+  "stable_run": 5,
+  "long_scenarios": [
+    21
+  ],
+  "precedent_k": [
+    1,
+    5
+  ],
+  "f1_subsets": {
+    "targets not in data": "auto",
+    "+ scenario 2 (P102: no clear signature, confused with 4)": [
+      2
+    ],
+    "+ scenarios 2, 20 (20 = same pump P302 as the next attack 21)": [
+      2,
+      20
+    ]
+  },
+  "normal_cases": 3000,
+  "confidence_neighbors": 50,
+  "accept_quantile": 0.95,
+  "normal_calib_rows": 20000,
+  "normal_eval_rows": 20000,
+  "lso_holdout": 8,
+  "lso_draws": 3,
+  "hit_k": [
+    1,
+    3,
+    5
+  ],
+  "local_baseline_s": 1800,
+  "explain_anchor_isolated": "scenario_start",
+  "local_baseline_gap_s": 60,
+  "local_baseline_min_rows": 60,
+  "explain_examples": 5,
+  "run_end_to_end": true,
+  "latency_rows": 300,
+  "e2e_baselines": true,
+  "e2e_cbr_only": true,
+  "e2e_calib_fraction": 0.25,
+  "e2e_normal_stride": 5,
+  "e2e_n_estimators": 200,
+  "e2e_threshold_source": "oof",
+  "e2e_budgets": [
+    1.0,
+    2.0,
+    5.0
+  ],
+  "normal_update": true,
+  "normal_update_window_s": 1800,
+  "normal_update_exclude_s": 600,
+  "normal_update_max_rows": 300,
+  "normal_update_min_rows": 60,
+  "workdir_colab": "/content/drive/MyDrive/RSBP"
+}

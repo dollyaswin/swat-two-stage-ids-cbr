@@ -1,0 +1,6 @@
+fold,used by Stage 1,train rows,validation rows,validation attack rows,validation events
+0,False,6452,75551,3031,5
+1,True,82003,33520,1916,5
+2,True,115523,41837,2276,4
+3,True,157360,71560,4070,4
+4,True,228920,129816,36468,5

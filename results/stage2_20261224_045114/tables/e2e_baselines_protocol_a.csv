@@ -1,0 +1,12 @@
+diagnoser,group,rows,diagnosed (%),scenario acc (diagnosed),component acc (diagnosed),stage acc (diagnosed),scenario acc (all rows),component acc (all rows)
+Pipeline: Stage 1 → CBR (Revise),proposed,128,53.90625,1.0,1.0,1.0,0.5390625,0.5390625
+Pipeline without Revise,proposed (variant),128,100.0,0.7890625,1.0,1.0,0.7890625,1.0
+3) Stage 1 → Random Forest (tuned),baseline,128,100.0,0.4609375,1.0,1.0,0.4609375,1.0
+3) Stage 1 → Logistic Regression (tuned),baseline,128,100.0,0.796875,0.9140625,1.0,0.796875,0.9140625
+3) Stage 1 → LightGBM (tuned),baseline,128,100.0,0.5390625,0.5390625,0.5390625,0.5390625,0.5390625
+3) Stage 1 → Nearest Centroid,baseline,128,100.0,0.5390625,0.6484375,1.0,0.5390625,0.6484375
+4) Stage 1 → top sensor of its explanation,baseline,128,100.0,,0.5390625,0.5390625,,0.5390625
+6) Stage 1 → random scenario,lower bound,128,100.0,0.03125,0.0859375,0.28125,0.03125,0.0859375
+6) Stage 1 → most frequent scenario (21),lower bound,128,100.0,0.0,0.0,0.0,0.0,0.0
+5) Oracle Stage 1 → CBR (Revise),upper bound,950,90.63157894736842,1.0,1.0,1.0,0.9063157894736842,0.9063157894736842
+5) Oracle Stage 1 → Random Forest (tuned),upper bound,950,100.0,0.9105263157894737,0.9947368421052631,1.0,0.9105263157894737,0.9947368421052631

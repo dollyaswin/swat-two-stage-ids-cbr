@@ -1,0 +1,10 @@
+event_id,scenario_id,attack_id,targets,attack type,rows,Stage 1 detected,Stage 1 delay (s),alarmed rows,A: scored rows,A: diagnosed (%),A: Normal (%),A: unknown (%),A: scenario acc (diagnosed),B: scenario in case base,B: component in case base,B: diagnosed (%),B: Normal (%),B: unknown (%),B: component acc (diagnosed),B: stage acc (diagnosed),B: majority diagnosis,B: majority same component,B: explanation hit@1 (first-alarm baseline),B: explanation hit@3 (first-alarm baseline),B: explanation hit@5 (first-alarm baseline)
+28,26,28,LIT101,sensor spoofing,444,False,,0,0,,,,,False,True,,,,,,,,,,
+29,27,29,P101,actuator manipulation,101,False,,0,0,,,,,False,True,,,,,,,,,,
+30,28,30,P101;P102,actuator manipulation,481,False,,0,0,,,,,False,True,,,,,,,,,,
+31,29,31,LIT101,sensor spoofing,540,False,,0,0,,,,,False,True,,,,,,,,,,
+32,30,32,FIT502;P501,combined,469,False,,0,0,,,,,False,True,,,,,,,,,,
+33,31,33,AIT402;AIT502,sensor spoofing,281,False,,0,0,,,,,False,True,,,,,,,,,,
+34,32,34,AIT501;FIT401,sensor spoofing,401,True,332.0,69,69,100.0,0.0,0.0,1.0,False,True,0.0,100.0,0.0,,,,,True,True,True
+35,33,35,FIT401,sensor spoofing,297,True,54.0,243,59,0.0,0.0,100.0,,False,True,0.0,24.691358024691358,75.30864197530865,,,,,False,True,True
+36,34,36,LIT301,sensor spoofing,1690,False,,0,0,,,,,False,True,,,,,,,,,,

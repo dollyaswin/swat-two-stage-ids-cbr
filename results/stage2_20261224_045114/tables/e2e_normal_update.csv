@@ -1,0 +1,5 @@
+case base,Stage 1 false-alarm rows: Normal (%),Stage 1 false-alarm rows: Normal or unknown (%),Stage 1 false-alarm rows: given a scenario (%),alarmed attack rows scored,alarmed attack rows: Normal (%),alarmed attack rows: unknown (%),alarmed attack rows: diagnosed (%),scenario acc (diagnosed),component acc (diagnosed),stage acc (diagnosed)
+A (known scenarios): static library,38.57142857142858,82.85714285714286,17.142857142857142,128.0,0.0,46.09375,53.90625,1.0,1.0,1.0
+A (known scenarios): updated library,39.523809523809526,82.85714285714286,17.142857142857142,128.0,0.0,46.09375,53.90625,1.0,1.0,1.0
+B (new attacks): static library,43.80952380952381,96.66666666666667,3.3333333333333335,312.0,41.34615384615385,58.65384615384615,0.0,,,
+B (new attacks): updated library,43.80952380952381,96.66666666666667,3.3333333333333335,312.0,47.43589743589743,52.56410256410257,0.0,,,
