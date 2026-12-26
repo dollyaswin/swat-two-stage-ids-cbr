@@ -1,0 +1,5 @@
+model,default config,tuned config,CV F1 default,CV F1 tuned,tuned fold 0,tuned fold 1,tuned fold 2,configurations evaluated,distinct models fitted per fold,pruned,tuning time (s),source,CV gain from tuning
+CBR-KNN,"stage1_primary, none, all cases, k=5, uniform","stage1_primary, mi, size 100, k=3, uniform",0.9308685784742939,1.0,1.0,1.0,1.0,152,19,0,,3.b,0.06913142152570606
+Random Forest,"stage1_primary, library defaults","stage1_primary, {""n_estimators"": 200, ""class_weight"": ""balanced_subsample""}",1.0,1.0,1.0,1.0,1.0,20,20,5,63.85158359800005,tuned in this run,0.0
+LightGBM,"stage1_primary, library defaults","stage1_train, {""n_estimators"": 200, ""class_weight"": ""balanced""}",0.9899829627736604,1.0,1.0,1.0,1.0,20,20,3,81.02461006599992,tuned in this run,0.01001703722633962
+Logistic Regression,"stage1_primary, library defaults","stage1_train, {""C"": 1.0, ""class_weight"": null}",0.9798465982605854,0.9831987876592865,0.9495963629778595,1.0,1.0,20,20,5,20.529144474000077,tuned in this run,0.0033521893987010776

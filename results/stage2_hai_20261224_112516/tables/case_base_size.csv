@@ -1,0 +1,5 @@
+cases per scenario (0 = all),best CV F1-macro,cases,"case base MB (float64, incl. Normal cases)"
+0,1.0,4854,16.084992
+100,1.0,2194,10.637312
+300,1.0,3448,13.205504
+1000,1.0,4354,15.060992

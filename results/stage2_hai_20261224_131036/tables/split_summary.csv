@@ -1,0 +1,7 @@
+item,value
+label level,loop
+split mode,by_attack
+classes,25
+classes with test rows,12
+classes with a reduced gap,0
+test rows,4325

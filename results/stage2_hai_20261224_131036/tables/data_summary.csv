@@ -1,0 +1,8 @@
+item,value
+attack rows,12030
+scenarios,25
+time-gap blocks,58
+blocks containing >1 class,0
+"Normal-operation cases (Stage 1 train period, HAI test files (attack recordings))",3000
+"Normal check rows (Stage 1 train period, HAI test files (attack recordings), not cases)",20000
+Normal evaluation rows (Stage 1 test period),20000

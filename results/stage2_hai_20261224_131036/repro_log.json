@@ -1,0 +1,8031 @@
+{
+  "execution_timestamp": "20261224_131036",
+  "config": {
+    "version": "stage2_hai_v3",
+    "dataset": "HAI 22.04",
+    "label_level": "loop",
+    "split_mode": "by_attack",
+    "long_attack_ids": [
+      "A310"
+    ],
+    "random_state": 42,
+    "n_jobs": null,
+    "data_source": "test_files",
+    "split_by": "rows",
+    "shared_dir": "",
+    "stage1_dir": "stage1_hai_20261223_045406",
+    "expect_fingerprint": "",
+    "train_fraction": 0.8,
+    "gap_rows": 120,
+    "exclude_groups": [
+      "dev"
+    ],
+    "allow_leaky_gap": false,
+    "min_test_rows": 30,
+    "min_train_rows": 20,
+    "n_cv_splits": 3,
+    "cv_val_cap_per_scenario": 200,
+    "feature_sets": [
+      "stage1_primary",
+      "stage1_train",
+      "all",
+      "no_raw",
+      "residual"
+    ],
+    "weightings": [
+      "none",
+      "mi",
+      "relieff"
+    ],
+    "stage_a_case_base_size": 300,
+    "case_base_sizes": [
+      0,
+      1000,
+      300,
+      100
+    ],
+    "case_base_rule": "one_se",
+    "k_grid": [
+      3,
+      5,
+      7,
+      9
+    ],
+    "votes": [
+      "uniform",
+      "distance"
+    ],
+    "weight_rows": 4000,
+    "relieff_neighbors": 10,
+    "best_params_from": "",
+    "rf_n_estimators": 200,
+    "lgb_n_estimators": 200,
+    "ref_tuning": true,
+    "ref_tuning_trials": 20,
+    "ref_prune_margin": 0.1,
+    "boot_n": 1000,
+    "boot_block": 30,
+    "ci_level": 95,
+    "noninferiority_margin": 0.1,
+    "onset_seconds": 60,
+    "stable_run": 5,
+    "precedent_k": [
+      1,
+      5
+    ],
+    "f1_subsets": {
+      "targets not in data": "auto"
+    },
+    "check_cbr_configs": {},
+    "normal_cases": 3000,
+    "confidence_neighbors": 50,
+    "accept_quantile": 0.95,
+    "normal_calib_rows": 20000,
+    "normal_eval_rows": 20000,
+    "lso_holdout": 8,
+    "lso_draws": 3,
+    "hit_k": [
+      1,
+      3,
+      5
+    ],
+    "local_baseline_s": 1800,
+    "local_baseline_gap_s": 60,
+    "local_baseline_min_rows": 60,
+    "explain_examples": 5,
+    "run_end_to_end": true,
+    "latency_rows": 300,
+    "e2e_baselines": false,
+    "e2e_cbr_only": true,
+    "e2e_calib_fraction": 0.25,
+    "e2e_normal_stride": 5,
+    "e2e_n_estimators": 200,
+    "e2e_threshold_source": "oof",
+    "e2e_budgets": [
+      1.0,
+      2.0,
+      5.0
+    ],
+    "normal_update": true,
+    "normal_update_window_s": 1800,
+    "normal_update_exclude_s": 600,
+    "normal_update_max_rows": 300,
+    "normal_update_min_rows": 60,
+    "workdir_colab": "/content/drive/MyDrive/RSBP"
+  },
+  "versions": {
+    "run": "20261224_131036",
+    "output folder": "/content/drive/MyDrive/RSBP/stage2_hai_20261224_131036",
+    "shared dataset": "/content/drive/MyDrive/RSBP/shared_dataset_hai_test_files",
+    "data source": "test_files / split by rows",
+    "random_state": 42,
+    "n_jobs": 2,
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0"
+  },
+  "input": {
+    "shared_dir": "/content/drive/MyDrive/RSBP/shared_dataset_hai_test_files",
+    "fingerprint": "5a5cae5450a9e33f",
+    "stage1_run": "stage1_hai_20261223_045406",
+    "attack_list_sha256": "57296911349e704d465a042a451662625019675f086f2d7f73c0c388f2faf8c9",
+    "stage1_handoff": {
+      "primary_model": "lgb_tuned",
+      "primary_kind": "lgb",
+      "threshold": 0.4772575474405384,
+      "score_scale": {
+        "lr": "logit (decision_function)",
+        "if": "-score_samples",
+        "boosting": "P(attack)"
+      },
+      "cv_folds_dropped": [],
+      "thresholds": {
+        "xgb_tuned": 0.4353552588820455,
+        "lgb_tuned": 0.4772575474405384,
+        "xgb_default": 0.23101430261223369,
+        "lgb_default": 0.46168075582113577,
+        "xgb_hybrid": 0.475294312238691,
+        "lgb_hybrid": 0.5034891442515004,
+        "lr": 38.55626277667387,
+        "if": 0.5191504682653204
+      },
+      "kofn": [
+        3,
+        5
+      ],
+      "fa_budget_per_hour": 1.0,
+      "threshold_rule": "conservative",
+      "feature_config": "base+drift",
+      "train_features": [
+        "P1_B2004",
+        "P1_B2016",
+        "P1_B3004",
+        "P1_B3005",
+        "P1_B4002",
+        "P1_B4005",
+        "P1_B400B",
+        "P1_B4022",
+        "P1_FCV01D",
+        "P1_FCV01Z",
+        "P1_FCV02D",
+        "P1_FCV02Z",
+        "P1_FCV03D",
+        "P1_FCV03Z",
+        "P1_FT01",
+        "P1_FT01Z",
+        "P1_FT02",
+        "P1_FT02Z",
+        "P1_FT03",
+        "P1_FT03Z",
+        "P1_LCV01D",
+        "P1_LCV01Z",
+        "P1_LIT01",
+        "P1_PCV01D",
+        "P1_PCV01Z",
+        "P1_PCV02D",
+        "P1_PCV02Z",
+        "P1_PIT01",
+        "P1_PIT02",
+        "P1_PP04",
+        "P1_PP04SP",
+        "P1_TIT01",
+        "P1_TIT02",
+        "P1_TIT03",
+        "P2_24Vdc",
+        "P2_ATSW_Lamp",
+        "P2_AutoGO",
+        "P2_AutoSD",
+        "P2_Emerg",
+        "P2_MASW",
+        "P2_MASW_Lamp",
+        "P2_ManualGO",
+        "P2_ManualSD",
+        "P2_OnOff",
+        "P2_SCO",
+        "P2_SCST",
+        "P2_SIT01",
+        "P2_VIBTR01",
+        "P2_VIBTR02",
+        "P2_VIBTR03",
+        "P2_VIBTR04",
+        "P2_VT01",
+        "P3_FIT01",
+        "P3_LCP01D",
+        "P3_LCV01D",
+        "P3_LIT01",
+        "P3_PIT01",
+        "P4_HT_FD",
+        "P4_HT_PO",
+        "P4_HT_PS",
+        "P4_LD",
+        "P4_ST_FD",
+        "P4_ST_GOV",
+        "P4_ST_LD",
+        "P4_ST_PO",
+        "P4_ST_PS",
+        "P4_ST_PT01",
+        "P4_ST_TT01",
+        "P1_B2004_mean_15s",
+        "P1_B2016_mean_15s",
+        "P1_B3004_mean_15s",
+        "P1_B3005_mean_15s",
+        "P1_B4002_mean_15s",
+        "P1_B4005_mean_15s",
+        "P1_B400B_mean_15s",
+        "P1_B4022_mean_15s",
+        "P1_FCV01D_mean_15s",
+        "P1_FCV01Z_mean_15s",
+        "P1_FCV02D_mean_15s",
+        "P1_FCV02Z_mean_15s",
+        "P1_FCV03D_mean_15s",
+        "P1_FCV03Z_mean_15s",
+        "P1_FT01_mean_15s",
+        "P1_FT01Z_mean_15s",
+        "P1_FT02_mean_15s",
+        "P1_FT02Z_mean_15s",
+        "P1_FT03_mean_15s",
+        "P1_FT03Z_mean_15s",
+        "P1_LCV01D_mean_15s",
+        "P1_LCV01Z_mean_15s",
+        "P1_LIT01_mean_15s",
+        "P1_PCV01D_mean_15s",
+        "P1_PCV01Z_mean_15s",
+        "P1_PCV02D_mean_15s",
+        "P1_PCV02Z_mean_15s",
+        "P1_PIT01_mean_15s",
+        "P1_PIT02_mean_15s",
+        "P1_PP04_mean_15s",
+        "P1_PP04SP_mean_15s",
+        "P1_TIT01_mean_15s",
+        "P1_TIT02_mean_15s",
+        "P1_TIT03_mean_15s",
+        "P2_24Vdc_mean_15s",
+        "P2_ATSW_Lamp_mean_15s",
+        "P2_AutoGO_mean_15s",
+        "P2_AutoSD_mean_15s",
+        "P2_Emerg_mean_15s",
+        "P2_MASW_mean_15s",
+        "P2_MASW_Lamp_mean_15s",
+        "P2_ManualGO_mean_15s",
+        "P2_ManualSD_mean_15s",
+        "P2_OnOff_mean_15s",
+        "P2_SCO_mean_15s",
+        "P2_SCST_mean_15s",
+        "P2_SIT01_mean_15s",
+        "P2_VIBTR01_mean_15s",
+        "P2_VIBTR02_mean_15s",
+        "P2_VIBTR03_mean_15s",
+        "P2_VIBTR04_mean_15s",
+        "P2_VT01_mean_15s",
+        "P3_FIT01_mean_15s",
+        "P3_LCP01D_mean_15s",
+        "P3_LCV01D_mean_15s",
+        "P3_LIT01_mean_15s",
+        "P3_PIT01_mean_15s",
+        "P4_HT_FD_mean_15s",
+        "P4_HT_PO_mean_15s",
+        "P4_HT_PS_mean_15s",
+        "P4_LD_mean_15s",
+        "P4_ST_FD_mean_15s",
+        "P4_ST_GOV_mean_15s",
+        "P4_ST_LD_mean_15s",
+        "P4_ST_PO_mean_15s",
+        "P4_ST_PS_mean_15s",
+        "P4_ST_PT01_mean_15s",
+        "P4_ST_TT01_mean_15s",
+        "P1_B2004_std_15s",
+        "P1_B2016_std_15s",
+        "P1_B3004_std_15s",
+        "P1_B3005_std_15s",
+        "P1_B4002_std_15s",
+        "P1_B4005_std_15s",
+        "P1_B400B_std_15s",
+        "P1_B4022_std_15s",
+        "P1_FCV01D_std_15s",
+        "P1_FCV01Z_std_15s",
+        "P1_FCV02D_std_15s",
+        "P1_FCV02Z_std_15s",
+        "P1_FCV03D_std_15s",
+        "P1_FCV03Z_std_15s",
+        "P1_FT01_std_15s",
+        "P1_FT01Z_std_15s",
+        "P1_FT02_std_15s",
+        "P1_FT02Z_std_15s",
+        "P1_FT03_std_15s",
+        "P1_FT03Z_std_15s",
+        "P1_LCV01D_std_15s",
+        "P1_LCV01Z_std_15s",
+        "P1_LIT01_std_15s",
+        "P1_PCV01D_std_15s",
+        "P1_PCV01Z_std_15s",
+        "P1_PCV02D_std_15s",
+        "P1_PCV02Z_std_15s",
+        "P1_PIT01_std_15s",
+        "P1_PIT02_std_15s",
+        "P1_PP04_std_15s",
+        "P1_PP04SP_std_15s",
+        "P1_TIT01_std_15s",
+        "P1_TIT02_std_15s",
+        "P1_TIT03_std_15s",
+        "P2_24Vdc_std_15s",
+        "P2_ATSW_Lamp_std_15s",
+        "P2_AutoGO_std_15s",
+        "P2_AutoSD_std_15s",
+        "P2_Emerg_std_15s",
+        "P2_MASW_std_15s",
+        "P2_MASW_Lamp_std_15s",
+        "P2_ManualGO_std_15s",
+        "P2_ManualSD_std_15s",
+        "P2_OnOff_std_15s",
+        "P2_SCO_std_15s",
+        "P2_SCST_std_15s",
+        "P2_SIT01_std_15s",
+        "P2_VIBTR01_std_15s",
+        "P2_VIBTR02_std_15s",
+        "P2_VIBTR03_std_15s",
+        "P2_VIBTR04_std_15s",
+        "P2_VT01_std_15s",
+        "P3_FIT01_std_15s",
+        "P3_LCP01D_std_15s",
+        "P3_LCV01D_std_15s",
+        "P3_LIT01_std_15s",
+        "P3_PIT01_std_15s",
+        "P4_HT_FD_std_15s",
+        "P4_HT_PO_std_15s",
+        "P4_HT_PS_std_15s",
+        "P4_LD_std_15s",
+        "P4_ST_FD_std_15s",
+        "P4_ST_GOV_std_15s",
+        "P4_ST_LD_std_15s",
+        "P4_ST_PO_std_15s",
+        "P4_ST_PS_std_15s",
+        "P4_ST_PT01_std_15s",
+        "P4_ST_TT01_std_15s",
+        "P1_LIT01_mean_120s",
+        "P1_TIT01_mean_120s",
+        "P1_TIT02_mean_120s",
+        "P1_TIT03_mean_120s",
+        "P3_LIT01_mean_120s",
+        "P4_ST_TT01_mean_120s",
+        "P1_LIT01_std_120s",
+        "P1_TIT01_std_120s",
+        "P1_TIT02_std_120s",
+        "P1_TIT03_std_120s",
+        "P3_LIT01_std_120s",
+        "P4_ST_TT01_std_120s",
+        "P1_B2004_diff_15s",
+        "P1_B2016_diff_15s",
+        "P1_B3004_diff_15s",
+        "P1_B3005_diff_15s",
+        "P1_B4002_diff_15s",
+        "P1_B4005_diff_15s",
+        "P1_B400B_diff_15s",
+        "P1_B4022_diff_15s",
+        "P1_FCV01D_diff_15s",
+        "P1_FCV01Z_diff_15s",
+        "P1_FCV02D_diff_15s",
+        "P1_FCV02Z_diff_15s",
+        "P1_FCV03D_diff_15s",
+        "P1_FCV03Z_diff_15s",
+        "P1_FT01_diff_15s",
+        "P1_FT01Z_diff_15s",
+        "P1_FT02_diff_15s",
+        "P1_FT02Z_diff_15s",
+        "P1_FT03_diff_15s",
+        "P1_FT03Z_diff_15s",
+        "P1_LCV01D_diff_15s",
+        "P1_LCV01Z_diff_15s",
+        "P1_LIT01_diff_15s",
+        "P1_PCV01D_diff_15s",
+        "P1_PCV01Z_diff_15s",
+        "P1_PCV02D_diff_15s",
+        "P1_PCV02Z_diff_15s",
+        "P1_PIT01_diff_15s",
+        "P1_PIT02_diff_15s",
+        "P1_PP04_diff_15s",
+        "P1_PP04SP_diff_15s",
+        "P1_TIT01_diff_15s",
+        "P1_TIT02_diff_15s",
+        "P1_TIT03_diff_15s",
+        "P2_24Vdc_diff_15s",
+        "P2_AutoSD_diff_15s",
+        "P2_SCO_diff_15s",
+        "P2_SCST_diff_15s",
+        "P2_SIT01_diff_15s",
+        "P2_VIBTR01_diff_15s",
+        "P2_VIBTR02_diff_15s",
+        "P2_VIBTR03_diff_15s",
+        "P2_VIBTR04_diff_15s",
+        "P2_VT01_diff_15s",
+        "P3_FIT01_diff_15s",
+        "P3_LCP01D_diff_15s",
+        "P3_LCV01D_diff_15s",
+        "P3_LIT01_diff_15s",
+        "P3_PIT01_diff_15s",
+        "P4_HT_FD_diff_15s",
+        "P4_HT_PO_diff_15s",
+        "P4_LD_diff_15s",
+        "P4_ST_FD_diff_15s",
+        "P4_ST_GOV_diff_15s",
+        "P4_ST_LD_diff_15s",
+        "P4_ST_PO_diff_15s",
+        "P4_ST_PT01_diff_15s",
+        "P4_ST_TT01_diff_15s",
+        "P1_B2004_dev_600s",
+        "P1_B2016_dev_600s",
+        "P1_B3004_dev_600s",
+        "P1_B3005_dev_600s",
+        "P1_B4002_dev_600s",
+        "P1_B4005_dev_600s",
+        "P1_B400B_dev_600s",
+        "P1_B4022_dev_600s",
+        "P1_FCV01D_dev_600s",
+        "P1_FCV01Z_dev_600s",
+        "P1_FCV02D_dev_600s",
+        "P1_FCV02Z_dev_600s",
+        "P1_FCV03D_dev_600s",
+        "P1_FCV03Z_dev_600s",
+        "P1_FT01_dev_600s",
+        "P1_FT01Z_dev_600s",
+        "P1_FT02_dev_600s",
+        "P1_FT02Z_dev_600s",
+        "P1_FT03_dev_600s",
+        "P1_FT03Z_dev_600s",
+        "P1_LCV01D_dev_600s",
+        "P1_LCV01Z_dev_600s",
+        "P1_LIT01_dev_600s",
+        "P1_PCV01D_dev_600s",
+        "P1_PCV01Z_dev_600s",
+        "P1_PCV02D_dev_600s",
+        "P1_PCV02Z_dev_600s",
+        "P1_PIT01_dev_600s",
+        "P1_PIT02_dev_600s",
+        "P1_PP04_dev_600s",
+        "P1_PP04SP_dev_600s",
+        "P1_TIT01_dev_600s",
+        "P1_TIT02_dev_600s",
+        "P1_TIT03_dev_600s",
+        "P2_24Vdc_dev_600s",
+        "P2_AutoSD_dev_600s",
+        "P2_SCO_dev_600s",
+        "P2_SCST_dev_600s",
+        "P2_SIT01_dev_600s",
+        "P2_VIBTR01_dev_600s",
+        "P2_VIBTR02_dev_600s",
+        "P2_VIBTR03_dev_600s",
+        "P2_VIBTR04_dev_600s",
+        "P2_VT01_dev_600s",
+        "P3_FIT01_dev_600s",
+        "P3_LCP01D_dev_600s",
+        "P3_LCV01D_dev_600s",
+        "P3_LIT01_dev_600s",
+        "P3_PIT01_dev_600s",
+        "P4_HT_FD_dev_600s",
+        "P4_HT_PO_dev_600s",
+        "P4_LD_dev_600s",
+        "P4_ST_FD_dev_600s",
+        "P4_ST_GOV_dev_600s",
+        "P4_ST_LD_dev_600s",
+        "P4_ST_PO_dev_600s",
+        "P4_ST_PT01_dev_600s",
+        "P4_ST_TT01_dev_600s"
+      ],
+      "selected_features_primary": [
+        "P1_LCV01D_std_15s",
+        "P1_PCV01D_std_15s",
+        "P2_SCO_std_15s",
+        "P1_TIT02_mean_120s",
+        "P1_PP04_dev_600s",
+        "P2_SCO_dev_600s",
+        "P1_PIT01",
+        "P1_B3004_dev_600s",
+        "P1_PCV02Z_dev_600s",
+        "P1_TIT03_mean_15s",
+        "P3_LCP01D_dev_600s",
+        "P1_PP04_mean_15s",
+        "P1_TIT02_dev_600s",
+        "P1_PIT01_dev_600s",
+        "P3_LIT01_mean_120s",
+        "P3_LIT01_mean_15s",
+        "P1_PCV02Z_mean_15s",
+        "P1_FCV02Z_mean_15s",
+        "P1_PIT02_mean_15s",
+        "P1_B4005_dev_600s",
+        "P2_SIT01_mean_15s",
+        "P1_TIT02",
+        "P4_ST_TT01_mean_120s",
+        "P1_B3004",
+        "P1_TIT01_mean_120s",
+        "P3_LCV01D_dev_600s",
+        "P1_FCV01D_std_15s",
+        "P1_LIT01_mean_120s",
+        "P4_ST_TT01_dev_600s",
+        "P3_LIT01_dev_600s",
+        "P2_SCO_mean_15s",
+        "P1_B4005",
+        "P1_B4022_mean_15s",
+        "P1_TIT03",
+        "P1_LIT01_std_120s",
+        "P4_ST_PS",
+        "P1_LIT01_std_15s",
+        "P1_LIT01_mean_15s",
+        "P1_TIT03_mean_120s",
+        "P1_TIT02_mean_15s",
+        "P1_TIT01",
+        "P3_FIT01_dev_600s",
+        "P1_FCV01Z_std_15s",
+        "P1_FCV03Z_dev_600s",
+        "P1_TIT03_dev_600s",
+        "P1_PP04SP",
+        "P1_FCV03Z_mean_15s",
+        "P1_TIT01_dev_600s",
+        "P1_B2004_mean_15s",
+        "P3_PIT01_dev_600s",
+        "P1_FCV03D_std_15s",
+        "P1_TIT02_std_120s",
+        "P1_LIT01",
+        "P1_LCV01Z_dev_600s",
+        "P1_PP04_std_15s",
+        "P1_PCV01Z_std_15s",
+        "P1_PCV01Z_dev_600s",
+        "P1_TIT03_std_120s",
+        "P4_ST_PT01_dev_600s",
+        "P1_FT01_std_15s",
+        "P2_AutoSD_dev_600s",
+        "P1_LCV01Z_mean_15s",
+        "P1_FCV02Z_dev_600s",
+        "P1_FT03_mean_15s",
+        "P1_FCV03D_mean_15s",
+        "P1_TIT01_mean_15s",
+        "P1_FCV02Z",
+        "P2_VIBTR04_std_15s",
+        "P1_FCV01D_dev_600s",
+        "P1_LCV01D_dev_600s",
+        "P4_ST_TT01_mean_15s",
+        "P1_LIT01_dev_600s",
+        "P2_VIBTR04_mean_15s",
+        "P1_PIT01_mean_15s",
+        "P2_AutoSD",
+        "P1_PCV01Z",
+        "P1_FT03Z_std_15s",
+        "P2_SIT01_std_15s",
+        "P1_PCV02D_dev_600s",
+        "P1_LCV01D_mean_15s",
+        "P2_VIBTR01_std_15s",
+        "P1_B4005_diff_15s",
+        "P3_LIT01",
+        "P1_FCV01D_mean_15s",
+        "P1_B2004",
+        "P1_B3005",
+        "P4_ST_PT01_mean_15s",
+        "P1_B3004_mean_15s",
+        "P4_HT_PO_dev_600s",
+        "P2_SCO",
+        "P1_PIT01_std_15s",
+        "P1_B4022",
+        "P3_FIT01_mean_15s",
+        "P1_FT02_mean_15s",
+        "P1_PCV01D_diff_15s",
+        "P1_FCV01Z_mean_15s",
+        "P3_LCV01D_diff_15s",
+        "P1_FCV03Z_std_15s",
+        "P1_LCV01Z_std_15s",
+        "P1_PCV01D_mean_15s",
+        "P2_VIBTR03_mean_15s",
+        "P3_PIT01_std_15s",
+        "P1_TIT02_std_15s",
+        "P3_LCV01D_mean_15s",
+        "P4_LD_dev_600s",
+        "P1_LCV01Z",
+        "P1_LCV01D",
+        "P1_PCV02Z_std_15s",
+        "P1_TIT01_diff_15s",
+        "P4_ST_TT01_std_120s",
+        "P1_FT03Z_mean_15s",
+        "P2_VT01_std_15s",
+        "P1_FT02_std_15s",
+        "P1_FCV01Z_dev_600s",
+        "P1_B3005_dev_600s",
+        "P1_TIT01_std_120s",
+        "P1_B4002",
+        "P3_FIT01_std_15s",
+        "P4_ST_PS_mean_15s",
+        "P2_VIBTR03_std_15s",
+        "P1_B3005_mean_15s",
+        "P4_HT_PS_mean_15s",
+        "P3_LCP01D_mean_15s",
+        "P1_FCV03Z",
+        "P3_LIT01_std_120s",
+        "P1_B4005_std_15s",
+        "P1_TIT02_diff_15s",
+        "P1_FT01Z_dev_600s",
+        "P1_FT02_dev_600s",
+        "P3_LCV01D",
+        "P1_PCV01D",
+        "P1_PP04SP_mean_15s",
+        "P1_PCV01D_dev_600s",
+        "P1_FCV02D_dev_600s",
+        "P1_PCV01Z_mean_15s",
+        "P2_AutoSD_mean_15s",
+        "P1_PP04SP_dev_600s",
+        "P1_FCV03D_dev_600s",
+        "P4_HT_PS",
+        "P1_B2016_mean_15s",
+        "P1_PP04",
+        "P1_PIT02_dev_600s",
+        "P1_PP04_diff_15s",
+        "P3_FIT01_diff_15s",
+        "P4_ST_TT01",
+        "P1_B4005_mean_15s",
+        "P3_LCV01D_std_15s",
+        "P4_HT_PO_mean_15s",
+        "P1_FCV01D",
+        "P1_FT03_std_15s",
+        "P3_LIT01_std_15s",
+        "P2_VIBTR01_mean_15s",
+        "P3_FIT01",
+        "P1_FCV02Z_std_15s",
+        "P3_LIT01_diff_15s",
+        "P1_PIT02_std_15s",
+        "P2_VIBTR02_std_15s",
+        "P1_B3004_std_15s",
+        "P4_ST_PT01_diff_15s",
+        "P4_ST_LD",
+        "P4_ST_LD_dev_600s",
+        "P1_FT01Z_mean_15s",
+        "P1_B4002_mean_15s",
+        "P3_LCP01D_std_15s",
+        "P1_FT02Z_mean_15s",
+        "P3_LCP01D",
+        "P1_PIT02",
+        "P1_B4022_diff_15s",
+        "P4_LD_mean_15s",
+        "P1_FT01Z",
+        "P1_LIT01_diff_15s",
+        "P4_ST_FD",
+        "P3_PIT01_mean_15s",
+        "P1_FT03",
+        "P4_HT_FD_mean_15s",
+        "P2_ATSW_Lamp",
+        "P1_FT01_mean_15s",
+        "P1_FCV02D_std_15s",
+        "P4_HT_PO",
+        "P1_FT01",
+        "P4_LD",
+        "P1_B2004_dev_600s",
+        "P1_B4022_std_15s",
+        "P2_VIBTR03_dev_600s",
+        "P4_ST_PT01_std_15s",
+        "P1_FT01_dev_600s",
+        "P1_TIT01_std_15s",
+        "P1_FCV02Z_diff_15s",
+        "P1_FT01Z_std_15s",
+        "P4_ST_PO",
+        "P1_FCV03D_diff_15s",
+        "P2_SIT01_diff_15s",
+        "P3_PIT01",
+        "P1_FT03_dev_600s",
+        "P1_FCV01Z",
+        "P3_PIT01_diff_15s",
+        "P4_HT_PO_std_15s",
+        "P2_SCO_diff_15s",
+        "P1_PCV01Z_diff_15s",
+        "P4_ST_LD_mean_15s",
+        "P1_B2016",
+        "P2_SIT01",
+        "P2_SIT01_dev_600s",
+        "P1_FT02",
+        "P4_HT_PO_diff_15s",
+        "P4_ST_GOV_dev_600s",
+        "P1_FCV03D",
+        "P2_ManualSD",
+        "P1_B400B_dev_600s",
+        "P1_LCV01D_diff_15s",
+        "P1_LCV01Z_diff_15s",
+        "P2_SCST_std_15s",
+        "P1_FT01_diff_15s",
+        "P1_PIT01_diff_15s",
+        "P2_VT01_mean_15s",
+        "P4_ST_PO_dev_600s",
+        "P4_LD_std_15s",
+        "P1_B3005_std_15s",
+        "P4_HT_FD_diff_15s",
+        "P1_FT02Z",
+        "P4_HT_FD_dev_600s",
+        "P1_FT02Z_std_15s",
+        "P1_B4022_dev_600s",
+        "P1_B400B_mean_15s",
+        "P1_B400B",
+        "P1_FT01Z_diff_15s",
+        "P4_ST_FD_std_15s",
+        "P2_SCST_mean_15s",
+        "P4_ST_PT01",
+        "P1_FT03Z",
+        "P4_HT_FD_std_15s",
+        "P4_ST_PO_diff_15s",
+        "P4_ST_FD_dev_600s",
+        "P2_VT01_dev_600s",
+        "P2_VIBTR04_dev_600s",
+        "P2_VIBTR02_dev_600s",
+        "P2_VIBTR01_dev_600s",
+        "P2_SCST_dev_600s",
+        "P2_24Vdc_dev_600s",
+        "P1_FT03Z_dev_600s",
+        "P1_FT02Z_dev_600s",
+        "P1_B4002_dev_600s",
+        "P1_B2016_dev_600s",
+        "P4_ST_TT01_diff_15s",
+        "P4_ST_LD_diff_15s",
+        "P4_ST_GOV_diff_15s",
+        "P4_ST_FD_diff_15s",
+        "P4_LD_diff_15s",
+        "P3_LCP01D_diff_15s",
+        "P2_VT01_diff_15s",
+        "P2_VIBTR04_diff_15s",
+        "P2_VIBTR03_diff_15s",
+        "P2_VIBTR02_diff_15s",
+        "P2_VIBTR01_diff_15s",
+        "P2_SCST_diff_15s",
+        "P2_AutoSD_diff_15s",
+        "P2_24Vdc_diff_15s",
+        "P1_TIT03_diff_15s",
+        "P1_PP04SP_diff_15s",
+        "P1_PIT02_diff_15s",
+        "P1_PCV02Z_diff_15s",
+        "P1_PCV02D_diff_15s",
+        "P1_FT03Z_diff_15s",
+        "P1_FT03_diff_15s",
+        "P1_FT02Z_diff_15s",
+        "P1_FT02_diff_15s",
+        "P1_FCV03Z_diff_15s",
+        "P1_FCV02D_diff_15s",
+        "P1_FCV01Z_diff_15s",
+        "P1_FCV01D_diff_15s",
+        "P1_B400B_diff_15s",
+        "P1_B4002_diff_15s",
+        "P1_B3005_diff_15s",
+        "P1_B3004_diff_15s",
+        "P1_B2016_diff_15s",
+        "P1_B2004_diff_15s",
+        "P4_ST_TT01_std_15s",
+        "P4_ST_PS_std_15s",
+        "P4_ST_PO_std_15s",
+        "P4_ST_LD_std_15s",
+        "P4_ST_GOV_std_15s",
+        "P4_HT_PS_std_15s",
+        "P2_OnOff_std_15s",
+        "P2_ManualSD_std_15s",
+        "P2_ManualGO_std_15s",
+        "P2_MASW_Lamp_std_15s",
+        "P2_MASW_std_15s",
+        "P2_Emerg_std_15s",
+        "P2_AutoSD_std_15s",
+        "P2_AutoGO_std_15s",
+        "P2_ATSW_Lamp_std_15s",
+        "P2_24Vdc_std_15s",
+        "P1_TIT03_std_15s",
+        "P1_PP04SP_std_15s",
+        "P1_PCV02D_std_15s",
+        "P1_B400B_std_15s",
+        "P1_B4002_std_15s",
+        "P1_B2016_std_15s",
+        "P1_B2004_std_15s",
+        "P4_ST_PO_mean_15s",
+        "P4_ST_GOV_mean_15s",
+        "P4_ST_FD_mean_15s",
+        "P2_VIBTR02_mean_15s",
+        "P2_OnOff_mean_15s",
+        "P2_ManualSD_mean_15s",
+        "P2_ManualGO_mean_15s",
+        "P2_MASW_Lamp_mean_15s",
+        "P2_MASW_mean_15s",
+        "P2_Emerg_mean_15s",
+        "P2_AutoGO_mean_15s",
+        "P2_ATSW_Lamp_mean_15s",
+        "P2_24Vdc_mean_15s",
+        "P1_PCV02D_mean_15s",
+        "P1_FCV02D_mean_15s",
+        "P4_ST_GOV",
+        "P4_HT_FD",
+        "P2_VT01",
+        "P2_VIBTR04",
+        "P2_VIBTR03",
+        "P2_VIBTR02",
+        "P2_VIBTR01",
+        "P2_SCST",
+        "P2_OnOff",
+        "P2_ManualGO",
+        "P2_MASW_Lamp",
+        "P2_MASW",
+        "P2_Emerg",
+        "P2_AutoGO",
+        "P2_24Vdc",
+        "P1_PCV02Z",
+        "P1_PCV02D",
+        "P1_FCV02D"
+      ],
+      "sensors": [
+        "P1_B2004",
+        "P1_B2016",
+        "P1_B3004",
+        "P1_B3005",
+        "P1_B4002",
+        "P1_B4005",
+        "P1_B400B",
+        "P1_B4022",
+        "P1_FCV01D",
+        "P1_FCV01Z",
+        "P1_FCV02D",
+        "P1_FCV02Z",
+        "P1_FCV03D",
+        "P1_FCV03Z",
+        "P1_FT01",
+        "P1_FT01Z",
+        "P1_FT02",
+        "P1_FT02Z",
+        "P1_FT03",
+        "P1_FT03Z",
+        "P1_LCV01D",
+        "P1_LCV01Z",
+        "P1_LIT01",
+        "P1_PCV01D",
+        "P1_PCV01Z",
+        "P1_PCV02D",
+        "P1_PCV02Z",
+        "P1_PIT01",
+        "P1_PIT01_HH",
+        "P1_PIT02",
+        "P1_PP01AD",
+        "P1_PP01AR",
+        "P1_PP01BD",
+        "P1_PP01BR",
+        "P1_PP02D",
+        "P1_PP02R",
+        "P1_PP04",
+        "P1_PP04SP",
+        "P1_SOL01D",
+        "P1_SOL03D",
+        "P1_STSP",
+        "P1_TIT01",
+        "P1_TIT02",
+        "P1_TIT03",
+        "P2_24Vdc",
+        "P2_ATSW_Lamp",
+        "P2_AutoGO",
+        "P2_AutoSD",
+        "P2_Emerg",
+        "P2_MASW",
+        "P2_MASW_Lamp",
+        "P2_ManualGO",
+        "P2_ManualSD",
+        "P2_OnOff",
+        "P2_RTR",
+        "P2_SCO",
+        "P2_SCST",
+        "P2_SIT01",
+        "P2_TripEx",
+        "P2_VIBTR01",
+        "P2_VIBTR02",
+        "P2_VIBTR03",
+        "P2_VIBTR04",
+        "P2_VT01",
+        "P2_VTR01",
+        "P2_VTR02",
+        "P2_VTR03",
+        "P2_VTR04",
+        "P3_FIT01",
+        "P3_LCP01D",
+        "P3_LCV01D",
+        "P3_LH01",
+        "P3_LIT01",
+        "P3_LL01",
+        "P3_PIT01",
+        "P4_HT_FD",
+        "P4_HT_PO",
+        "P4_HT_PS",
+        "P4_LD",
+        "P4_ST_FD",
+        "P4_ST_GOV",
+        "P4_ST_LD",
+        "P4_ST_PO",
+        "P4_ST_PS",
+        "P4_ST_PT01",
+        "P4_ST_TT01"
+      ],
+      "shared_dir": "/content/drive/MyDrive/RSBP/shared_dataset_hai_test_files",
+      "shared_fingerprint": "5a5cae5450a9e33f",
+      "model_file": "models/model_lgb_tuned.joblib",
+      "primary_label": "LightGBM (tuned)",
+      "latency_primary": {
+        "features median (ms)": 0.5198999988351716,
+        "features p95 (ms)": 1.399785498870192,
+        "model median (ms)": 11.169004998009768,
+        "model p95 (ms)": 26.678512001126364,
+        "total median (ms)": 11.68195149875828,
+        "total p95 (ms)": 27.26248509807192,
+        "batch throughput (rows/s)": 77395.25017075971
+      },
+      "attack_list_file": "dataset/hai-22.04/hai_22.04_attack_list.csv",
+      "attack_list_sha256": "57296911349e704d465a042a451662625019675f086f2d7f73c0c388f2faf8c9",
+      "dataset": "HAI 22.04",
+      "data_source": "test_files",
+      "stage1_dir": "stage1_hai_20261223_045406",
+      "test_predictions_file": "test_predictions.parquet",
+      "test_start": 288960,
+      "train_end": 288360
+    }
+  },
+  "split": {
+    "label_level": "loop",
+    "split_mode": "by_attack",
+    "class_map": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 2,
+      "6": 5,
+      "7": 6,
+      "8": 1,
+      "9": 3,
+      "10": 7,
+      "11": 8,
+      "12": 4,
+      "13": 8,
+      "14": 2,
+      "15": 7,
+      "16": 1,
+      "17": 7,
+      "18": 1,
+      "19": 4,
+      "20": 5,
+      "21": 4,
+      "22": 3,
+      "23": 9,
+      "24": 3,
+      "25": 10,
+      "26": 2,
+      "27": 11,
+      "28": 4,
+      "29": 2,
+      "30": 12,
+      "31": 6,
+      "32": 13,
+      "33": 14,
+      "34": 4,
+      "35": 7,
+      "36": 6,
+      "37": 15,
+      "38": 16,
+      "39": 6,
+      "40": 14,
+      "41": 3,
+      "42": 12,
+      "43": 17,
+      "44": 18,
+      "45": 19,
+      "46": 20,
+      "47": 21,
+      "48": 22,
+      "49": 15,
+      "50": 3,
+      "51": 5,
+      "52": 12,
+      "53": 23,
+      "54": 1,
+      "55": 24,
+      "56": 8,
+      "57": 18,
+      "58": 25
+    },
+    "reduced_gap_scenarios": [],
+    "cv_folds_dropped": [],
+    "per_scenario": {
+      "columns": [
+        "rows",
+        "train",
+        "gap",
+        "test",
+        "full gap",
+        "attacks",
+        "case attacks",
+        "test attacks",
+        "min distance case-test (s)"
+      ],
+      "index": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "data": [
+        [
+          854,
+          764,
+          0,
+          90,
+          true,
+          5,
+          "1, 8, 16, 18",
+          "54",
+          203597.0
+        ],
+        [
+          1091,
+          996,
+          0,
+          95,
+          true,
+          5,
+          "2, 5, 14, 26",
+          "29",
+          20829.0
+        ],
+        [
+          719,
+          584,
+          0,
+          135,
+          true,
+          6,
+          "3, 9, 22, 24, 41",
+          "50",
+          53560.0
+        ],
+        [
+          2898,
+          873,
+          0,
+          2025,
+          true,
+          6,
+          "4, 12, 19, 21, 28",
+          "34",
+          29374.0
+        ],
+        [
+          718,
+          173,
+          0,
+          545,
+          true,
+          3,
+          "6, 20",
+          "51",
+          175558.0
+        ],
+        [
+          815,
+          309,
+          0,
+          506,
+          true,
+          4,
+          "7, 31, 36",
+          "39",
+          9981.0
+        ],
+        [
+          336,
+          297,
+          0,
+          39,
+          true,
+          4,
+          "10, 15, 17",
+          "35",
+          119818.0
+        ],
+        [
+          592,
+          426,
+          0,
+          166,
+          true,
+          3,
+          "11, 13",
+          "56",
+          252424.0
+        ],
+        [
+          159,
+          159,
+          0,
+          0,
+          true,
+          1,
+          "23",
+          "none (case base only)",
+          null
+        ],
+        [
+          349,
+          349,
+          0,
+          0,
+          true,
+          1,
+          "25",
+          "none (case base only)",
+          null
+        ],
+        [
+          144,
+          144,
+          0,
+          0,
+          true,
+          1,
+          "27",
+          "none (case base only)",
+          null
+        ],
+        [
+          1371,
+          1028,
+          0,
+          343,
+          true,
+          3,
+          "30, 42",
+          "52",
+          60170.0
+        ],
+        [
+          174,
+          174,
+          0,
+          0,
+          true,
+          1,
+          "32",
+          "none (case base only)",
+          null
+        ],
+        [
+          284,
+          97,
+          0,
+          187,
+          true,
+          2,
+          "33",
+          "40",
+          34697.0
+        ],
+        [
+          175,
+          97,
+          0,
+          78,
+          true,
+          2,
+          "37",
+          "49",
+          69514.0
+        ],
+        [
+          98,
+          98,
+          0,
+          0,
+          true,
+          1,
+          "38",
+          "none (case base only)",
+          null
+        ],
+        [
+          64,
+          64,
+          0,
+          0,
+          true,
+          1,
+          "43",
+          "none (case base only)",
+          null
+        ],
+        [
+          296,
+          180,
+          0,
+          116,
+          true,
+          2,
+          "44",
+          "57",
+          76030.0
+        ],
+        [
+          100,
+          100,
+          0,
+          0,
+          true,
+          1,
+          "45",
+          "none (case base only)",
+          null
+        ],
+        [
+          157,
+          157,
+          0,
+          0,
+          true,
+          1,
+          "46",
+          "none (case base only)",
+          null
+        ],
+        [
+          154,
+          154,
+          0,
+          0,
+          true,
+          1,
+          "47",
+          "none (case base only)",
+          null
+        ],
+        [
+          78,
+          78,
+          0,
+          0,
+          true,
+          1,
+          "48",
+          "none (case base only)",
+          null
+        ],
+        [
+          164,
+          164,
+          0,
+          0,
+          true,
+          1,
+          "53",
+          "none (case base only)",
+          null
+        ],
+        [
+          153,
+          153,
+          0,
+          0,
+          true,
+          1,
+          "55",
+          "none (case base only)",
+          null
+        ],
+        [
+          87,
+          87,
+          0,
+          0,
+          true,
+          1,
+          "58",
+          "none (case base only)",
+          null
+        ]
+      ]
+    }
+  },
+  "dataset": "HAI 22.04",
+  "best_cbr": {
+    "feature_set": "no_raw",
+    "weighting": "none",
+    "size": 100,
+    "k": 3,
+    "vote": "uniform",
+    "cv_f1_macro": 0.16907131208391493,
+    "cv_f1_macro_best_any_size": 0.16907131208391493,
+    "one_se": 0.008452504553912159
+  },
+  "ref_best": {
+    "rf": {
+      "feature_set": "residual",
+      "params": {
+        "n_estimators": 200,
+        "class_weight": "balanced_subsample"
+      }
+    },
+    "lgb": {
+      "feature_set": "residual",
+      "params": {
+        "n_estimators": 300,
+        "learning_rate": 0.04298793647639331,
+        "num_leaves": 63,
+        "min_child_samples": 50,
+        "colsample_bytree": 0.6040594874342018,
+        "reg_lambda": 0.33580259601078283,
+        "class_weight": "balanced"
+      }
+    },
+    "lr": {
+      "feature_set": "residual",
+      "params": {
+        "C": 1.0,
+        "class_weight": "balanced"
+      }
+    }
+  },
+  "ref_tuning": true,
+  "revise": {
+    "tau_normal": 1.7178827935736158,
+    "tau_unknown": 1.0352102295951897,
+    "tau_rf": 0.685,
+    "normal_cases": 3000
+  },
+  "explanation_baseline": "local mean + global scale",
+  "tables": {
+    "run_info": {
+      "columns": [
+        "value"
+      ],
+      "index": [
+        "run",
+        "output folder",
+        "shared dataset",
+        "data source",
+        "random_state",
+        "n_jobs",
+        "python",
+        "platform",
+        "numpy",
+        "pandas",
+        "scikit-learn",
+        "lightgbm"
+      ],
+      "data": [
+        [
+          "20261224_131036"
+        ],
+        [
+          "/content/drive/MyDrive/RSBP/stage2_hai_20261224_131036"
+        ],
+        [
+          "/content/drive/MyDrive/RSBP/shared_dataset_hai_test_files"
+        ],
+        [
+          "test_files / split by rows"
+        ],
+        [
+          42
+        ],
+        [
+          2
+        ],
+        [
+          "3.13.18"
+        ],
+        [
+          "Linux-6.6.159+-x86_64-with-glibc2.39"
+        ],
+        [
+          "2.4.6"
+        ],
+        [
+          "2.2.3"
+        ],
+        [
+          "1.6.1"
+        ],
+        [
+          "4.6.0"
+        ]
+      ]
+    },
+    "input_check": {
+      "columns": [
+        "value"
+      ],
+      "index": [
+        "shared dataset",
+        "fingerprint",
+        "parquet checksum ok",
+        "fingerprint ok",
+        "fingerprint keys",
+        "rows",
+        "features",
+        "sensors",
+        "Stage 1 run",
+        "Stage 1 primary model",
+        "Stage 1 threshold",
+        "Stage 1 alarm rule",
+        "Stage 1 feature configuration",
+        "hand-off fields filled from the run"
+      ],
+      "data": [
+        [
+          "/content/drive/MyDrive/RSBP/shared_dataset_hai_test_files"
+        ],
+        [
+          "5a5cae5450a9e33f"
+        ],
+        [
+          true
+        ],
+        [
+          true
+        ],
+        [
+          "listed"
+        ],
+        [
+          361200
+        ],
+        [
+          386
+        ],
+        [
+          86
+        ],
+        [
+          "stage1_hai_20261223_045406"
+        ],
+        [
+          "LightGBM (tuned)"
+        ],
+        [
+          0.4772575474
+        ],
+        [
+          "3-of-5"
+        ],
+        [
+          "base+drift"
+        ],
+        [
+          "none"
+        ]
+      ]
+    },
+    "input_split": {
+      "columns": [
+        "rows",
+        "attack_rows",
+        "scenarios"
+      ],
+      "index": [
+        "gap",
+        "test",
+        "train"
+      ],
+      "data": [
+        [
+          600,
+          0,
+          0
+        ],
+        [
+          72240,
+          2266,
+          13
+        ],
+        [
+          288360,
+          9764,
+          45
+        ]
+      ]
+    },
+    "class_map": {
+      "columns": [
+        "attack_id",
+        "loops",
+        "class"
+      ],
+      "index": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58
+      ],
+      "data": [
+        [
+          "A101",
+          "P1-PC",
+          1
+        ],
+        [
+          "A102",
+          "P1-LC",
+          2
+        ],
+        [
+          "A103",
+          "P1-FC",
+          3
+        ],
+        [
+          "A104",
+          "P3-LC",
+          4
+        ],
+        [
+          "A105",
+          "P1-LC",
+          2
+        ],
+        [
+          "A106",
+          "P1-CC",
+          5
+        ],
+        [
+          "A107",
+          "P1-TC",
+          6
+        ],
+        [
+          "A201",
+          "P1-PC",
+          1
+        ],
+        [
+          "A202",
+          "P1-FC",
+          3
+        ],
+        [
+          "A203",
+          "P2-SC",
+          7
+        ],
+        [
+          "A204",
+          "P1-PC+P2-SC",
+          8
+        ],
+        [
+          "A205",
+          "P3-LC",
+          4
+        ],
+        [
+          "A206",
+          "P1-PC+P2-SC",
+          8
+        ],
+        [
+          "A207",
+          "P1-LC",
+          2
+        ],
+        [
+          "A208",
+          "P2-SC",
+          7
+        ],
+        [
+          "A209",
+          "P1-PC",
+          1
+        ],
+        [
+          "A210",
+          "P2-SC",
+          7
+        ],
+        [
+          "A211",
+          "P1-PC",
+          1
+        ],
+        [
+          "A212",
+          "P3-LC",
+          4
+        ],
+        [
+          "A213",
+          "P1-CC",
+          5
+        ],
+        [
+          "A214",
+          "P3-LC",
+          4
+        ],
+        [
+          "A215",
+          "P1-FC",
+          3
+        ],
+        [
+          "A216",
+          "P1-FC+P1-PC",
+          9
+        ],
+        [
+          "A217",
+          "P1-FC",
+          3
+        ],
+        [
+          "A301",
+          "P1-FC+P3-LC",
+          10
+        ],
+        [
+          "A302",
+          "P1-LC",
+          2
+        ],
+        [
+          "A303",
+          "P1-LC+P3-LC",
+          11
+        ],
+        [
+          "A304",
+          "P3-LC",
+          4
+        ],
+        [
+          "A305",
+          "P1-LC",
+          2
+        ],
+        [
+          "A306",
+          "P1-LC+P1-PC",
+          12
+        ],
+        [
+          "A307",
+          "P1-TC",
+          6
+        ],
+        [
+          "A308",
+          "P1-CC+P1-PC",
+          13
+        ],
+        [
+          "A309",
+          "P1-FC+P1-TC",
+          14
+        ],
+        [
+          "A310",
+          "P3-LC",
+          4
+        ],
+        [
+          "A401",
+          "P2-SC",
+          7
+        ],
+        [
+          "A402",
+          "P1-TC",
+          6
+        ],
+        [
+          "A403",
+          "P2-TC",
+          15
+        ],
+        [
+          "A404",
+          "P2-SC+P3-LC",
+          16
+        ],
+        [
+          "A405",
+          "P1-TC",
+          6
+        ],
+        [
+          "A406",
+          "P1-FC+P1-TC",
+          14
+        ],
+        [
+          "A407",
+          "P1-FC",
+          3
+        ],
+        [
+          "A408",
+          "P1-LC+P1-PC",
+          12
+        ],
+        [
+          "A409",
+          "P1-LC+P1-TC",
+          17
+        ],
+        [
+          "A410",
+          "P1-FC+P2-SC",
+          18
+        ],
+        [
+          "A411",
+          "P1-CC+P2-TC",
+          19
+        ],
+        [
+          "A412",
+          "P1-PC+P1-TC",
+          20
+        ],
+        [
+          "A413",
+          "P1-LC+P2-SC",
+          21
+        ],
+        [
+          "A414",
+          "P2-TC+P3-LC",
+          22
+        ],
+        [
+          "A415",
+          "P2-TC",
+          15
+        ],
+        [
+          "A416",
+          "P1-FC",
+          3
+        ],
+        [
+          "A417",
+          "P1-CC",
+          5
+        ],
+        [
+          "A418",
+          "P1-LC+P1-PC",
+          12
+        ],
+        [
+          "A419",
+          "P1-PC+P3-LC",
+          23
+        ],
+        [
+          "A420",
+          "P1-PC",
+          1
+        ],
+        [
+          "A421",
+          "P1-CC+P2-SC",
+          24
+        ],
+        [
+          "A422",
+          "P1-PC+P2-SC",
+          8
+        ],
+        [
+          "A423",
+          "P1-FC+P2-SC",
+          18
+        ],
+        [
+          "A424",
+          "P1-CC+P1-FC",
+          25
+        ]
+      ]
+    },
+    "case_schema": {
+      "columns": [
+        "attack_id",
+        "loops",
+        "attacks",
+        "targets",
+        "stages",
+        "attack_type",
+        "intent_met",
+        "rows",
+        "start",
+        "end",
+        "stage1_events",
+        "time-gap blocks",
+        "targets in data"
+      ],
+      "index": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "data": [
+        [
+          "A101,A201,A209,A211,A420",
+          "P1-PC",
+          5,
+          "P1_B2016;P1_FT01;P1_PCV01D;P1_PIT01",
+          "P1",
+          "actuator manipulation; manipulation + sensor spoofing; setpoint manipulation",
+          "n/a",
+          854,
+          "2021-07-10T05:41:22.000",
+          "2021-07-16T15:58:32.000",
+          5,
+          5,
+          "P1_B2016;P1_FT01;P1_PCV01D;P1_PIT01"
+        ],
+        [
+          "A102,A105,A207,A302,A305",
+          "P1-LC",
+          5,
+          "P1_B3004;P1_LCV01D;P1_LIT01",
+          "P1",
+          "actuator manipulation; manipulation + sensor spoofing; setpoint manipulation",
+          "n/a",
+          1091,
+          "2021-07-10T07:19:12.000",
+          "2021-07-15T02:10:44.000",
+          5,
+          5,
+          "P1_B3004;P1_LCV01D;P1_LIT01"
+        ],
+        [
+          "A103,A202,A215,A217,A407,A416",
+          "P1-FC",
+          6,
+          "P1_B3005;P1_FCV03D;P1_FT03;P1_LIT01",
+          "P1",
+          "actuator manipulation; manipulation + sensor spoofing",
+          "n/a",
+          719,
+          "2021-07-10T11:25:13.000",
+          "2021-07-16T10:42:04.000",
+          6,
+          6,
+          "P1_B3005;P1_FCV03D;P1_FT03;P1_LIT01"
+        ],
+        [
+          "A104,A205,A212,A214,A304,A310",
+          "P3-LC",
+          6,
+          "P3_LCP01D;P3_LCV01D;P3_LIT01",
+          "P3",
+          "actuator manipulation; combined (2 primitives); manipulation + sensor spoofing",
+          "n/a",
+          2898,
+          "2021-07-10T15:39:12.000",
+          "2021-07-15T10:25:56.000",
+          6,
+          6,
+          "P3_LCP01D;P3_LCV01D;P3_LIT01"
+        ],
+        [
+          "A106,A213,A417",
+          "P1-CC",
+          3,
+          "P1_PP04;P1_PP04SP",
+          "P1",
+          "actuator manipulation; setpoint manipulation",
+          "n/a",
+          718,
+          "2021-07-10T19:21:16.000",
+          "2021-07-16T11:31:37.000",
+          3,
+          3,
+          "P1_PP04;P1_PP04SP"
+        ],
+        [
+          "A107,A307,A402,A405",
+          "P1-TC",
+          4,
+          "P1_B4002;P1_FCV01D;P1_TIT01",
+          "P1",
+          "actuator manipulation; manipulation + sensor spoofing; setpoint manipulation",
+          "n/a",
+          815,
+          "2021-07-10T22:35:20.000",
+          "2021-07-15T16:16:17.000",
+          4,
+          4,
+          "P1_B4002;P1_FCV01D;P1_TIT01"
+        ],
+        [
+          "A203,A208,A210,A401",
+          "P2-SC",
+          4,
+          "P2_AutoSD;P2_ManualSD;P2_SCO;P2_SIT01",
+          "P2",
+          "manipulation + sensor spoofing; setpoint manipulation",
+          "n/a",
+          336,
+          "2021-07-13T18:13:04.000",
+          "2021-07-15T12:42:40.000",
+          4,
+          4,
+          "P2_AutoSD;P2_ManualSD;P2_SCO;P2_SIT01"
+        ],
+        [
+          "A204,A206,A422",
+          "P1-PC+P2-SC",
+          3,
+          "P1_B2016;P1_PCV01D;P1_PIT01;P2_AutoSD;P2_SCO;P2_SIT01",
+          "P1;P2",
+          "combined (2 primitives)",
+          "n/a",
+          592,
+          "2021-07-13T20:28:06.000",
+          "2021-07-16T20:10:52.000",
+          3,
+          3,
+          "P1_B2016;P1_PCV01D;P1_PIT01;P2_AutoSD;P2_SCO;P2_SIT01"
+        ],
+        [
+          "A216",
+          "P1-FC+P1-PC",
+          1,
+          "P1_B2016;P1_B3005",
+          "P1",
+          "combined (2 primitives)",
+          "n/a",
+          159,
+          "2021-07-14T13:52:15.000",
+          "2021-07-14T13:54:53.000",
+          1,
+          1,
+          "P1_B2016;P1_B3005"
+        ],
+        [
+          "A301",
+          "P1-FC+P3-LC",
+          1,
+          "P1_FCV03D;P3_LCV01D",
+          "P1;P3",
+          "combined (2 primitives)",
+          "n/a",
+          349,
+          "2021-07-14T18:21:09.000",
+          "2021-07-14T18:26:57.000",
+          1,
+          1,
+          "P1_FCV03D;P3_LCV01D"
+        ],
+        [
+          "A303",
+          "P1-LC+P3-LC",
+          1,
+          "P1_LCV01D;P1_LIT01;P3_LCV01D",
+          "P1;P3",
+          "combined (2 primitives)",
+          "n/a",
+          144,
+          "2021-07-14T23:22:01.000",
+          "2021-07-14T23:24:24.000",
+          1,
+          1,
+          "P1_LCV01D;P1_LIT01;P3_LCV01D"
+        ],
+        [
+          "A306,A408,A418",
+          "P1-LC+P1-PC",
+          3,
+          "P1_B2016;P1_B3004;P1_LCV01D;P1_LIT01;P1_PCV01D;P1_PIT01",
+          "P1",
+          "combined (2 primitives)",
+          "n/a",
+          1371,
+          "2021-07-15T03:37:10.000",
+          "2021-07-16T13:28:52.000",
+          3,
+          3,
+          "P1_B2016;P1_B3004;P1_LCV01D;P1_LIT01;P1_PCV01D;P1_PIT01"
+        ],
+        [
+          "A308",
+          "P1-CC+P1-PC",
+          1,
+          "P1_PCV01D;P1_PIT01;P1_PP04",
+          "P1",
+          "combined (2 primitives)",
+          "n/a",
+          174,
+          "2021-07-15T06:53:07.000",
+          "2021-07-15T06:56:00.000",
+          1,
+          1,
+          "P1_PCV01D;P1_PIT01;P1_PP04"
+        ],
+        [
+          "A309,A406",
+          "P1-FC+P1-TC",
+          2,
+          "P1_B3005;P1_FCV01D;P1_FT03",
+          "P1",
+          "combined (2 primitives)",
+          "n/a",
+          284,
+          "2021-07-15T07:42:10.000",
+          "2021-07-15T17:25:09.000",
+          2,
+          2,
+          "P1_B3005;P1_FCV01D;P1_FT03"
+        ],
+        [
+          "A403,A415",
+          "P2-TC",
+          2,
+          "P2_RTR;P2_VTR02",
+          "P2",
+          "setpoint manipulation",
+          "n/a",
+          175,
+          "2021-07-15T13:57:02.000",
+          "2021-07-16T09:18:29.000",
+          2,
+          2,
+          "P2_RTR;P2_VTR02"
+        ],
+        [
+          "A404",
+          "P2-SC+P3-LC",
+          1,
+          "P2_AutoSD;P3_LCV01D",
+          "P2;P3",
+          "combined (2 primitives)",
+          "n/a",
+          98,
+          "2021-07-15T15:08:01.000",
+          "2021-07-15T15:09:38.000",
+          1,
+          1,
+          "P2_AutoSD;P3_LCV01D"
+        ],
+        [
+          "A409",
+          "P1-LC+P1-TC",
+          1,
+          "P1_FCV01D;P1_LCV01D",
+          "P1",
+          "combined (2 primitives)",
+          "n/a",
+          64,
+          "2021-07-15T22:41:09.000",
+          "2021-07-15T22:42:12.000",
+          1,
+          1,
+          "P1_FCV01D;P1_LCV01D"
+        ],
+        [
+          "A410,A423",
+          "P1-FC+P2-SC",
+          2,
+          "P1_B3005;P1_FCV03D;P1_FT03;P2_AutoSD;P2_SCO;P2_SIT01",
+          "P1;P2",
+          "combined (2 primitives)",
+          "n/a",
+          296,
+          "2021-07-16T01:07:08.000",
+          "2021-07-16T22:19:12.000",
+          2,
+          2,
+          "P1_B3005;P1_FCV03D;P1_FT03;P2_AutoSD;P2_SCO;P2_SIT01"
+        ],
+        [
+          "A411",
+          "P1-CC+P2-TC",
+          1,
+          "P1_PP04;P2_RTR",
+          "P1;P2",
+          "combined (2 primitives)",
+          "n/a",
+          100,
+          "2021-07-16T03:35:08.000",
+          "2021-07-16T03:36:47.000",
+          1,
+          1,
+          "P1_PP04;P2_RTR"
+        ],
+        [
+          "A412",
+          "P1-PC+P1-TC",
+          1,
+          "P1_B2016;P1_FCV01D;P1_TIT01",
+          "P1",
+          "combined (2 primitives)",
+          "n/a",
+          157,
+          "2021-07-16T04:02:15.000",
+          "2021-07-16T04:04:51.000",
+          1,
+          1,
+          "P1_B2016;P1_FCV01D;P1_TIT01"
+        ],
+        [
+          "A413",
+          "P1-LC+P2-SC",
+          1,
+          "P1_LCV01D;P2_AutoSD;P2_SIT01",
+          "P1;P2",
+          "combined (2 primitives)",
+          "n/a",
+          154,
+          "2021-07-16T04:59:13.000",
+          "2021-07-16T05:01:46.000",
+          1,
+          1,
+          "P1_LCV01D;P2_AutoSD;P2_SIT01"
+        ],
+        [
+          "A414",
+          "P2-TC+P3-LC",
+          1,
+          "P2_VTR02;P3_LCP01D;P3_LIT01",
+          "P2;P3",
+          "combined (2 primitives)",
+          "n/a",
+          78,
+          "2021-07-16T07:20:12.000",
+          "2021-07-16T07:21:29.000",
+          1,
+          1,
+          "P2_VTR02;P3_LCP01D;P3_LIT01"
+        ],
+        [
+          "A419",
+          "P1-PC+P3-LC",
+          1,
+          "P1_B2016;P3_LCP01D",
+          "P1;P3",
+          "combined (2 primitives)",
+          "n/a",
+          164,
+          "2021-07-16T14:59:07.000",
+          "2021-07-16T15:01:50.000",
+          1,
+          1,
+          "P1_B2016;P3_LCP01D"
+        ],
+        [
+          "A421",
+          "P1-CC+P2-SC",
+          1,
+          "P1_PP04;P2_SCO;P2_SIT01",
+          "P1;P2",
+          "combined (2 primitives)",
+          "n/a",
+          153,
+          "2021-07-16T17:34:08.000",
+          "2021-07-16T17:36:40.000",
+          1,
+          1,
+          "P1_PP04;P2_SCO;P2_SIT01"
+        ],
+        [
+          "A424",
+          "P1-CC+P1-FC",
+          1,
+          "P1_FCV03D;P1_PP04",
+          "P1",
+          "combined (2 primitives)",
+          "n/a",
+          87,
+          "2021-07-16T23:05:16.000",
+          "2021-07-16T23:06:42.000",
+          1,
+          1,
+          "P1_FCV03D;P1_PP04"
+        ]
+      ]
+    },
+    "data_summary": {
+      "columns": [
+        "value"
+      ],
+      "index": [
+        "attack rows",
+        "scenarios",
+        "time-gap blocks",
+        "blocks containing >1 class",
+        "Normal-operation cases (Stage 1 train period, HAI test files (attack recordings))",
+        "Normal check rows (Stage 1 train period, HAI test files (attack recordings), not cases)",
+        "Normal evaluation rows (Stage 1 test period)"
+      ],
+      "data": [
+        [
+          12030
+        ],
+        [
+          25
+        ],
+        [
+          58
+        ],
+        [
+          0
+        ],
+        [
+          3000
+        ],
+        [
+          20000
+        ],
+        [
+          20000
+        ]
+      ]
+    },
+    "explain_baseline_source": {
+      "columns": [
+        "class",
+        "attack start",
+        "baseline",
+        "Normal rows"
+      ],
+      "index": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58
+      ],
+      "data": [
+        [
+          1,
+          "2021-07-10T05:41:22.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          2,
+          "2021-07-10T07:19:12.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          3,
+          "2021-07-10T11:25:13.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          4,
+          "2021-07-10T15:39:12.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          2,
+          "2021-07-10T16:42:17.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          5,
+          "2021-07-10T19:21:16.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          6,
+          "2021-07-10T22:35:20.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          1,
+          "2021-07-13T16:38:04.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          3,
+          "2021-07-13T17:21:03.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          7,
+          "2021-07-13T18:13:04.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          8,
+          "2021-07-13T20:28:06.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          4,
+          "2021-07-13T21:10:07.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          8,
+          "2021-07-13T21:58:07.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          2,
+          "2021-07-13T23:40:14.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          7,
+          "2021-07-14T01:15:08.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          1,
+          "2021-07-14T01:40:07.000",
+          "local (1800 s before start)",
+          1587
+        ],
+        [
+          7,
+          "2021-07-14T03:23:27.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          1,
+          "2021-07-14T07:21:15.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          4,
+          "2021-07-14T08:11:12.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          5,
+          "2021-07-14T10:35:15.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          4,
+          "2021-07-14T11:23:17.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          3,
+          "2021-07-14T12:17:13.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          9,
+          "2021-07-14T13:52:15.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          3,
+          "2021-07-14T14:31:03.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          10,
+          "2021-07-14T18:21:09.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          2,
+          "2021-07-14T20:16:03.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          11,
+          "2021-07-14T23:22:01.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          4,
+          "2021-07-15T01:41:07.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          2,
+          "2021-07-15T02:09:10.000",
+          "local (1800 s before start)",
+          1648
+        ],
+        [
+          12,
+          "2021-07-15T03:37:10.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          6,
+          "2021-07-15T05:35:10.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          13,
+          "2021-07-15T06:53:07.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          14,
+          "2021-07-15T07:42:10.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          4,
+          "2021-07-15T09:52:12.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          7,
+          "2021-07-15T12:42:02.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          6,
+          "2021-07-15T13:20:03.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          15,
+          "2021-07-15T13:57:02.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          16,
+          "2021-07-15T15:08:01.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          6,
+          "2021-07-15T16:07:52.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          14,
+          "2021-07-15T17:22:03.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          3,
+          "2021-07-15T19:45:08.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          12,
+          "2021-07-15T20:29:07.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          17,
+          "2021-07-15T22:41:09.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          18,
+          "2021-07-16T01:07:08.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          19,
+          "2021-07-16T03:35:08.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          20,
+          "2021-07-16T04:02:15.000",
+          "local (1800 s before start)",
+          1640
+        ],
+        [
+          21,
+          "2021-07-16T04:59:13.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          22,
+          "2021-07-16T07:20:12.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          15,
+          "2021-07-16T09:17:12.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          3,
+          "2021-07-16T10:39:50.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          5,
+          "2021-07-16T11:22:33.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          12,
+          "2021-07-16T13:23:10.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          23,
+          "2021-07-16T14:59:07.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          1,
+          "2021-07-16T15:57:03.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          24,
+          "2021-07-16T17:34:08.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          8,
+          "2021-07-16T20:08:07.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          18,
+          "2021-07-16T22:17:17.000",
+          "local (1800 s before start)",
+          1740
+        ],
+        [
+          25,
+          "2021-07-16T23:05:16.000",
+          "local (1800 s before start)",
+          1740
+        ]
+      ]
+    },
+    "split_per_scenario": {
+      "columns": [
+        "rows",
+        "train",
+        "gap",
+        "test",
+        "full gap",
+        "attacks",
+        "case attacks",
+        "test attacks",
+        "min distance case-test (s)"
+      ],
+      "index": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "data": [
+        [
+          854,
+          764,
+          0,
+          90,
+          true,
+          5,
+          "1, 8, 16, 18",
+          "54",
+          203597.0
+        ],
+        [
+          1091,
+          996,
+          0,
+          95,
+          true,
+          5,
+          "2, 5, 14, 26",
+          "29",
+          20829.0
+        ],
+        [
+          719,
+          584,
+          0,
+          135,
+          true,
+          6,
+          "3, 9, 22, 24, 41",
+          "50",
+          53560.0
+        ],
+        [
+          2898,
+          873,
+          0,
+          2025,
+          true,
+          6,
+          "4, 12, 19, 21, 28",
+          "34",
+          29374.0
+        ],
+        [
+          718,
+          173,
+          0,
+          545,
+          true,
+          3,
+          "6, 20",
+          "51",
+          175558.0
+        ],
+        [
+          815,
+          309,
+          0,
+          506,
+          true,
+          4,
+          "7, 31, 36",
+          "39",
+          9981.0
+        ],
+        [
+          336,
+          297,
+          0,
+          39,
+          true,
+          4,
+          "10, 15, 17",
+          "35",
+          119818.0
+        ],
+        [
+          592,
+          426,
+          0,
+          166,
+          true,
+          3,
+          "11, 13",
+          "56",
+          252424.0
+        ],
+        [
+          159,
+          159,
+          0,
+          0,
+          true,
+          1,
+          "23",
+          "none (case base only)",
+          null
+        ],
+        [
+          349,
+          349,
+          0,
+          0,
+          true,
+          1,
+          "25",
+          "none (case base only)",
+          null
+        ],
+        [
+          144,
+          144,
+          0,
+          0,
+          true,
+          1,
+          "27",
+          "none (case base only)",
+          null
+        ],
+        [
+          1371,
+          1028,
+          0,
+          343,
+          true,
+          3,
+          "30, 42",
+          "52",
+          60170.0
+        ],
+        [
+          174,
+          174,
+          0,
+          0,
+          true,
+          1,
+          "32",
+          "none (case base only)",
+          null
+        ],
+        [
+          284,
+          97,
+          0,
+          187,
+          true,
+          2,
+          "33",
+          "40",
+          34697.0
+        ],
+        [
+          175,
+          97,
+          0,
+          78,
+          true,
+          2,
+          "37",
+          "49",
+          69514.0
+        ],
+        [
+          98,
+          98,
+          0,
+          0,
+          true,
+          1,
+          "38",
+          "none (case base only)",
+          null
+        ],
+        [
+          64,
+          64,
+          0,
+          0,
+          true,
+          1,
+          "43",
+          "none (case base only)",
+          null
+        ],
+        [
+          296,
+          180,
+          0,
+          116,
+          true,
+          2,
+          "44",
+          "57",
+          76030.0
+        ],
+        [
+          100,
+          100,
+          0,
+          0,
+          true,
+          1,
+          "45",
+          "none (case base only)",
+          null
+        ],
+        [
+          157,
+          157,
+          0,
+          0,
+          true,
+          1,
+          "46",
+          "none (case base only)",
+          null
+        ],
+        [
+          154,
+          154,
+          0,
+          0,
+          true,
+          1,
+          "47",
+          "none (case base only)",
+          null
+        ],
+        [
+          78,
+          78,
+          0,
+          0,
+          true,
+          1,
+          "48",
+          "none (case base only)",
+          null
+        ],
+        [
+          164,
+          164,
+          0,
+          0,
+          true,
+          1,
+          "53",
+          "none (case base only)",
+          null
+        ],
+        [
+          153,
+          153,
+          0,
+          0,
+          true,
+          1,
+          "55",
+          "none (case base only)",
+          null
+        ],
+        [
+          87,
+          87,
+          0,
+          0,
+          true,
+          1,
+          "58",
+          "none (case base only)",
+          null
+        ]
+      ]
+    },
+    "split_summary": {
+      "columns": [
+        "value"
+      ],
+      "index": [
+        "label level",
+        "split mode",
+        "classes",
+        "classes with test rows",
+        "classes with a reduced gap",
+        "test rows"
+      ],
+      "data": [
+        [
+          "loop"
+        ],
+        [
+          "by_attack"
+        ],
+        [
+          25
+        ],
+        [
+          12
+        ],
+        [
+          0
+        ],
+        [
+          4325
+        ]
+      ]
+    },
+    "feature_sets": {
+      "columns": [
+        "features",
+        "groups"
+      ],
+      "index": [
+        "stage1_primary",
+        "stage1_train",
+        "all",
+        "no_raw",
+        "residual"
+      ],
+      "data": [
+        [
+          249,
+          "diff, mean_long, mean_short, raw, std_long, std_short"
+        ],
+        [
+          249,
+          "diff, mean_long, mean_short, raw, std_long, std_short"
+        ],
+        [
+          249,
+          "diff, mean_long, mean_short, raw, std_long, std_short"
+        ],
+        [
+          186,
+          "diff, mean_long, mean_short, std_long, std_short"
+        ],
+        [
+          117,
+          "diff, std_long, std_short"
+        ]
+      ]
+    },
+    "cv_folds": {
+      "columns": [
+        "train rows",
+        "scenarios with training cases",
+        "validation rows",
+        "validation scenarios",
+        "validation scenarios scored (have training cases)",
+        "validation rows used in search",
+        "used"
+      ],
+      "index": [
+        0,
+        1,
+        2
+      ],
+      "data": [
+        [
+          5244,
+          25,
+          2461,
+          9,
+          9,
+          1406,
+          true
+        ],
+        [
+          5576,
+          25,
+          2129,
+          9,
+          9,
+          1500,
+          true
+        ],
+        [
+          6845,
+          25,
+          860,
+          6,
+          6,
+          775,
+          true
+        ]
+      ]
+    },
+    "unit_tests": {
+      "columns": [
+        "result"
+      ],
+      "index": [
+        "split, folds and case-base reduction"
+      ],
+      "data": [
+        [
+          "passed"
+        ]
+      ]
+    },
+    "cbr_search_stage_a": {
+      "columns": [
+        "k",
+        "vote",
+        "CV F1-macro mean",
+        "CV F1-macro std",
+        "fold 0",
+        "fold 1",
+        "fold 2"
+      ],
+      "index": [
+        [
+          "no_raw",
+          "none"
+        ],
+        [
+          "residual",
+          "mi"
+        ],
+        [
+          "stage1_primary",
+          "none"
+        ],
+        [
+          "stage1_train",
+          "none"
+        ],
+        [
+          "all",
+          "none"
+        ],
+        [
+          "no_raw",
+          "mi"
+        ],
+        [
+          "residual",
+          "none"
+        ],
+        [
+          "no_raw",
+          "relieff"
+        ],
+        [
+          "all",
+          "mi"
+        ],
+        [
+          "stage1_train",
+          "mi"
+        ],
+        [
+          "residual",
+          "relieff"
+        ],
+        [
+          "stage1_primary",
+          "mi"
+        ],
+        [
+          "all",
+          "relieff"
+        ],
+        [
+          "stage1_train",
+          "relieff"
+        ],
+        [
+          "stage1_primary",
+          "relieff"
+        ]
+      ],
+      "data": [
+        [
+          3,
+          "uniform",
+          0.1624240682,
+          0.0289902598,
+          0.2010002507,
+          0.13111261,
+          0.1551593439
+        ],
+        [
+          9,
+          "uniform",
+          0.1543742082,
+          0.0423967387,
+          0.2139905782,
+          0.1301015,
+          0.1190305465
+        ],
+        [
+          3,
+          "uniform",
+          0.1470044021,
+          0.0489558493,
+          0.2162313794,
+          0.1115353523,
+          0.1132464746
+        ],
+        [
+          3,
+          "uniform",
+          0.1470044021,
+          0.0489558493,
+          0.2162313794,
+          0.1115353523,
+          0.1132464746
+        ],
+        [
+          3,
+          "uniform",
+          0.1470044021,
+          0.0489558493,
+          0.2162313794,
+          0.1115353523,
+          0.1132464746
+        ],
+        [
+          7,
+          "distance",
+          0.1397342857,
+          0.0523217501,
+          0.2082464185,
+          0.0812725581,
+          0.1296838804
+        ],
+        [
+          9,
+          "uniform",
+          0.1380796975,
+          0.033704651,
+          0.1825627774,
+          0.130668766,
+          0.1010075491
+        ],
+        [
+          9,
+          "distance",
+          0.1032473912,
+          0.0301763999,
+          0.0623772952,
+          0.1130452822,
+          0.1343195961
+        ],
+        [
+          9,
+          "distance",
+          0.1020375396,
+          0.0498625064,
+          0.1686326802,
+          0.0486596368,
+          0.0888203018
+        ],
+        [
+          9,
+          "distance",
+          0.1020375396,
+          0.0498625064,
+          0.1686326802,
+          0.0486596368,
+          0.0888203018
+        ],
+        [
+          5,
+          "uniform",
+          0.1020226361,
+          0.0391721213,
+          0.1574043426,
+          0.0731774086,
+          0.0754861573
+        ],
+        [
+          9,
+          "distance",
+          0.101720033,
+          0.0502726616,
+          0.1693005357,
+          0.0488073472,
+          0.0870522162
+        ],
+        [
+          9,
+          "uniform",
+          0.0846629666,
+          0.017379732,
+          0.0638167963,
+          0.0838095046,
+          0.1063625988
+        ],
+        [
+          9,
+          "uniform",
+          0.0846629666,
+          0.017379732,
+          0.0638167963,
+          0.0838095046,
+          0.1063625988
+        ],
+        [
+          9,
+          "uniform",
+          0.0846629666,
+          0.017379732,
+          0.0638167963,
+          0.0838095046,
+          0.1063625988
+        ]
+      ]
+    },
+    "cbr_search_stage_b": {
+      "columns": [
+        "feature_set",
+        "weighting",
+        "CV F1-macro mean",
+        "CV F1-macro std",
+        "fold 0",
+        "fold 1",
+        "fold 2",
+        "cases"
+      ],
+      "index": [
+        [
+          0,
+          3,
+          "uniform"
+        ],
+        [
+          0,
+          3,
+          "distance"
+        ],
+        [
+          0,
+          5,
+          "uniform"
+        ],
+        [
+          0,
+          5,
+          "distance"
+        ],
+        [
+          0,
+          7,
+          "uniform"
+        ],
+        [
+          0,
+          7,
+          "distance"
+        ],
+        [
+          0,
+          9,
+          "uniform"
+        ],
+        [
+          0,
+          9,
+          "distance"
+        ],
+        [
+          1000,
+          3,
+          "uniform"
+        ],
+        [
+          1000,
+          3,
+          "distance"
+        ],
+        [
+          1000,
+          5,
+          "uniform"
+        ],
+        [
+          1000,
+          5,
+          "distance"
+        ],
+        [
+          1000,
+          7,
+          "uniform"
+        ],
+        [
+          1000,
+          7,
+          "distance"
+        ],
+        [
+          1000,
+          9,
+          "uniform"
+        ],
+        [
+          1000,
+          9,
+          "distance"
+        ],
+        [
+          300,
+          3,
+          "uniform"
+        ],
+        [
+          300,
+          3,
+          "distance"
+        ],
+        [
+          300,
+          5,
+          "uniform"
+        ],
+        [
+          300,
+          5,
+          "distance"
+        ],
+        [
+          300,
+          7,
+          "uniform"
+        ],
+        [
+          300,
+          7,
+          "distance"
+        ],
+        [
+          300,
+          9,
+          "uniform"
+        ],
+        [
+          300,
+          9,
+          "distance"
+        ],
+        [
+          100,
+          3,
+          "uniform"
+        ],
+        [
+          100,
+          3,
+          "distance"
+        ],
+        [
+          100,
+          5,
+          "uniform"
+        ],
+        [
+          100,
+          5,
+          "distance"
+        ],
+        [
+          100,
+          7,
+          "uniform"
+        ],
+        [
+          100,
+          7,
+          "distance"
+        ],
+        [
+          100,
+          9,
+          "uniform"
+        ],
+        [
+          100,
+          9,
+          "distance"
+        ]
+      ],
+      "data": [
+        [
+          "no_raw",
+          "none",
+          0.1556926405,
+          0.0362722665,
+          0.2069243672,
+          0.1278410194,
+          0.1323125349,
+          7705
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1536543641,
+          0.0365608373,
+          0.2052862517,
+          0.1254607388,
+          0.1302161017,
+          7705
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1522036928,
+          0.0363238331,
+          0.2035593718,
+          0.1254880933,
+          0.1275636131,
+          7705
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1519310958,
+          0.0366960587,
+          0.2037871752,
+          0.1242391491,
+          0.1277669633,
+          7705
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1512844546,
+          0.0387215535,
+          0.205927814,
+          0.1270636622,
+          0.1208618874,
+          7705
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1520881789,
+          0.0372539598,
+          0.204752031,
+          0.1270505825,
+          0.1244619232,
+          7705
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1517506537,
+          0.0373532829,
+          0.2039273822,
+          0.1328102517,
+          0.1185143273,
+          7705
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1501852575,
+          0.0360288101,
+          0.2010261874,
+          0.1276824331,
+          0.121847152,
+          7705
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1561839792,
+          0.0359608821,
+          0.2069243672,
+          0.1278410194,
+          0.133786551,
+          7677
+        ],
+        [
+          "no_raw",
+          "none",
+          0.154154653,
+          0.036245601,
+          0.2052862517,
+          0.1254607388,
+          0.1317169684,
+          7677
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1525482933,
+          0.0360926083,
+          0.2035593718,
+          0.1254880933,
+          0.1285974149,
+          7677
+        ],
+        [
+          "no_raw",
+          "none",
+          0.151885858,
+          0.0367258912,
+          0.2037871752,
+          0.1242391491,
+          0.1276312497,
+          7677
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1512386263,
+          0.038757597,
+          0.205927814,
+          0.1270636622,
+          0.1207244027,
+          7677
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1520417487,
+          0.0372884328,
+          0.204752031,
+          0.1270505825,
+          0.1243226325,
+          7677
+        ],
+        [
+          "no_raw",
+          "none",
+          0.151669864,
+          0.0374252735,
+          0.2039273822,
+          0.1328102517,
+          0.1182719582,
+          7677
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1501397259,
+          0.0360646623,
+          0.2010261874,
+          0.1276824331,
+          0.1217105572,
+          7677
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1624240682,
+          0.0289902598,
+          0.2010002507,
+          0.13111261,
+          0.1551593439,
+          4776
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1570324603,
+          0.0294251048,
+          0.1984152312,
+          0.1325522889,
+          0.1401298608,
+          4776
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1542143608,
+          0.0292302025,
+          0.19514252,
+          0.1287232096,
+          0.1387773529,
+          4776
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1511714822,
+          0.0296804635,
+          0.1931443667,
+          0.1305053544,
+          0.1298647256,
+          4776
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1577676481,
+          0.0303199465,
+          0.2005408263,
+          0.133775266,
+          0.138986852,
+          4776
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1570113417,
+          0.0309111492,
+          0.2003920617,
+          0.1306483408,
+          0.1399936226,
+          4776
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1569826177,
+          0.0311823395,
+          0.2009770363,
+          0.1323632352,
+          0.1376075816,
+          4776
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1526357199,
+          0.0300328113,
+          0.1949324525,
+          0.1281415437,
+          0.1348331636,
+          4776
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1690713121,
+          0.0146401673,
+          0.1897639641,
+          0.1581230182,
+          0.159326954,
+          2421
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1599386847,
+          0.017827983,
+          0.1845443587,
+          0.1523977871,
+          0.1428739082,
+          2421
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1570362558,
+          0.0199649727,
+          0.175096386,
+          0.1668017745,
+          0.1292106068,
+          2421
+        ],
+        [
+          "no_raw",
+          "none",
+          0.152375517,
+          0.0205096705,
+          0.1741720546,
+          0.1580499091,
+          0.1249045874,
+          2421
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1468169389,
+          0.0280958165,
+          0.1674000166,
+          0.1659586303,
+          0.1070921698,
+          2421
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1436595429,
+          0.0260885776,
+          0.1659418197,
+          0.1579849693,
+          0.1070518397,
+          2421
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1475038645,
+          0.0286755179,
+          0.1716837463,
+          0.1636083907,
+          0.1072194564,
+          2421
+        ],
+        [
+          "no_raw",
+          "none",
+          0.1444576877,
+          0.0279082713,
+          0.1730516927,
+          0.1537211301,
+          0.1066002402,
+          2421
+        ]
+      ]
+    },
+    "case_base_size_rule": {
+      "columns": [
+        "cases",
+        "k",
+        "vote",
+        "CV F1-macro mean",
+        "CV F1-macro std",
+        "within 1 SE of best"
+      ],
+      "index": [
+        100,
+        300,
+        1000,
+        0
+      ],
+      "data": [
+        [
+          2421,
+          3,
+          "uniform",
+          0.1690713121,
+          0.0146401673,
+          true
+        ],
+        [
+          4776,
+          3,
+          "uniform",
+          0.1624240682,
+          0.0289902598,
+          true
+        ],
+        [
+          7677,
+          3,
+          "uniform",
+          0.1561839792,
+          0.0359608821,
+          false
+        ],
+        [
+          7705,
+          3,
+          "uniform",
+          0.1556926405,
+          0.0362722665,
+          false
+        ]
+      ]
+    },
+    "cbr_best": {
+      "columns": [
+        "value"
+      ],
+      "index": [
+        "feature_set",
+        "weighting",
+        "size",
+        "k",
+        "vote",
+        "cv_f1_macro",
+        "cv_f1_macro_best_any_size",
+        "one_se"
+      ],
+      "data": [
+        [
+          "no_raw"
+        ],
+        [
+          "none"
+        ],
+        [
+          100
+        ],
+        [
+          3
+        ],
+        [
+          "uniform"
+        ],
+        [
+          0.1690713121
+        ],
+        [
+          0.1690713121
+        ],
+        [
+          0.0084525046
+        ]
+      ]
+    },
+    "ref_tuning_trials": {
+      "columns": [
+        "feature_set",
+        "features",
+        "params",
+        "pruned after fold 0",
+        "CV F1-macro mean",
+        "CV F1-macro std",
+        "fold 0",
+        "fold 1",
+        "fold 2",
+        "time (s)"
+      ],
+      "index": [
+        [
+          "rf",
+          0
+        ],
+        [
+          "rf",
+          1
+        ],
+        [
+          "rf",
+          2
+        ],
+        [
+          "rf",
+          3
+        ],
+        [
+          "rf",
+          4
+        ],
+        [
+          "rf",
+          5
+        ],
+        [
+          "rf",
+          6
+        ],
+        [
+          "rf",
+          7
+        ],
+        [
+          "rf",
+          8
+        ],
+        [
+          "rf",
+          9
+        ],
+        [
+          "rf",
+          10
+        ],
+        [
+          "rf",
+          11
+        ],
+        [
+          "rf",
+          12
+        ],
+        [
+          "rf",
+          13
+        ],
+        [
+          "rf",
+          14
+        ],
+        [
+          "rf",
+          15
+        ],
+        [
+          "rf",
+          16
+        ],
+        [
+          "rf",
+          17
+        ],
+        [
+          "rf",
+          18
+        ],
+        [
+          "rf",
+          19
+        ],
+        [
+          "lgb",
+          0
+        ],
+        [
+          "lgb",
+          1
+        ],
+        [
+          "lgb",
+          2
+        ],
+        [
+          "lgb",
+          3
+        ],
+        [
+          "lgb",
+          4
+        ],
+        [
+          "lgb",
+          5
+        ],
+        [
+          "lgb",
+          6
+        ],
+        [
+          "lgb",
+          7
+        ],
+        [
+          "lgb",
+          8
+        ],
+        [
+          "lgb",
+          9
+        ],
+        [
+          "lgb",
+          10
+        ],
+        [
+          "lgb",
+          11
+        ],
+        [
+          "lgb",
+          12
+        ],
+        [
+          "lgb",
+          13
+        ],
+        [
+          "lgb",
+          14
+        ],
+        [
+          "lgb",
+          15
+        ],
+        [
+          "lgb",
+          16
+        ],
+        [
+          "lgb",
+          17
+        ],
+        [
+          "lgb",
+          18
+        ],
+        [
+          "lgb",
+          19
+        ],
+        [
+          "lr",
+          0
+        ],
+        [
+          "lr",
+          1
+        ],
+        [
+          "lr",
+          2
+        ],
+        [
+          "lr",
+          3
+        ],
+        [
+          "lr",
+          4
+        ],
+        [
+          "lr",
+          5
+        ],
+        [
+          "lr",
+          6
+        ],
+        [
+          "lr",
+          7
+        ],
+        [
+          "lr",
+          8
+        ],
+        [
+          "lr",
+          9
+        ],
+        [
+          "lr",
+          10
+        ],
+        [
+          "lr",
+          11
+        ],
+        [
+          "lr",
+          12
+        ],
+        [
+          "lr",
+          13
+        ],
+        [
+          "lr",
+          14
+        ],
+        [
+          "lr",
+          15
+        ],
+        [
+          "lr",
+          16
+        ],
+        [
+          "lr",
+          17
+        ],
+        [
+          "lr",
+          18
+        ],
+        [
+          "lr",
+          19
+        ]
+      ],
+      "data": [
+        [
+          "stage1_primary",
+          249,
+          "{\"n_estimators\": 200, \"class_weight\": \"balanced_subsample\"}",
+          false,
+          0.0440286171,
+          0.0319018496,
+          0.0745695115,
+          0.0575163399,
+          0.0,
+          39.097001761
+        ],
+        [
+          "stage1_train",
+          249,
+          "{\"n_estimators\": 200, \"class_weight\": \"balanced_subsample\"}",
+          false,
+          0.0500013683,
+          0.0381300648,
+          0.092487765,
+          0.0575163399,
+          0.0,
+          38.271709901
+        ],
+        [
+          "no_raw",
+          186,
+          "{\"n_estimators\": 200, \"class_weight\": \"balanced_subsample\"}",
+          false,
+          0.0368857528,
+          0.026143261,
+          0.0531409185,
+          0.0575163399,
+          0.0,
+          34.576034905
+        ],
+        [
+          "residual",
+          117,
+          "{\"n_estimators\": 200, \"class_weight\": \"balanced_subsample\"}",
+          false,
+          0.1448969543,
+          0.0888340623,
+          0.213261382,
+          0.2019943367,
+          0.0194351441,
+          29.916822356
+        ],
+        [
+          "stage1_primary",
+          249,
+          "{\"n_estimators\": 100, \"max_depth\": 40, \"min_samples_leaf\": 2, \"max_features\": \"log2\", \"class_weight\": \"balanced_subsample\"}",
+          true,
+          null,
+          null,
+          0.0260272122,
+          null,
+          null,
+          2.213492913
+        ],
+        [
+          "stage1_primary",
+          249,
+          "{\"n_estimators\": 200, \"max_depth\": 40, \"min_samples_leaf\": 10, \"max_features\": 0.1, \"class_weight\": \"balanced_subsample\"}",
+          true,
+          null,
+          null,
+          0.0536869093,
+          null,
+          null,
+          16.495957533
+        ],
+        [
+          "no_raw",
+          186,
+          "{\"n_estimators\": 100, \"max_depth\": 40, \"min_samples_leaf\": 10, \"max_features\": 0.1, \"class_weight\": null}",
+          true,
+          null,
+          null,
+          0.0891615465,
+          null,
+          null,
+          5.204855125
+        ],
+        [
+          "residual",
+          117,
+          "{\"n_estimators\": 200, \"max_depth\": 10, \"min_samples_leaf\": 10, \"max_features\": 0.1, \"class_weight\": null}",
+          false,
+          0.1232078178,
+          0.0388530585,
+          0.1267965711,
+          0.1688969211,
+          0.0739299611,
+          24.798113373
+        ],
+        [
+          "no_raw",
+          186,
+          "{\"n_estimators\": 200, \"max_depth\": null, \"min_samples_leaf\": 1, \"max_features\": \"sqrt\", \"class_weight\": null}",
+          true,
+          null,
+          null,
+          0.0804542173,
+          null,
+          null,
+          7.672881719
+        ],
+        [
+          "stage1_primary",
+          249,
+          "{\"n_estimators\": 100, \"max_depth\": null, \"min_samples_leaf\": 10, \"max_features\": \"sqrt\", \"class_weight\": \"balanced_subsample\"}",
+          true,
+          null,
+          null,
+          0.0260665028,
+          null,
+          null,
+          5.33125752
+        ],
+        [
+          "stage1_primary",
+          249,
+          "{\"n_estimators\": 100, \"max_depth\": 10, \"min_samples_leaf\": 5, \"max_features\": \"sqrt\", \"class_weight\": \"balanced_subsample\"}",
+          true,
+          null,
+          null,
+          0.0208656092,
+          null,
+          null,
+          3.968045225
+        ],
+        [
+          "stage1_primary",
+          249,
+          "{\"n_estimators\": 100, \"max_depth\": null, \"min_samples_leaf\": 2, \"max_features\": 0.3, \"class_weight\": null}",
+          true,
+          null,
+          null,
+          0.0755077658,
+          null,
+          null,
+          17.646889618
+        ],
+        [
+          "stage1_primary",
+          249,
+          "{\"n_estimators\": 100, \"max_depth\": 10, \"min_samples_leaf\": 1, \"max_features\": 0.3, \"class_weight\": \"balanced_subsample\"}",
+          true,
+          null,
+          null,
+          0.0412067697,
+          null,
+          null,
+          24.60814621
+        ],
+        [
+          "stage1_train",
+          249,
+          "{\"n_estimators\": 200, \"max_depth\": 10, \"min_samples_leaf\": 1, \"max_features\": 0.1, \"class_weight\": \"balanced_subsample\"}",
+          true,
+          null,
+          null,
+          0.0794505644,
+          null,
+          null,
+          14.684944751
+        ],
+        [
+          "no_raw",
+          186,
+          "{\"n_estimators\": 200, \"max_depth\": 10, \"min_samples_leaf\": 2, \"max_features\": \"sqrt\", \"class_weight\": \"balanced_subsample\"}",
+          true,
+          null,
+          null,
+          0.0716061012,
+          null,
+          null,
+          7.925951126
+        ],
+        [
+          "residual",
+          117,
+          "{\"n_estimators\": 400, \"max_depth\": 40, \"min_samples_leaf\": 10, \"max_features\": \"log2\", \"class_weight\": null}",
+          false,
+          0.1347913553,
+          0.0425834725,
+          0.1328306965,
+          0.1878979264,
+          0.0836454432,
+          32.998157796
+        ],
+        [
+          "no_raw",
+          186,
+          "{\"n_estimators\": 400, \"max_depth\": 20, \"min_samples_leaf\": 5, \"max_features\": \"sqrt\", \"class_weight\": \"balanced_subsample\"}",
+          true,
+          null,
+          null,
+          0.0733830676,
+          null,
+          null,
+          20.382813923
+        ],
+        [
+          "residual",
+          117,
+          "{\"n_estimators\": 400, \"max_depth\": null, \"min_samples_leaf\": 10, \"max_features\": 0.1, \"class_weight\": null}",
+          true,
+          null,
+          null,
+          0.1065906377,
+          null,
+          null,
+          16.199642306
+        ],
+        [
+          "stage1_primary",
+          249,
+          "{\"n_estimators\": 100, \"max_depth\": 10, \"min_samples_leaf\": 5, \"max_features\": 0.3, \"class_weight\": null}",
+          true,
+          null,
+          null,
+          0.0764528015,
+          null,
+          null,
+          16.786284564
+        ],
+        [
+          "residual",
+          117,
+          "{\"n_estimators\": 100, \"max_depth\": 40, \"min_samples_leaf\": 5, \"max_features\": \"log2\", \"class_weight\": null}",
+          false,
+          0.1393880977,
+          0.0374358541,
+          0.1500937319,
+          0.1789374721,
+          0.0891330891,
+          8.584833231
+        ],
+        [
+          "stage1_primary",
+          249,
+          "{\"n_estimators\": 200, \"class_weight\": \"balanced\"}",
+          false,
+          0.0604233501,
+          0.0547321547,
+          0.04874019,
+          0.0,
+          0.1325298603,
+          152.43749205
+        ],
+        [
+          "stage1_train",
+          249,
+          "{\"n_estimators\": 200, \"class_weight\": \"balanced\"}",
+          false,
+          0.0509973421,
+          0.0439301284,
+          0.0457675638,
+          0.0,
+          0.1072244624,
+          152.5509371
+        ],
+        [
+          "no_raw",
+          186,
+          "{\"n_estimators\": 200, \"class_weight\": \"balanced\"}",
+          false,
+          0.0330821747,
+          0.0124835792,
+          0.034489516,
+          0.0476190476,
+          0.0171379606,
+          117.270773817
+        ],
+        [
+          "residual",
+          117,
+          "{\"n_estimators\": 200, \"class_weight\": \"balanced\"}",
+          false,
+          0.1416010689,
+          0.0433149772,
+          0.1326803361,
+          0.1985456832,
+          0.0935771876,
+          79.248919689
+        ],
+        [
+          "stage1_primary",
+          249,
+          "{\"n_estimators\": 200, \"learning_rate\": 0.021797167556513685, \"num_leaves\": 63, \"min_child_samples\": 5, \"colsample_bytree\": 0.5922093479309635, \"reg_lambda\": 0.015328642994977756, \"class_weight\": \"balanced\"}",
+          false,
+          0.0515983909,
+          0.0473870166,
+          0.0403638374,
+          0.0,
+          0.1144313353,
+          66.608658945
+        ],
+        [
+          "residual",
+          117,
+          "{\"n_estimators\": 300, \"learning_rate\": 0.04298793647639331, \"num_leaves\": 63, \"min_child_samples\": 50, \"colsample_bytree\": 0.6040594874342018, \"reg_lambda\": 0.33580259601078283, \"class_weight\": \"balanced\"}",
+          false,
+          0.1580921703,
+          0.0407845447,
+          0.1745536111,
+          0.1977345567,
+          0.101988343,
+          60.998459917
+        ],
+        [
+          "stage1_train",
+          249,
+          "{\"n_estimators\": 200, \"learning_rate\": 0.02719403566376421, \"num_leaves\": 7, \"min_child_samples\": 50, \"colsample_bytree\": 0.9787360345339586, \"reg_lambda\": 5.934756183514231, \"class_weight\": \"balanced\"}",
+          true,
+          null,
+          null,
+          0.0104083545,
+          null,
+          null,
+          22.83109051
+        ],
+        [
+          "no_raw",
+          186,
+          "{\"n_estimators\": 100, \"learning_rate\": 0.022347704306952963, \"num_leaves\": 31, \"min_child_samples\": 5, \"colsample_bytree\": 0.5054092933950806, \"reg_lambda\": 1.6014631906782943, \"class_weight\": \"balanced\"}",
+          true,
+          null,
+          null,
+          0.0479169538,
+          null,
+          null,
+          8.800495502
+        ],
+        [
+          "no_raw",
+          186,
+          "{\"n_estimators\": 300, \"learning_rate\": 0.0402708819818103, \"num_leaves\": 7, \"min_child_samples\": 5, \"colsample_bytree\": 0.9313371680184797, \"reg_lambda\": 0.003939056880980291, \"class_weight\": null}",
+          false,
+          0.0643905073,
+          0.0528849193,
+          0.1295344933,
+          0.0,
+          0.0636370285,
+          81.30093302
+        ],
+        [
+          "stage1_train",
+          249,
+          "{\"n_estimators\": 100, \"learning_rate\": 0.031942595916169346, \"num_leaves\": 15, \"min_child_samples\": 20, \"colsample_bytree\": 0.6014687965000836, \"reg_lambda\": 0.0661846363364324, \"class_weight\": null}",
+          false,
+          0.0550892812,
+          0.0341251769,
+          0.1028510497,
+          0.0372001958,
+          0.0252165983,
+          31.262088866
+        ],
+        [
+          "stage1_primary",
+          249,
+          "{\"n_estimators\": 300, \"learning_rate\": 0.025666046209709897, \"num_leaves\": 7, \"min_child_samples\": 20, \"colsample_bytree\": 0.6337282192548268, \"reg_lambda\": 0.1112062353880503, \"class_weight\": null}",
+          false,
+          0.0640576647,
+          0.0336982055,
+          0.1072633204,
+          0.0250391236,
+          0.0598705502,
+          95.774769864
+        ],
+        [
+          "residual",
+          117,
+          "{\"n_estimators\": 300, \"learning_rate\": 0.024339172080402677, \"num_leaves\": 63, \"min_child_samples\": 10, \"colsample_bytree\": 0.8630289092832792, \"reg_lambda\": 2.1550872115014013, \"class_weight\": null}",
+          false,
+          0.1392058442,
+          0.0416950453,
+          0.1621039136,
+          0.1748150078,
+          0.0806986113,
+          84.428012974
+        ],
+        [
+          "stage1_primary",
+          249,
+          "{\"n_estimators\": 100, \"learning_rate\": 0.023566347231912633, \"num_leaves\": 15, \"min_child_samples\": 5, \"colsample_bytree\": 0.595569558795437, \"reg_lambda\": 1.9356117496319876, \"class_weight\": \"balanced\"}",
+          true,
+          null,
+          null,
+          0.0473027638,
+          null,
+          null,
+          10.638218385
+        ],
+        [
+          "stage1_train",
+          249,
+          "{\"n_estimators\": 200, \"learning_rate\": 0.02686536721002485, \"num_leaves\": 7, \"min_child_samples\": 20, \"colsample_bytree\": 0.9921420166532556, \"reg_lambda\": 0.01219665150366073, \"class_weight\": null}",
+          true,
+          null,
+          null,
+          0.0709073107,
+          null,
+          null,
+          28.132548204
+        ],
+        [
+          "stage1_train",
+          249,
+          "{\"n_estimators\": 300, \"learning_rate\": 0.10203626882810517, \"num_leaves\": 31, \"min_child_samples\": 20, \"colsample_bytree\": 0.6907606960164576, \"reg_lambda\": 0.010645484275031362, \"class_weight\": null}",
+          false,
+          0.0392847679,
+          0.0555570516,
+          0.1178543037,
+          0.0,
+          0.0,
+          72.657822257
+        ],
+        [
+          "stage1_primary",
+          249,
+          "{\"n_estimators\": 200, \"learning_rate\": 0.025887699172328735, \"num_leaves\": 7, \"min_child_samples\": 20, \"colsample_bytree\": 0.6343281852389641, \"reg_lambda\": 4.422416601617685, \"class_weight\": null}",
+          false,
+          0.0543799849,
+          0.0270629058,
+          0.0844370129,
+          0.0188323917,
+          0.0598705502,
+          60.867091899
+        ],
+        [
+          "no_raw",
+          186,
+          "{\"n_estimators\": 300, \"learning_rate\": 0.25105158428340796, \"num_leaves\": 31, \"min_child_samples\": 5, \"colsample_bytree\": 0.8263841049286733, \"reg_lambda\": 0.008074232538013001, \"class_weight\": null}",
+          false,
+          0.1014928579,
+          0.0577208173,
+          0.161041662,
+          0.0233656475,
+          0.1200712643,
+          49.930470679
+        ],
+        [
+          "no_raw",
+          186,
+          "{\"n_estimators\": 100, \"learning_rate\": 0.09993543400040372, \"num_leaves\": 15, \"min_child_samples\": 10, \"colsample_bytree\": 0.8162159125010868, \"reg_lambda\": 5.686040623731804, \"class_weight\": \"balanced\"}",
+          false,
+          0.0868970244,
+          0.0620854781,
+          0.1194556215,
+          0.0,
+          0.1412354516,
+          30.097157893
+        ],
+        [
+          "no_raw",
+          186,
+          "{\"n_estimators\": 300, \"learning_rate\": 0.039271803099611584, \"num_leaves\": 7, \"min_child_samples\": 10, \"colsample_bytree\": 0.8744975025458299, \"reg_lambda\": 1.6331023776881863, \"class_weight\": null}",
+          false,
+          0.0664391753,
+          0.0380630163,
+          0.1174471201,
+          0.0260411776,
+          0.0558292282,
+          91.605016432
+        ],
+        [
+          "stage1_train",
+          249,
+          "{\"n_estimators\": 200, \"learning_rate\": 0.03707506513521399, \"num_leaves\": 15, \"min_child_samples\": 5, \"colsample_bytree\": 0.8822042886146488, \"reg_lambda\": 0.2653671643369525, \"class_weight\": \"balanced\"}",
+          false,
+          0.0570962413,
+          0.0405950578,
+          0.0804527821,
+          0.0,
+          0.0908359418,
+          84.288298148
+        ],
+        [
+          "stage1_primary",
+          249,
+          "{\"C\": 1.0, \"class_weight\": \"balanced\"}",
+          false,
+          0.1497687588,
+          0.0854859222,
+          0.0959327513,
+          0.0829422825,
+          0.2704312427,
+          2.212641889
+        ],
+        [
+          "stage1_train",
+          249,
+          "{\"C\": 1.0, \"class_weight\": \"balanced\"}",
+          false,
+          0.1497687588,
+          0.0854859222,
+          0.0959327513,
+          0.0829422825,
+          0.2704312427,
+          2.624512444
+        ],
+        [
+          "no_raw",
+          186,
+          "{\"C\": 1.0, \"class_weight\": \"balanced\"}",
+          false,
+          0.1483213907,
+          0.0509807681,
+          0.1132518133,
+          0.111302063,
+          0.2204102959,
+          1.901321636
+        ],
+        [
+          "residual",
+          117,
+          "{\"C\": 1.0, \"class_weight\": \"balanced\"}",
+          false,
+          0.2062732805,
+          0.0373337126,
+          0.2350046166,
+          0.2302689457,
+          0.1535462791,
+          5.603718742
+        ],
+        [
+          "stage1_train",
+          249,
+          "{\"C\": 100.0, \"class_weight\": \"balanced\"}",
+          true,
+          null,
+          null,
+          0.0803561121,
+          null,
+          null,
+          2.065160232
+        ],
+        [
+          "stage1_primary",
+          249,
+          "{\"C\": 0.01, \"class_weight\": \"balanced\"}",
+          true,
+          null,
+          null,
+          0.1083747066,
+          null,
+          null,
+          2.023085646
+        ],
+        [
+          "residual",
+          117,
+          "{\"C\": 0.01, \"class_weight\": null}",
+          false,
+          0.1678369805,
+          0.0697778279,
+          0.2081072871,
+          0.225721983,
+          0.0696816715,
+          4.218835218
+        ],
+        [
+          "stage1_primary",
+          249,
+          "{\"C\": 10.0, \"class_weight\": \"balanced\"}",
+          true,
+          null,
+          null,
+          0.0808402882,
+          null,
+          null,
+          0.492567422
+        ],
+        [
+          "stage1_train",
+          249,
+          "{\"C\": 1.0, \"class_weight\": null}",
+          true,
+          null,
+          null,
+          0.0655891651,
+          null,
+          null,
+          0.524315244
+        ],
+        [
+          "stage1_train",
+          249,
+          "{\"C\": 0.01, \"class_weight\": \"balanced\"}",
+          true,
+          null,
+          null,
+          0.1083747066,
+          null,
+          null,
+          1.477772811
+        ],
+        [
+          "residual",
+          117,
+          "{\"C\": 100.0, \"class_weight\": null}",
+          false,
+          0.176668011,
+          0.0568298754,
+          0.2023252574,
+          0.229799462,
+          0.0978793137,
+          1.93483236
+        ],
+        [
+          "stage1_primary",
+          249,
+          "{\"C\": 100.0, \"class_weight\": \"balanced\"}",
+          true,
+          null,
+          null,
+          0.0803561121,
+          null,
+          null,
+          0.491707442
+        ],
+        [
+          "stage1_train",
+          249,
+          "{\"C\": 0.01, \"class_weight\": null}",
+          true,
+          null,
+          null,
+          0.0947588939,
+          null,
+          null,
+          4.300126651
+        ],
+        [
+          "no_raw",
+          186,
+          "{\"C\": 0.01, \"class_weight\": null}",
+          true,
+          null,
+          null,
+          0.1123920291,
+          null,
+          null,
+          2.520130472
+        ],
+        [
+          "residual",
+          117,
+          "{\"C\": 0.01, \"class_weight\": \"balanced\"}",
+          false,
+          0.1616672254,
+          0.0733108264,
+          0.2183895122,
+          0.2084636,
+          0.0581485639,
+          3.960755279
+        ],
+        [
+          "stage1_primary",
+          249,
+          "{\"C\": 10.0, \"class_weight\": null}",
+          true,
+          null,
+          null,
+          0.0476110019,
+          null,
+          null,
+          0.606525538
+        ],
+        [
+          "no_raw",
+          186,
+          "{\"C\": 10.0, \"class_weight\": \"balanced\"}",
+          true,
+          null,
+          null,
+          0.0995002619,
+          null,
+          null,
+          0.448225157
+        ],
+        [
+          "no_raw",
+          186,
+          "{\"C\": 100.0, \"class_weight\": null}",
+          true,
+          null,
+          null,
+          0.0798656421,
+          null,
+          null,
+          0.318756612
+        ],
+        [
+          "no_raw",
+          186,
+          "{\"C\": 0.01, \"class_weight\": \"balanced\"}",
+          true,
+          null,
+          null,
+          0.1239995759,
+          null,
+          null,
+          1.422126572
+        ],
+        [
+          "stage1_train",
+          249,
+          "{\"C\": 100.0, \"class_weight\": null}",
+          true,
+          null,
+          null,
+          0.0421959023,
+          null,
+          null,
+          0.576376266
+        ]
+      ]
+    },
+    "ref_tuning_summary": {
+      "columns": [
+        "default config",
+        "tuned config",
+        "CV F1 default",
+        "CV F1 tuned",
+        "tuned fold 0",
+        "tuned fold 1",
+        "tuned fold 2",
+        "configurations evaluated",
+        "distinct models fitted per fold",
+        "pruned",
+        "tuning time (s)",
+        "source",
+        "CV gain from tuning"
+      ],
+      "index": [
+        "CBR-KNN",
+        "Random Forest",
+        "LightGBM",
+        "Logistic Regression"
+      ],
+      "data": [
+        [
+          "stage1_primary, none, all cases, k=5, uniform",
+          "no_raw, none, size 100, k=3, uniform",
+          0.148280363,
+          0.1690713121,
+          0.1897639641,
+          0.1581230182,
+          0.159326954,
+          152,
+          19,
+          0,
+          null,
+          "3.b",
+          0.0207909491
+        ],
+        [
+          "stage1_primary, library defaults",
+          "residual, {\"n_estimators\": 200, \"class_weight\": \"balanced_subsample\"}",
+          0.0440286171,
+          0.1448969543,
+          0.213261382,
+          0.2019943367,
+          0.0194351441,
+          20,
+          20,
+          13,
+          367.364753759,
+          "tuned in this run",
+          0.1008683371
+        ],
+        [
+          "stage1_primary, library defaults",
+          "residual, {\"n_estimators\": 300, \"learning_rate\": 0.04298793647639331, \"num_leaves\": 63, \"min_child_samples\": 50, \"colsample_bytree\": 0.6040594874342018, \"reg_lambda\": 0.33580259601078283, \"class_weight\": \"balanced\"}",
+          0.0604233501,
+          0.1580921703,
+          0.1745536111,
+          0.1977345567,
+          0.101988343,
+          20,
+          20,
+          4,
+          1381.731463452,
+          "tuned in this run",
+          0.0976688202
+        ],
+        [
+          "stage1_primary, library defaults",
+          "residual, {\"C\": 1.0, \"class_weight\": \"balanced\"}",
+          0.1497687588,
+          0.2062732805,
+          0.2350046166,
+          0.2302689457,
+          0.1535462791,
+          20,
+          20,
+          13,
+          39.723859324,
+          "tuned in this run",
+          0.0565045216
+        ]
+      ]
+    },
+    "test_results": {
+      "columns": [
+        "role",
+        "F1-macro",
+        "Balanced acc",
+        "Accuracy",
+        "MCC",
+        "Component acc",
+        "Stage acc",
+        "Accuracy without long scenario",
+        "F1-macro full-gap scenarios",
+        "Fit (s)",
+        "Predict (ms/row)"
+      ],
+      "index": [
+        "CBR-KNN (tuned)",
+        "CBR-KNN (default)",
+        "Dummy (most frequent)",
+        "Dummy (stratified)",
+        "Nearest Centroid",
+        "Random Forest (default)",
+        "Random Forest (tuned)",
+        "LightGBM (default)",
+        "LightGBM (tuned)",
+        "Logistic Regression (default)",
+        "Logistic Regression (tuned)"
+      ],
+      "data": [
+        [
+          "CBR (method)",
+          0.1055449227,
+          0.1261641223,
+          0.1424277457,
+          0.0723346264,
+          0.2871676301,
+          0.5683236994,
+          0.1339130435,
+          0.1055449227,
+          0.03942569,
+          1.3451237531
+        ],
+        [
+          "CBR (method)",
+          0.134805503,
+          0.1600617355,
+          0.2157225434,
+          0.1301035147,
+          0.309132948,
+          0.5831213873,
+          0.172173913,
+          0.134805503,
+          0.096817592,
+          3.9614576696
+        ],
+        [
+          "reference",
+          0.012246501,
+          0.0833333333,
+          0.0793063584,
+          0.0,
+          0.1916763006,
+          0.5047398844,
+          0.1491304348,
+          0.012246501,
+          0.005948806,
+          0.0005993836
+        ],
+        [
+          "reference",
+          0.0528187611,
+          0.0674225846,
+          0.0820809249,
+          0.0009605948,
+          0.2425433526,
+          0.5280924855,
+          0.0582608696,
+          0.0528187611,
+          0.004948155,
+          0.0015992037
+        ],
+        [
+          "reference",
+          0.1755958636,
+          0.2102762348,
+          0.1523699422,
+          0.1234560964,
+          0.2823121387,
+          0.5223121387,
+          0.2347826087,
+          0.1755958636,
+          0.054784903,
+          0.0049352458
+        ],
+        [
+          "reference",
+          0.1471922334,
+          0.1489300412,
+          0.1047398844,
+          0.072016524,
+          0.1778034682,
+          0.2825433526,
+          0.1952173913,
+          0.1471922334,
+          18.512044502,
+          0.0356890368
+        ],
+        [
+          "reference",
+          0.095121788,
+          0.2342592087,
+          0.1264739884,
+          0.0507543725,
+          0.2638150289,
+          0.5329479769,
+          0.1395652174,
+          0.095121788,
+          11.936692911,
+          0.0408605674
+        ],
+        [
+          "reference",
+          0.1463884778,
+          0.125932358,
+          0.1750289017,
+          0.1552484426,
+          0.3121387283,
+          0.3627745665,
+          0.2773913043,
+          0.1463884778,
+          59.154035562,
+          0.1921161739
+        ],
+        [
+          "reference",
+          0.0793216642,
+          0.2120086836,
+          0.0772254335,
+          0.0407250778,
+          0.3551445087,
+          0.5956069364,
+          0.1356521739,
+          0.0793216642,
+          27.148382721,
+          0.3340804777
+        ],
+        [
+          "reference",
+          0.2339021334,
+          0.2474257713,
+          0.1840462428,
+          0.1754047042,
+          0.332716763,
+          0.5160693642,
+          0.2943478261,
+          0.2339021334,
+          1.289614302,
+          0.008660582
+        ],
+        [
+          "reference",
+          0.1658493972,
+          0.2608267894,
+          0.1431213873,
+          0.088575275,
+          0.321849711,
+          0.5875144509,
+          0.1913043478,
+          0.1658493972,
+          5.516954172,
+          0.0055602705
+        ]
+      ]
+    },
+    "bootstrap_ci": {
+      "columns": [
+        "F1-macro",
+        "CI low",
+        "CI high",
+        "diff (model - CBR)",
+        "diff CI low",
+        "diff CI high",
+        "CBR significantly better",
+        "model significantly better",
+        "CBR non-inferior (margin 0.1)"
+      ],
+      "index": [
+        "CBR-KNN (tuned)",
+        "CBR-KNN (default)",
+        "Dummy (most frequent)",
+        "Dummy (stratified)",
+        "Nearest Centroid",
+        "Random Forest (default)",
+        "Random Forest (tuned)",
+        "LightGBM (default)",
+        "LightGBM (tuned)",
+        "Logistic Regression (default)",
+        "Logistic Regression (tuned)"
+      ],
+      "data": [
+        [
+          0.1055449227,
+          0.0685553171,
+          0.1508927813,
+          0.0,
+          0.0,
+          0.0,
+          false,
+          false,
+          null
+        ],
+        [
+          0.134805503,
+          0.0942865207,
+          0.1810683739,
+          0.0287077311,
+          0.0097294885,
+          0.0484266871,
+          false,
+          true,
+          true
+        ],
+        [
+          0.012246501,
+          0.0060776858,
+          0.0191813392,
+          -0.0938974542,
+          -0.1374531288,
+          -0.0554113694,
+          true,
+          false,
+          true
+        ],
+        [
+          0.0528187611,
+          0.0436139614,
+          0.0613764945,
+          -0.0538187783,
+          -0.1006451434,
+          -0.0148983546,
+          true,
+          false,
+          true
+        ],
+        [
+          0.1755958636,
+          0.1179747719,
+          0.2284933623,
+          0.0666162788,
+          0.0019792347,
+          0.1314374144,
+          false,
+          true,
+          false
+        ],
+        [
+          0.1471922334,
+          0.1197316671,
+          0.1761111696,
+          0.042950645,
+          -0.0086830516,
+          0.0940845768,
+          false,
+          false,
+          true
+        ],
+        [
+          0.095121788,
+          0.0538548218,
+          0.1344428598,
+          -0.0122508814,
+          -0.0692476961,
+          0.0369977794,
+          false,
+          false,
+          true
+        ],
+        [
+          0.1463884778,
+          0.1162384635,
+          0.1803797357,
+          0.0423645455,
+          -0.0099658042,
+          0.0932887099,
+          false,
+          false,
+          true
+        ],
+        [
+          0.0793216642,
+          0.0409365181,
+          0.1139441472,
+          -0.0281547266,
+          -0.0784609301,
+          0.0194924806,
+          false,
+          false,
+          true
+        ],
+        [
+          0.2339021334,
+          0.1515795992,
+          0.2884826923,
+          0.1221719646,
+          0.0477922698,
+          0.1880816936,
+          false,
+          true,
+          false
+        ],
+        [
+          0.1658493972,
+          0.104119147,
+          0.211032963,
+          0.0548027414,
+          -0.0102209624,
+          0.1111211365,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    "f1_subsets": {
+      "columns": [
+        "excluded scenarios",
+        "rule",
+        "scenarios",
+        "test rows",
+        "CBR-KNN (tuned) F1-macro",
+        "Random Forest (tuned) F1-macro",
+        "LightGBM (tuned) F1-macro",
+        "Logistic Regression (tuned) F1-macro",
+        "Random Forest (default) F1-macro",
+        "CBR CI low",
+        "CBR CI high",
+        "CBR - RF (tuned)",
+        "CBR - RF (tuned) CI low",
+        "CBR - RF (tuned) CI high"
+      ],
+      "index": [
+        "all scenarios",
+        "targets not in data"
+      ],
+      "data": [
+        [
+          "none",
+          "-",
+          12,
+          4325,
+          0.1055449227,
+          0.095121788,
+          0.0793216642,
+          0.1658493972,
+          0.1471922334,
+          0.0685553171,
+          0.1508927813,
+          0.0122508814,
+          -0.0369977794,
+          0.0692476961
+        ],
+        [
+          "none",
+          "auto set",
+          12,
+          4325,
+          0.1055449227,
+          0.095121788,
+          0.0793216642,
+          0.1658493972,
+          0.1471922334,
+          0.0685553171,
+          0.1508927813,
+          0.0122508814,
+          -0.0369977794,
+          0.0692476961
+        ]
+      ]
+    },
+    "fair_comparison": {
+      "columns": [
+        "CBR",
+        "CBR test F1-macro",
+        "reference test F1-macro",
+        "diff (CBR - ref)",
+        "diff CI low",
+        "diff CI high",
+        "CBR significantly better",
+        "reference significantly better",
+        "CBR non-inferior (margin 0.1)",
+        "CBR CV F1",
+        "reference CV F1",
+        "CV folds CBR > ref"
+      ],
+      "index": [
+        [
+          "tuned vs tuned",
+          "Random Forest (tuned)"
+        ],
+        [
+          "default vs default",
+          "Random Forest (default)"
+        ],
+        [
+          "tuned vs tuned",
+          "LightGBM (tuned)"
+        ],
+        [
+          "default vs default",
+          "LightGBM (default)"
+        ],
+        [
+          "tuned vs tuned",
+          "Logistic Regression (tuned)"
+        ],
+        [
+          "default vs default",
+          "Logistic Regression (default)"
+        ]
+      ],
+      "data": [
+        [
+          "CBR-KNN (tuned)",
+          0.1055449227,
+          0.095121788,
+          0.0122508814,
+          -0.0369977794,
+          0.0692476961,
+          false,
+          false,
+          true,
+          0.1690713121,
+          0.1448969543,
+          "1/3"
+        ],
+        [
+          "CBR-KNN (default)",
+          0.134805503,
+          0.1471922334,
+          -0.0142429139,
+          -0.0637590935,
+          0.0380614094,
+          false,
+          false,
+          true,
+          0.148280363,
+          0.0440286171,
+          "3/3"
+        ],
+        [
+          "CBR-KNN (tuned)",
+          0.1055449227,
+          0.0793216642,
+          0.0281547266,
+          -0.0194924806,
+          0.0784609301,
+          false,
+          false,
+          true,
+          0.1690713121,
+          0.1580921703,
+          "2/3"
+        ],
+        [
+          "CBR-KNN (default)",
+          0.134805503,
+          0.1463884778,
+          -0.0136568144,
+          -0.0676470476,
+          0.0405801901,
+          false,
+          false,
+          true,
+          0.148280363,
+          0.0604233501,
+          "2/3"
+        ],
+        [
+          "CBR-KNN (tuned)",
+          0.1055449227,
+          0.1658493972,
+          -0.0548027414,
+          -0.1111211365,
+          0.0102209624,
+          false,
+          false,
+          false,
+          0.1690713121,
+          0.2062732805,
+          "1/3"
+        ],
+        [
+          "CBR-KNN (default)",
+          0.134805503,
+          0.2339021334,
+          -0.0934642335,
+          -0.1607102657,
+          -0.0231166962,
+          false,
+          true,
+          false,
+          0.148280363,
+          0.1497687588,
+          "2/3"
+        ]
+      ]
+    },
+    "per_scenario": {
+      "columns": [
+        "attack_id",
+        "targets",
+        "test rows",
+        "gap",
+        "full gap",
+        "CBR precision",
+        "CBR recall",
+        "CBR F1",
+        "CBR component acc",
+        "RF recall"
+      ],
+      "index": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "data": [
+        [
+          "A101,A201,A209,A211,A420",
+          "P1_B2016;P1_FT01;P1_PCV01D;P1_PIT01",
+          90,
+          0,
+          true,
+          0.0156950673,
+          0.0777777778,
+          0.026119403,
+          0.1555555556,
+          0.9888888889
+        ],
+        [
+          "A102,A105,A207,A302,A305",
+          "P1_B3004;P1_LCV01D;P1_LIT01",
+          95,
+          0,
+          true,
+          0.0444444444,
+          0.0421052632,
+          0.0432432432,
+          0.8842105263,
+          0.8526315789
+        ],
+        [
+          "A103,A202,A215,A217,A407,A416",
+          "P1_B3005;P1_FCV03D;P1_FT03;P1_LIT01",
+          135,
+          0,
+          true,
+          0.1029185868,
+          0.4962962963,
+          0.1704834606,
+          0.7037037037,
+          0.6888888889
+        ],
+        [
+          "A104,A205,A212,A214,A304,A310",
+          "P3_LCP01D;P3_LCV01D;P3_LIT01",
+          2025,
+          0,
+          true,
+          0.7857142857,
+          0.1520987654,
+          0.2548613984,
+          0.1945679012,
+          0.1116049383
+        ],
+        [
+          "A106,A213,A417",
+          "P1_PP04;P1_PP04SP",
+          545,
+          0,
+          true,
+          0.0,
+          0.0,
+          0.0,
+          0.0495412844,
+          0.0
+        ],
+        [
+          "A107,A307,A402,A405",
+          "P1_B4002;P1_FCV01D;P1_TIT01",
+          506,
+          0,
+          true,
+          0.1980558931,
+          0.3221343874,
+          0.245297216,
+          0.3221343874,
+          0.0
+        ],
+        [
+          "A203,A208,A210,A401",
+          "P2_AutoSD;P2_ManualSD;P2_SCO;P2_SIT01",
+          39,
+          0,
+          true,
+          0.1063829787,
+          0.1282051282,
+          0.1162790698,
+          0.1282051282,
+          0.0
+        ],
+        [
+          "A204,A206,A422",
+          "P1_B2016;P1_PCV01D;P1_PIT01;P2_AutoSD;P2_SCO;P2_SIT01",
+          166,
+          0,
+          true,
+          0.0344827586,
+          0.0301204819,
+          0.0321543408,
+          0.186746988,
+          0.0
+        ],
+        [
+          "A216",
+          "P1_B2016;P1_B3005",
+          0,
+          0,
+          true,
+          0.0,
+          0.0,
+          0.0,
+          null,
+          0.0
+        ],
+        [
+          "A301",
+          "P1_FCV03D;P3_LCV01D",
+          0,
+          0,
+          true,
+          0.0,
+          0.0,
+          0.0,
+          null,
+          0.0
+        ],
+        [
+          "A303",
+          "P1_LCV01D;P1_LIT01;P3_LCV01D",
+          0,
+          0,
+          true,
+          0.0,
+          0.0,
+          0.0,
+          null,
+          0.0
+        ],
+        [
+          "A306,A408,A418",
+          "P1_B2016;P1_B3004;P1_LCV01D;P1_LIT01;P1_PCV01D;P1_PIT01",
+          343,
+          0,
+          true,
+          0.2974683544,
+          0.1370262391,
+          0.1876247505,
+          0.7346938776,
+          0.1690962099
+        ],
+        [
+          "A308",
+          "P1_PCV01D;P1_PIT01;P1_PP04",
+          0,
+          0,
+          true,
+          0.0,
+          0.0,
+          0.0,
+          null,
+          0.0
+        ],
+        [
+          "A309,A406",
+          "P1_B3005;P1_FCV01D;P1_FT03",
+          187,
+          0,
+          true,
+          0.0,
+          0.0,
+          0.0,
+          0.513368984,
+          0.0
+        ],
+        [
+          "A403,A415",
+          "P2_RTR;P2_VTR02",
+          78,
+          0,
+          true,
+          0.3703703704,
+          0.1282051282,
+          0.1904761905,
+          0.5641025641,
+          0.0
+        ],
+        [
+          "A404",
+          "P2_AutoSD;P3_LCV01D",
+          0,
+          0,
+          true,
+          0.0,
+          0.0,
+          0.0,
+          null,
+          0.0
+        ],
+        [
+          "A409",
+          "P1_FCV01D;P1_LCV01D",
+          0,
+          0,
+          true,
+          0.0,
+          0.0,
+          0.0,
+          null,
+          0.0
+        ],
+        [
+          "A410,A423",
+          "P1_B3005;P1_FCV03D;P1_FT03;P2_AutoSD;P2_SCO;P2_SIT01",
+          116,
+          0,
+          true,
+          0.0,
+          0.0,
+          0.0,
+          0.3189655172,
+          0.0
+        ],
+        [
+          "A411",
+          "P1_PP04;P2_RTR",
+          0,
+          0,
+          true,
+          0.0,
+          0.0,
+          0.0,
+          null,
+          0.0
+        ],
+        [
+          "A412",
+          "P1_B2016;P1_FCV01D;P1_TIT01",
+          0,
+          0,
+          true,
+          0.0,
+          0.0,
+          0.0,
+          null,
+          0.0
+        ],
+        [
+          "A413",
+          "P1_LCV01D;P2_AutoSD;P2_SIT01",
+          0,
+          0,
+          true,
+          0.0,
+          0.0,
+          0.0,
+          null,
+          0.0
+        ],
+        [
+          "A414",
+          "P2_VTR02;P3_LCP01D;P3_LIT01",
+          0,
+          0,
+          true,
+          0.0,
+          0.0,
+          0.0,
+          null,
+          0.0
+        ],
+        [
+          "A419",
+          "P1_B2016;P3_LCP01D",
+          0,
+          0,
+          true,
+          0.0,
+          0.0,
+          0.0,
+          null,
+          0.0
+        ],
+        [
+          "A421",
+          "P1_PP04;P2_SCO;P2_SIT01",
+          0,
+          0,
+          true,
+          0.0,
+          0.0,
+          0.0,
+          null,
+          0.0
+        ],
+        [
+          "A424",
+          "P1_FCV03D;P1_PP04",
+          0,
+          0,
+          true,
+          0.0,
+          0.0,
+          0.0,
+          null,
+          0.0
+        ]
+      ]
+    },
+    "top_confusions": {
+      "columns": [
+        "true",
+        "pred",
+        "rows",
+        "share of errors %",
+        "same component",
+        "same stage",
+        "true targets",
+        "predicted targets"
+      ],
+      "index": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "data": [
+        [
+          4,
+          1,
+          408,
+          11.0002696145,
+          false,
+          false,
+          "P3_LCP01D;P3_LCV01D;P3_LIT01",
+          "P1_B2016;P1_FT01;P1_PCV01D;P1_PIT01"
+        ],
+        [
+          4,
+          6,
+          387,
+          10.4340792666,
+          false,
+          false,
+          "P3_LCP01D;P3_LCV01D;P3_LIT01",
+          "P1_B4002;P1_FCV01D;P1_TIT01"
+        ],
+        [
+          4,
+          3,
+          260,
+          7.0099757347,
+          false,
+          false,
+          "P3_LCP01D;P3_LCV01D;P3_LIT01",
+          "P1_B3005;P1_FCV03D;P1_FT03;P1_LIT01"
+        ],
+        [
+          5,
+          6,
+          220,
+          5.9315179294,
+          false,
+          true,
+          "P1_PP04;P1_PP04SP",
+          "P1_B4002;P1_FCV01D;P1_TIT01"
+        ],
+        [
+          8,
+          25,
+          135,
+          3.639795093,
+          false,
+          true,
+          "P1_B2016;P1_PCV01D;P1_PIT01;P2_AutoSD;P2_SCO;P2_SIT01",
+          "P1_FCV03D;P1_PP04"
+        ],
+        [
+          5,
+          3,
+          115,
+          3.1005661903,
+          false,
+          true,
+          "P1_PP04;P1_PP04SP",
+          "P1_B3005;P1_FCV03D;P1_FT03;P1_LIT01"
+        ],
+        [
+          6,
+          3,
+          99,
+          2.6691830682,
+          false,
+          true,
+          "P1_B4002;P1_FCV01D;P1_TIT01",
+          "P1_B3005;P1_FCV03D;P1_FT03;P1_LIT01"
+        ],
+        [
+          4,
+          12,
+          97,
+          2.6152601779,
+          false,
+          false,
+          "P3_LCP01D;P3_LCV01D;P3_LIT01",
+          "P1_B2016;P1_B3004;P1_LCV01D;P1_LIT01;P1_PCV01D;P1_PIT01"
+        ],
+        [
+          14,
+          3,
+          95,
+          2.5613372877,
+          true,
+          true,
+          "P1_B3005;P1_FCV01D;P1_FT03",
+          "P1_B3005;P1_FCV03D;P1_FT03;P1_LIT01"
+        ],
+        [
+          4,
+          9,
+          94,
+          2.5343758425,
+          false,
+          false,
+          "P3_LCP01D;P3_LCV01D;P3_LIT01",
+          "P1_B2016;P1_B3005"
+        ],
+        [
+          4,
+          8,
+          80,
+          2.1569156107,
+          false,
+          false,
+          "P3_LCP01D;P3_LCV01D;P3_LIT01",
+          "P1_B2016;P1_PCV01D;P1_PIT01;P2_AutoSD;P2_SCO;P2_SIT01"
+        ],
+        [
+          18,
+          20,
+          79,
+          2.1299541655,
+          false,
+          true,
+          "P1_B3005;P1_FCV03D;P1_FT03;P2_AutoSD;P2_SCO;P2_SIT01",
+          "P1_B2016;P1_FCV01D;P1_TIT01"
+        ],
+        [
+          5,
+          21,
+          79,
+          2.1299541655,
+          false,
+          true,
+          "P1_PP04;P1_PP04SP",
+          "P1_LCV01D;P2_AutoSD;P2_SIT01"
+        ],
+        [
+          4,
+          11,
+          76,
+          2.0490698301,
+          true,
+          true,
+          "P3_LCP01D;P3_LCV01D;P3_LIT01",
+          "P1_LCV01D;P1_LIT01;P3_LCV01D"
+        ],
+        [
+          4,
+          14,
+          76,
+          2.0490698301,
+          false,
+          false,
+          "P3_LCP01D;P3_LCV01D;P3_LIT01",
+          "P1_B3005;P1_FCV01D;P1_FT03"
+        ]
+      ]
+    },
+    "accuracy_by_group": {
+      "columns": [
+        "test rows",
+        "CBR-KNN (tuned)",
+        "Random Forest (tuned)",
+        "Logistic Regression (tuned)"
+      ],
+      "index": [
+        [
+          "attack type",
+          "actuator manipulation; combined (2 primitives); manipulation + sensor spoofing"
+        ],
+        [
+          "attack type",
+          "actuator manipulation; manipulation + sensor spoofing"
+        ],
+        [
+          "attack type",
+          "actuator manipulation; manipulation + sensor spoofing; setpoint manipulation"
+        ],
+        [
+          "attack type",
+          "actuator manipulation; setpoint manipulation"
+        ],
+        [
+          "attack type",
+          "combined (2 primitives)"
+        ],
+        [
+          "attack type",
+          "manipulation + sensor spoofing; setpoint manipulation"
+        ],
+        [
+          "attack type",
+          "setpoint manipulation"
+        ],
+        [
+          "stage",
+          "P1"
+        ],
+        [
+          "stage",
+          "P1;P2"
+        ],
+        [
+          "stage",
+          "P2"
+        ],
+        [
+          "stage",
+          "P3"
+        ]
+      ],
+      "data": [
+        [
+          2025,
+          0.1520987654,
+          0.1116049383,
+          0.0883950617
+        ],
+        [
+          135,
+          0.4962962963,
+          0.6888888889,
+          0.8
+        ],
+        [
+          691,
+          0.2518089725,
+          0.2460202605,
+          0.3675832127
+        ],
+        [
+          545,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          812,
+          0.0640394089,
+          0.0714285714,
+          0.0960591133
+        ],
+        [
+          39,
+          0.1282051282,
+          0.0,
+          0.0
+        ],
+        [
+          78,
+          0.1282051282,
+          0.0,
+          0.0
+        ],
+        [
+          1901,
+          0.1514992109,
+          0.1688584955,
+          0.2283008943
+        ],
+        [
+          282,
+          0.0177304965,
+          0.0,
+          0.0212765957
+        ],
+        [
+          117,
+          0.1282051282,
+          0.0,
+          0.0
+        ],
+        [
+          2025,
+          0.1520987654,
+          0.1116049383,
+          0.0883950617
+        ]
+      ]
+    },
+    "oof_per_fold": {
+      "columns": [
+        "scenarios scored",
+        "CBR F1-macro",
+        "RF (tuned) F1-macro"
+      ],
+      "index": [
+        0,
+        1,
+        2
+      ],
+      "data": [
+        [
+          9,
+          0.1778313662,
+          0.2155443741
+        ],
+        [
+          9,
+          0.1528034278,
+          0.2010871461
+        ],
+        [
+          6,
+          0.1571670591,
+          0.0184466192
+        ]
+      ]
+    },
+    "retrieve_onset": {
+      "columns": [
+        "onset accuracy (first 60 s)",
+        "onset component acc",
+        "onset rows",
+        "stable diagnosis median (s)",
+        "stable diagnosis p90 (s)",
+        "scenarios never stable",
+        "scenarios in fold 0",
+        "precedent hit@1 (test)",
+        "precedent hit@1 (onset)",
+        "precedent hit@5 (test)",
+        "precedent hit@5 (onset)"
+      ],
+      "index": [
+        "CBR-KNN (tuned)",
+        "Random Forest (tuned)"
+      ],
+      "data": [
+        [
+          0.1438929169,
+          0.4344673731,
+          1793,
+          130.0,
+          165.4,
+          4,
+          9,
+          0.1602312139,
+          0.1411042945,
+          0.2751445087,
+          0.2308979364
+        ],
+        [
+          0.1310652538,
+          0.4467373118,
+          1793,
+          17.0,
+          124.2,
+          6,
+          9,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "revise": {
+      "columns": [
+        "\u03c4_N",
+        "\u03c4_U",
+        "attack rows: diagnosis kept (%)",
+        "attack rows: Normal operation (%)",
+        "attack rows: unknown (%)",
+        "correct diagnoses kept (%)",
+        "wrong diagnoses caught (%)",
+        "accuracy on kept diagnoses",
+        "Normal check rows: Normal operation (%)",
+        "Normal check rows: Normal or unknown (%)",
+        "Normal test-period rows: Normal operation (%)",
+        "Normal test-period rows: Normal or unknown (%)"
+      ],
+      "index": [
+        "CBR-KNN (tuned)",
+        "Random Forest with Normal class (reference)"
+      ],
+      "data": [
+        [
+          1.7178827936,
+          1.0352102296,
+          93.5028901734,
+          0.1156069364,
+          6.3815028902,
+          97.7272727273,
+          7.1987058506,
+          0.1488625124,
+          24.31,
+          30.24,
+          0.2,
+          5.565
+        ],
+        [
+          null,
+          0.685,
+          3.3526011561,
+          96.0924855491,
+          0.5549132948,
+          60.7142857143,
+          97.3998594519,
+          0.2344827586,
+          99.73,
+          99.735,
+          99.815,
+          99.815
+        ]
+      ]
+    },
+    "revise_tradeoff": {
+      "columns": [
+        "\u03c4_N",
+        "\u03c4_U",
+        "attack rows: diagnosis kept (%)",
+        "attack rows: Normal operation (%)",
+        "attack rows: unknown (%)",
+        "correct diagnoses kept (%)",
+        "wrong diagnoses caught (%)",
+        "accuracy on kept diagnoses",
+        "Normal check rows: Normal operation (%)",
+        "Normal check rows: Normal or unknown (%)",
+        "Normal test-period rows: Normal operation (%)",
+        "Normal test-period rows: Normal or unknown (%)"
+      ],
+      "index": [
+        0.8,
+        0.9,
+        0.95,
+        0.99,
+        1.0
+      ],
+      "data": [
+        [
+          1.3543064784,
+          0.9921473533,
+          72.7630057803,
+          6.3352601156,
+          20.901734104,
+          80.3571428571,
+          28.4982475061,
+          0.1572926597,
+          50.47,
+          58.58,
+          8.12,
+          24.185
+        ],
+        [
+          1.526689051,
+          1.0122883006,
+          86.7052023121,
+          0.6242774566,
+          12.6705202312,
+          92.5324675325,
+          14.2626044756,
+          0.152,
+          34.085,
+          42.265,
+          1.565,
+          11.66
+        ],
+        [
+          1.7178827936,
+          1.0352102296,
+          93.5028901734,
+          0.1156069364,
+          6.3815028902,
+          97.7272727273,
+          7.1987058506,
+          0.1488625124,
+          24.31,
+          30.24,
+          0.2,
+          5.565
+        ],
+        [
+          2.0114422777,
+          1.0937527437,
+          98.7514450867,
+          0.0,
+          1.2485549133,
+          99.8376623377,
+          1.4289565921,
+          0.1439943807,
+          16.39,
+          18.42,
+          0.0,
+          1.275
+        ],
+        [
+          2.4544896561,
+          1.1588407435,
+          99.8612716763,
+          0.0,
+          0.1387283237,
+          100.0,
+          0.1617686708,
+          0.1426256078,
+          10.54,
+          11.155,
+          0.0,
+          0.28
+        ]
+      ]
+    },
+    "revise_unknown_draws": {
+      "columns": [
+        "held-out scenarios",
+        "unknown caught (%)",
+        "known kept (%)",
+        "known kept and correct (%)",
+        "AUROC unknown vs known"
+      ],
+      "index": [
+        [
+          "CBR-KNN (tuned)",
+          0
+        ],
+        [
+          "Random Forest with Normal class (reference)",
+          0
+        ],
+        [
+          "CBR-KNN (tuned)",
+          1
+        ],
+        [
+          "Random Forest with Normal class (reference)",
+          1
+        ],
+        [
+          "CBR-KNN (tuned)",
+          2
+        ],
+        [
+          "Random Forest with Normal class (reference)",
+          2
+        ]
+      ],
+      "data": [
+        [
+          "[1, 12, 14, 15]",
+          8.3094555874,
+          94.4582299421,
+          16.9285911221,
+          0.5533913509
+        ],
+        [
+          "[1, 12, 14, 15]",
+          86.676217765,
+          1.2131237938,
+          1.2131237938,
+          0.4392501953
+        ],
+        [
+          "[1, 12, 14, 15]",
+          8.3094555874,
+          94.4582299421,
+          16.9285911221,
+          0.5533913509
+        ],
+        [
+          "[1, 12, 14, 15]",
+          86.676217765,
+          1.2131237938,
+          1.2131237938,
+          0.4392501953
+        ],
+        [
+          "[4, 5, 8, 15]",
+          5.5081734186,
+          94.2422236929,
+          24.0900066181,
+          0.5358115351
+        ],
+        [
+          "[4, 5, 8, 15]",
+          100.0,
+          11.0522832561,
+          2.1178027796,
+          0.5608868299
+        ]
+      ]
+    },
+    "revise_unknown_summary": {
+      "columns": [
+        "unknown caught (%) mean",
+        "unknown caught (%) std",
+        "known kept (%) mean",
+        "known kept (%) std",
+        "known kept and correct (%) mean",
+        "known kept and correct (%) std",
+        "AUROC unknown vs known mean",
+        "AUROC unknown vs known std"
+      ],
+      "index": [
+        "CBR-KNN (tuned)",
+        "Random Forest with Normal class (reference)"
+      ],
+      "data": [
+        [
+          7.3756948645,
+          1.6173210142,
+          94.386227859,
+          0.1247112661,
+          19.3157296208,
+          4.1346451644,
+          0.5475314123,
+          0.0101497114
+        ],
+        [
+          91.11747851,
+          7.69248926,
+          4.4928436146,
+          5.6806413642,
+          1.5146834557,
+          0.522316656,
+          0.4797957402,
+          0.0702269437
+        ]
+      ]
+    },
+    "explain_baseline_choice": {
+      "columns": [
+        "train: hit@1 rows",
+        "train: hit@3 rows",
+        "train: hit@5 rows",
+        "test: hit@1 rows",
+        "test: hit@3 rows",
+        "test: hit@5 rows",
+        "chosen (on train rows)"
+      ],
+      "index": [
+        "global",
+        "local mean + global scale",
+        "local"
+      ],
+      "data": [
+        [
+          0.206598155,
+          0.3639915609,
+          0.445851149,
+          0.3343938332,
+          0.4582377895,
+          0.5611357119,
+          false
+        ],
+        [
+          0.2247909531,
+          0.4005362358,
+          0.493616859,
+          0.3571705211,
+          0.4813194281,
+          0.5165585896,
+          true
+        ],
+        [
+          0.2244678475,
+          0.3753502062,
+          0.4956520568,
+          0.3229558188,
+          0.4493167474,
+          0.5635751489,
+          false
+        ]
+      ]
+    },
+    "explain_attacked_point": {
+      "columns": [
+        "attack type",
+        "targets observable",
+        "rows",
+        "top-5 deviating sensors",
+        "hit@1 scenario",
+        "hit@1 rows",
+        "random hit@1",
+        "hit@3 scenario",
+        "hit@3 rows",
+        "random hit@3",
+        "hit@5 scenario",
+        "hit@5 rows",
+        "random hit@5"
+      ],
+      "index": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        12,
+        14,
+        15,
+        18
+      ],
+      "data": [
+        [
+          "actuator manipulation; manipulation + sensor spoofing; setpoint manipulation",
+          "P1_B2016;P1_FT01;P1_PCV01D;P1_PIT01",
+          90,
+          "P1_PCV01D, P1_PCV01Z, P1_PP04, P1_FCV02D, P1_PIT01",
+          true,
+          0.3555555556,
+          0.0465116279,
+          true,
+          0.5555555556,
+          0.1346492085,
+          true,
+          0.6111111111,
+          0.2165307703
+        ],
+        [
+          "actuator manipulation; manipulation + sensor spoofing; setpoint manipulation",
+          "P1_B3004;P1_LCV01D;P1_LIT01",
+          95,
+          "P1_LCV01D, P1_LCV01Z, P1_FT01, P1_FT01Z, P1_PIT01",
+          true,
+          0.5052631579,
+          0.0348837209,
+          true,
+          0.6947368421,
+          0.1021985538,
+          true,
+          0.7894736842,
+          0.1663083838
+        ],
+        [
+          "actuator manipulation; manipulation + sensor spoofing",
+          "P1_B3005;P1_FCV03D;P1_FT03;P1_LIT01",
+          135,
+          "P1_FCV03D, P1_FCV03Z, P1_LCV01D, P1_PP04, P1_LCV01Z",
+          true,
+          0.5555555556,
+          0.0465116279,
+          true,
+          0.6296296296,
+          0.1346492085,
+          true,
+          0.6444444444,
+          0.2165307703
+        ],
+        [
+          "actuator manipulation; combined (2 primitives); manipulation + sensor spoofing",
+          "P3_LCP01D;P3_LCV01D;P3_LIT01",
+          2025,
+          "P1_TIT02, P1_PP04, P4_HT_PO, P4_LD, P3_LCP01D",
+          false,
+          0.0108641975,
+          0.0348837209,
+          false,
+          0.0464197531,
+          0.1021985538,
+          true,
+          0.0775308642,
+          0.1663083838
+        ],
+        [
+          "actuator manipulation; setpoint manipulation",
+          "P1_PP04;P1_PP04SP",
+          545,
+          "P1_PP04, P1_TIT03, P3_LCV01D, P4_HT_PO, P4_LD",
+          true,
+          0.0917431193,
+          0.023255814,
+          true,
+          0.0917431193,
+          0.0689466484,
+          true,
+          0.0990825688,
+          0.1135430917
+        ],
+        [
+          "actuator manipulation; manipulation + sensor spoofing; setpoint manipulation",
+          "P1_B4002;P1_FCV01D;P1_TIT01",
+          506,
+          "P1_PCV01Z, P1_PCV01D, P1_PIT02, P1_FCV02D, P1_B4005",
+          false,
+          0.0355731225,
+          0.0348837209,
+          false,
+          0.1166007905,
+          0.1021985538,
+          false,
+          0.2055335968,
+          0.1663083838
+        ],
+        [
+          "manipulation + sensor spoofing; setpoint manipulation",
+          "P2_AutoSD;P2_ManualSD;P2_SCO;P2_SIT01",
+          39,
+          "P2_ManualSD, P2_SCO, P2_SIT01, P2_MASW_Lamp, P2_MASW",
+          true,
+          0.9743589744,
+          0.0465116279,
+          true,
+          0.9743589744,
+          0.1346492085,
+          true,
+          0.9743589744,
+          0.2165307703
+        ],
+        [
+          "combined (2 primitives)",
+          "P1_B2016;P1_PCV01D;P1_PIT01;P2_AutoSD;P2_SCO;P2_SIT01",
+          166,
+          "P2_SCO, P2_SIT01, P1_PCV01D, P1_PCV01Z, P1_PP04",
+          true,
+          0.7409638554,
+          0.0697674419,
+          true,
+          0.8373493976,
+          0.1971858511,
+          true,
+          0.8493975904,
+          0.3097166618
+        ],
+        [
+          "combined (2 primitives)",
+          "P1_B2016;P1_B3004;P1_LCV01D;P1_LIT01;P1_PCV01D;P1_PIT01",
+          343,
+          "P1_FT01, P1_FT01Z, P1_PIT01, P1_LCV01D, P1_LCV01Z",
+          false,
+          0.3702623907,
+          0.0697674419,
+          true,
+          0.9300291545,
+          0.1971858511,
+          true,
+          0.9883381924,
+          0.3097166618
+        ],
+        [
+          "combined (2 primitives)",
+          "P1_B3005;P1_FCV01D;P1_FT03",
+          187,
+          "P1_FCV03D, P1_PP04, P1_FCV03Z, P1_FT01Z, P1_FT01",
+          false,
+          0.0855614973,
+          0.0348837209,
+          false,
+          0.192513369,
+          0.1021985538,
+          false,
+          0.2352941176,
+          0.1663083838
+        ],
+        [
+          "setpoint manipulation",
+          "P2_RTR;P2_VTR02",
+          78,
+          "P2_SIT01, P2_VT01, P2_OnOff, P2_SCO, P2_Emerg",
+          false,
+          0.0,
+          0.023255814,
+          false,
+          0.0,
+          0.0689466484,
+          false,
+          0.0,
+          0.1135430917
+        ],
+        [
+          "combined (2 primitives)",
+          "P1_B3005;P1_FCV03D;P1_FT03;P2_AutoSD;P2_SCO;P2_SIT01",
+          116,
+          "P2_SCO, P2_SIT01, P1_PIT02, P1_FCV03D, P1_FT03",
+          true,
+          0.5603448276,
+          0.0697674419,
+          true,
+          0.7068965517,
+          0.1971858511,
+          true,
+          0.724137931,
+          0.3097166618
+        ]
+      ]
+    },
+    "explain_attacked_point_summary": {
+      "columns": [
+        "scenarios",
+        "hit@1 scenario",
+        "hit@1 rows",
+        "random hit@1",
+        "hit@3 scenario",
+        "hit@3 rows",
+        "random hit@3",
+        "hit@5 scenario",
+        "hit@5 rows",
+        "random hit@5"
+      ],
+      "index": [
+        "all scenarios",
+        "type: actuator manipulation; combined (2 primitives); manipulation + sensor spoofing",
+        "type: actuator manipulation; manipulation + sensor spoofing",
+        "type: actuator manipulation; manipulation + sensor spoofing; setpoint manipulation",
+        "type: actuator manipulation; setpoint manipulation",
+        "type: combined (2 primitives)",
+        "type: manipulation + sensor spoofing; setpoint manipulation",
+        "type: setpoint manipulation"
+      ],
+      "data": [
+        [
+          12,
+          0.5833333333,
+          0.3571705211,
+          0.0445736434,
+          0.6666666667,
+          0.4813194281,
+          0.1285160576,
+          0.75,
+          0.5165585896,
+          0.2059218346
+        ],
+        [
+          1,
+          0.0,
+          0.0108641975,
+          0.0348837209,
+          0.0,
+          0.0464197531,
+          0.1021985538,
+          1.0,
+          0.0775308642,
+          0.1663083838
+        ],
+        [
+          1,
+          1.0,
+          0.5555555556,
+          0.0465116279,
+          1.0,
+          0.6296296296,
+          0.1346492085,
+          1.0,
+          0.6444444444,
+          0.2165307703
+        ],
+        [
+          3,
+          0.6666666667,
+          0.2987972787,
+          0.0387596899,
+          0.6666666667,
+          0.4556310627,
+          0.1130154387,
+          0.6666666667,
+          0.5353727974,
+          0.1830491793
+        ],
+        [
+          1,
+          1.0,
+          0.0917431193,
+          0.023255814,
+          1.0,
+          0.0917431193,
+          0.0689466484,
+          1.0,
+          0.0990825688,
+          0.1135430917
+        ],
+        [
+          4,
+          0.5,
+          0.4392831428,
+          0.0610465116,
+          0.75,
+          0.6666971182,
+          0.1734390268,
+          0.75,
+          0.6992919579,
+          0.2738645923
+        ],
+        [
+          1,
+          1.0,
+          0.9743589744,
+          0.0465116279,
+          1.0,
+          0.9743589744,
+          0.1346492085,
+          1.0,
+          0.9743589744,
+          0.2165307703
+        ],
+        [
+          1,
+          0.0,
+          0.0,
+          0.023255814,
+          0.0,
+          0.0,
+          0.0689466484,
+          0.0,
+          0.0,
+          0.1135430917
+        ]
+      ]
+    },
+    "explain_examples": {
+      "columns": [
+        "time",
+        "true scenario",
+        "diagnosis",
+        "verdict",
+        "r_normal / \u03c4_N",
+        "r_unknown / \u03c4_U",
+        "precedents (scenario@time, distance)",
+        "top-5 deviating sensors",
+        "attacked components"
+      ],
+      "index": [
+        323135,
+        199768,
+        234157,
+        332297,
+        308296
+      ],
+      "data": [
+        [
+          "2021-07-16T13:25:36.000",
+          12,
+          12,
+          "scenario",
+          0.6661127146,
+          0.966410905,
+          "21@07-16 04:59:35 (120.13); 23@07-16 14:59:50 (120.16); 12@07-15 20:36:21 (120.18); 21@07-16 04:59:33 (120.19); 21@07-16 04:59:38 (121.33)",
+          "P1_FT01, P1_FT01Z, P1_PIT01, P4_ST_PT01, P1_LCV01D",
+          "P1_B2016;P1_B3004;P1_LCV01D;P1_LIT01;P1_PCV01D;P1_PIT01"
+        ],
+        [
+          "2021-07-15T02:09:29.000",
+          2,
+          2,
+          "unknown",
+          0.6948231846,
+          1.0688487778,
+          "4@07-14 11:27:50 (140.07); 2@07-10 07:19:22 (154.98); 11@07-14 23:22:01 (155.57); 2@07-10 07:19:32 (155.69); 12@07-15 20:36:53 (156.87)",
+          "P1_LCV01D, P1_PCV01Z, P1_FT01Z, P1_FT01, P4_ST_PT01",
+          "P1_B3004;P1_LCV01D;P1_LIT01"
+        ],
+        [
+          "2021-07-15T12:42:38.000",
+          7,
+          7,
+          "scenario",
+          0.8041472215,
+          0.9241047538,
+          "7@07-14 03:23:40 (113.03); 7@07-14 03:23:34 (114.19); 7@07-14 03:23:37 (115.00); 7@07-14 03:23:46 (115.46); 7@07-14 03:23:43 (115.82)",
+          "P2_SCO, P2_SIT01, P2_ManualSD, P2_MASW_Lamp, P2_MASW",
+          "P2_AutoSD;P2_ManualSD;P2_SCO;P2_SIT01"
+        ],
+        [
+          "2021-07-16T15:58:18.000",
+          1,
+          1,
+          "scenario",
+          0.6622393662,
+          0.9349976479,
+          "1@07-10 05:43:48 (117.14); 24@07-16 17:35:55 (121.03); 5@07-14 10:35:24 (123.44); 24@07-16 17:35:54 (125.58); 24@07-16 17:35:57 (126.84)",
+          "P1_PCV01D, P1_FT02Z, P1_PIT02, P1_FCV01D, P1_FCV02D",
+          "P1_B2016;P1_FT01;P1_PCV01D;P1_PIT01"
+        ],
+        [
+          "2021-07-16T09:18:17.000",
+          15,
+          15,
+          "scenario",
+          0.3731498985,
+          0.8777634794,
+          "15@07-15 13:58:25 (146.77); 15@07-15 13:58:26 (146.81); 15@07-15 13:58:27 (150.69); 22@07-16 07:21:16 (161.52); 15@07-15 13:58:28 (162.85)",
+          "P2_VT01, P2_SIT01, P2_SCO, P2_Emerg, P2_AutoSD",
+          "P2_RTR;P2_VTR02"
+        ]
+      ]
+    },
+    "case_base_size": {
+      "columns": [
+        "best CV F1-macro",
+        "cases",
+        "case base MB (float64, incl. Normal cases)"
+      ],
+      "index": [
+        0,
+        100,
+        300,
+        1000
+      ],
+      "data": [
+        [
+          0.1556926405,
+          7705,
+          15.92904
+        ],
+        [
+          0.1690713121,
+          2421,
+          8.066448
+        ],
+        [
+          0.1624240682,
+          4776,
+          11.570688
+        ],
+        [
+          0.1561839792,
+          7677,
+          15.887376
+        ]
+      ]
+    },
+    "latency": {
+      "columns": [
+        "single median (ms)",
+        "single p95 (ms)",
+        "batch (rows/s)",
+        "cases stored"
+      ],
+      "index": [
+        "CBR-KNN (tuned)",
+        "Random Forest (tuned)",
+        "Logistic Regression (tuned)"
+      ],
+      "data": [
+        [
+          2.8334645001,
+          3.2652207502,
+          746.209556868,
+          2421.0
+        ],
+        [
+          46.1496974999,
+          57.2147621,
+          37934.9227933917,
+          null
+        ],
+        [
+          0.9375575,
+          1.1689819998,
+          637604.6703646496,
+          null
+        ]
+      ]
+    },
+    "e2e_normal_update": {
+      "columns": [
+        "Stage 1 false-alarm rows: Normal (%)",
+        "Stage 1 false-alarm rows: Normal or unknown (%)",
+        "Stage 1 false-alarm rows: given a scenario (%)",
+        "alarmed attack rows scored",
+        "alarmed attack rows: Normal (%)",
+        "alarmed attack rows: unknown (%)",
+        "alarmed attack rows: diagnosed (%)",
+        "scenario acc (diagnosed)",
+        "component acc (diagnosed)",
+        "stage acc (diagnosed)"
+      ],
+      "index": [
+        "A (known scenarios): static library",
+        "A (known scenarios): updated library",
+        "B (new attacks): static library",
+        "B (new attacks): updated library"
+      ],
+      "data": [
+        [
+          2.4590163934,
+          10.6557377049,
+          89.3442622951,
+          640.0,
+          0.0,
+          6.71875,
+          93.28125,
+          0.1608040201,
+          0.5661641541,
+          0.9815745394
+        ],
+        [
+          2.4590163934,
+          10.6557377049,
+          89.3442622951,
+          640.0,
+          0.0,
+          6.71875,
+          93.28125,
+          0.1608040201,
+          0.5661641541,
+          0.9815745394
+        ],
+        [
+          13.9344262295,
+          32.7868852459,
+          67.2131147541,
+          1067.0,
+          3.6551077788,
+          18.4629803187,
+          77.8819119025,
+          null,
+          0.5607701564,
+          0.9350180505
+        ],
+        [
+          19.6721311475,
+          37.7049180328,
+          62.2950819672,
+          1067.0,
+          6.091846298,
+          17.7132146204,
+          76.1949390815,
+          null,
+          0.5584255843,
+          0.9335793358
+        ]
+      ]
+    },
+    "e2e_normal_update_info": {
+      "columns": [
+        "value"
+      ],
+      "index": [
+        "alarm runs (Stage 1)",
+        "alarm runs with an updated library",
+        "alarm runs on the static library only (too few rows)",
+        "library rows per run, median (runs updated)",
+        "library rows that are attack rows (%; label used only here)",
+        "alarm runs whose library holds attack rows",
+        "window (s)",
+        "distance from any alarm (s)",
+        "max rows per window",
+        "min rows per window",
+        "\u03c4_N (A, B)"
+      ],
+      "data": [
+        [
+          37
+        ],
+        [
+          35
+        ],
+        [
+          2
+        ],
+        [
+          300.0
+        ],
+        [
+          0.0
+        ],
+        [
+          0
+        ],
+        [
+          1800
+        ],
+        [
+          600
+        ],
+        [
+          300
+        ],
+        [
+          60
+        ],
+        [
+          "1.7179, 1.4099 (unchanged)"
+        ]
+      ]
+    },
+    "e2e_events": {
+      "columns": [
+        "scenario_id",
+        "attack_id",
+        "targets",
+        "attack type",
+        "rows",
+        "Stage 1 detected",
+        "Stage 1 delay (s)",
+        "alarmed rows",
+        "A: scored rows",
+        "A: diagnosed (%)",
+        "A: Normal (%)",
+        "A: unknown (%)",
+        "A: scenario acc (diagnosed)",
+        "B: scenario in case base",
+        "B: component in case base",
+        "B: diagnosed (%)",
+        "B: Normal (%)",
+        "B: unknown (%)",
+        "B: component acc (diagnosed)",
+        "B: stage acc (diagnosed)",
+        "B: majority diagnosis",
+        "B: majority same component"
+      ],
+      "index": [
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58
+      ],
+      "data": [
+        [
+          20,
+          "A412",
+          "P1_B2016;P1_FCV01D;P1_TIT01",
+          "combined (2 primitives)",
+          157,
+          true,
+          12.0,
+          112,
+          0,
+          null,
+          null,
+          null,
+          null,
+          false,
+          true,
+          60.7142857143,
+          34.8214285714,
+          4.4642857143,
+          0.2058823529,
+          0.6911764706,
+          19,
+          false
+        ],
+        [
+          21,
+          "A413",
+          "P1_LCV01D;P2_AutoSD;P2_SIT01",
+          "combined (2 primitives)",
+          154,
+          true,
+          6.0,
+          103,
+          0,
+          null,
+          null,
+          null,
+          null,
+          false,
+          true,
+          80.5825242718,
+          0.0,
+          19.4174757282,
+          0.7469879518,
+          0.9879518072,
+          18,
+          true
+        ],
+        [
+          22,
+          "A414",
+          "P2_VTR02;P3_LCP01D;P3_LIT01",
+          "combined (2 primitives)",
+          78,
+          true,
+          31.0,
+          47,
+          0,
+          null,
+          null,
+          null,
+          null,
+          false,
+          true,
+          100.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          19,
+          false
+        ],
+        [
+          15,
+          "A403,A415",
+          "P2_RTR;P2_VTR02",
+          "setpoint manipulation",
+          78,
+          true,
+          32.0,
+          46,
+          46,
+          97.8260869565,
+          0.0,
+          2.1739130435,
+          0.2222222222,
+          true,
+          true,
+          97.8260869565,
+          0.0,
+          2.1739130435,
+          0.9777777778,
+          0.9777777778,
+          19,
+          true
+        ],
+        [
+          3,
+          "A103,A202,A215,A217,A407,A416",
+          "P1_B3005;P1_FCV03D;P1_FT03;P1_LIT01",
+          "actuator manipulation; manipulation + sensor spoofing",
+          135,
+          true,
+          25.0,
+          58,
+          58,
+          98.275862069,
+          0.0,
+          1.724137931,
+          0.5614035088,
+          true,
+          true,
+          84.4827586207,
+          0.0,
+          15.5172413793,
+          0.6734693878,
+          1.0,
+          3,
+          true
+        ],
+        [
+          5,
+          "A106,A213,A417",
+          "P1_PP04;P1_PP04SP",
+          "actuator manipulation; setpoint manipulation",
+          545,
+          true,
+          539.0,
+          6,
+          6,
+          83.3333333333,
+          0.0,
+          16.6666666667,
+          0.0,
+          true,
+          true,
+          50.0,
+          0.0,
+          50.0,
+          0.0,
+          0.6666666667,
+          3,
+          false
+        ],
+        [
+          12,
+          "A306,A408,A418",
+          "P1_B2016;P1_B3004;P1_LCV01D;P1_LIT01;P1_PCV01D;P1_PIT01",
+          "combined (2 primitives)",
+          343,
+          true,
+          9.0,
+          285,
+          285,
+          90.8771929825,
+          0.0,
+          9.1228070175,
+          0.166023166,
+          true,
+          true,
+          77.8947368421,
+          0.0,
+          22.1052631579,
+          0.8648648649,
+          0.9864864865,
+          12,
+          true
+        ],
+        [
+          23,
+          "A419",
+          "P1_B2016;P3_LCP01D",
+          "combined (2 primitives)",
+          164,
+          true,
+          19.0,
+          96,
+          0,
+          null,
+          null,
+          null,
+          null,
+          false,
+          true,
+          69.7916666667,
+          0.0,
+          30.2083333333,
+          0.4328358209,
+          0.6417910448,
+          12,
+          true
+        ],
+        [
+          1,
+          "A101,A201,A209,A211,A420",
+          "P1_B2016;P1_FT01;P1_PCV01D;P1_PIT01",
+          "actuator manipulation; manipulation + sensor spoofing; setpoint manipulation",
+          90,
+          true,
+          4.0,
+          86,
+          86,
+          86.0465116279,
+          0.0,
+          13.9534883721,
+          0.0810810811,
+          true,
+          true,
+          68.6046511628,
+          0.0,
+          31.3953488372,
+          0.2203389831,
+          0.9661016949,
+          5,
+          false
+        ],
+        [
+          24,
+          "A421",
+          "P1_PP04;P2_SCO;P2_SIT01",
+          "combined (2 primitives)",
+          153,
+          true,
+          9.0,
+          35,
+          0,
+          null,
+          null,
+          null,
+          null,
+          false,
+          true,
+          60.0,
+          0.0,
+          40.0,
+          0.0,
+          0.9523809524,
+          6,
+          false
+        ],
+        [
+          8,
+          "A204,A206,A422",
+          "P1_B2016;P1_PCV01D;P1_PIT01;P2_AutoSD;P2_SCO;P2_SIT01",
+          "combined (2 primitives)",
+          166,
+          true,
+          28.0,
+          105,
+          105,
+          98.0952380952,
+          0.0,
+          1.9047619048,
+          0.0485436893,
+          true,
+          true,
+          84.7619047619,
+          0.0,
+          15.2380952381,
+          0.202247191,
+          1.0,
+          3,
+          false
+        ],
+        [
+          18,
+          "A410,A423",
+          "P1_B3005;P1_FCV03D;P1_FT03;P2_AutoSD;P2_SCO;P2_SIT01",
+          "combined (2 primitives)",
+          116,
+          true,
+          6.0,
+          54,
+          54,
+          100.0,
+          0.0,
+          0.0,
+          0.0,
+          true,
+          true,
+          85.1851851852,
+          0.0,
+          14.8148148148,
+          0.7826086957,
+          1.0,
+          9,
+          true
+        ],
+        [
+          25,
+          "A424",
+          "P1_FCV03D;P1_PP04",
+          "combined (2 primitives)",
+          87,
+          true,
+          40.0,
+          34,
+          0,
+          null,
+          null,
+          null,
+          null,
+          false,
+          true,
+          94.1176470588,
+          0.0,
+          5.8823529412,
+          0.78125,
+          1.0,
+          3,
+          true
+        ]
+      ]
+    },
+    "e2e_summary": {
+      "columns": [
+        "value"
+      ],
+      "index": [
+        "Stage 1: events in test period",
+        "Stage 1: events detected",
+        "Stage 1: median delay (s)",
+        "alarmed rows",
+        "alarmed attack rows",
+        "alarmed Normal rows",
+        "A: scored rows",
+        "A: diagnosed (%)",
+        "A: voted Normal (%)",
+        "A: unknown (%)",
+        "A: scenario acc (diagnosed)",
+        "A: component acc (diagnosed)",
+        "B: case-base scenarios",
+        "B: test events with a new scenario",
+        "B: new-scenario events whose component is in the case base",
+        "B: alarmed attack rows diagnosed (%)",
+        "B: voted Normal (%)",
+        "B: unknown (%)",
+        "B: component acc (diagnosed)",
+        "B: stage acc (diagnosed)",
+        "B: new-scenario events, majority diagnosis on same component"
+      ],
+      "data": [
+        [
+          13.0
+        ],
+        [
+          13.0
+        ],
+        [
+          19.0
+        ],
+        [
+          1189.0
+        ],
+        [
+          1067.0
+        ],
+        [
+          122.0
+        ],
+        [
+          640.0
+        ],
+        [
+          93.28125
+        ],
+        [
+          0.0
+        ],
+        [
+          6.71875
+        ],
+        [
+          0.1608040201
+        ],
+        [
+          0.5661641541
+        ],
+        [
+          19.0
+        ],
+        [
+          6.0
+        ],
+        [
+          6.0
+        ],
+        [
+          77.8819119025
+        ],
+        [
+          3.6551077788
+        ],
+        [
+          18.4629803187
+        ],
+        [
+          0.5607701564
+        ],
+        [
+          0.9350180505
+        ],
+        [
+          0.5
+        ]
+      ]
+    },
+    "e2e_false_alarms": {
+      "columns": [
+        "value"
+      ],
+      "index": [
+        "Normal rows with an alarm",
+        "alarm runs on Normal rows",
+        "reported as Normal operation, case base A (%)",
+        "reported as unknown, case base A (%)",
+        "wrongly given a scenario, case base A (%)",
+        "reported as Normal or unknown, case base B (%)",
+        "most frequent wrong scenarios (A)"
+      ],
+      "data": [
+        [
+          122
+        ],
+        [
+          15
+        ],
+        [
+          2.4590163934
+        ],
+        [
+          8.1967213115
+        ],
+        [
+          89.3442622951
+        ],
+        [
+          32.7868852459
+        ],
+        [
+          "24 (15), 4 (14), 3 (13)"
+        ]
+      ]
+    },
+    "e2e_compute": {
+      "columns": [
+        "value"
+      ],
+      "index": [
+        "rows in Stage 1 test period",
+        "rows sent to the CBR",
+        "share sent to the CBR (%)",
+        "CBR time if every row were diagnosed (s, batch)",
+        "CBR time with Stage 1 filter (s, batch)",
+        "Stage 1 latency per row, median (ms)",
+        "Stage 2 latency per alarmed row, median (ms)",
+        "two-stage latency on an alarmed row, median (ms)"
+      ],
+      "data": [
+        [
+          72240.0
+        ],
+        [
+          1189.0
+        ],
+        [
+          1.6459025471
+        ],
+        [
+          96.8092666934
+        ],
+        [
+          1.5933861863
+        ],
+        [
+          11.6819514988
+        ],
+        [
+          2.8334645001
+        ],
+        [
+          14.5154159989
+        ]
+      ]
+    },
+    "artefacts": {
+      "columns": [
+        "MB",
+        "write local (s)",
+        "copy to output (s)"
+      ],
+      "index": [
+        "models/cbr_model.joblib",
+        "models/case_base_index.parquet",
+        "models/feature_weights.csv",
+        "test_predictions.csv"
+      ],
+      "data": [
+        [
+          11.778059,
+          0.056037905,
+          0.135143299
+        ],
+        [
+          0.035625,
+          0.026972523,
+          0.010385785
+        ],
+        [
+          0.004115,
+          0.002264807,
+          0.009168775
+        ],
+        [
+          0.445108,
+          0.090993699,
+          0.017841336
+        ]
+      ]
+    },
+    "feature_weights_top": {
+      "columns": [
+        "weight",
+        "group"
+      ],
+      "index": [
+        "P1_B2004_mean_15s",
+        "P1_B2016_mean_15s",
+        "P1_B3004_mean_15s",
+        "P1_B3005_mean_15s",
+        "P1_B4002_mean_15s",
+        "P1_B4005_mean_15s",
+        "P1_B400B_mean_15s",
+        "P1_B4022_mean_15s",
+        "P1_FCV01D_mean_15s",
+        "P1_FCV01Z_mean_15s",
+        "P1_FCV02D_mean_15s",
+        "P1_FCV02Z_mean_15s",
+        "P1_FCV03D_mean_15s",
+        "P1_FCV03Z_mean_15s",
+        "P1_FT01_mean_15s",
+        "P1_FT01Z_mean_15s",
+        "P1_FT02_mean_15s",
+        "P1_FT02Z_mean_15s",
+        "P1_FT03_mean_15s",
+        "P1_FT03Z_mean_15s"
+      ],
+      "data": [
+        [
+          1.0,
+          "mean_short"
+        ],
+        [
+          1.0,
+          "mean_short"
+        ],
+        [
+          1.0,
+          "mean_short"
+        ],
+        [
+          1.0,
+          "mean_short"
+        ],
+        [
+          1.0,
+          "mean_short"
+        ],
+        [
+          1.0,
+          "mean_short"
+        ],
+        [
+          1.0,
+          "mean_short"
+        ],
+        [
+          1.0,
+          "mean_short"
+        ],
+        [
+          1.0,
+          "mean_short"
+        ],
+        [
+          1.0,
+          "mean_short"
+        ],
+        [
+          1.0,
+          "mean_short"
+        ],
+        [
+          1.0,
+          "mean_short"
+        ],
+        [
+          1.0,
+          "mean_short"
+        ],
+        [
+          1.0,
+          "mean_short"
+        ],
+        [
+          1.0,
+          "mean_short"
+        ],
+        [
+          1.0,
+          "mean_short"
+        ],
+        [
+          1.0,
+          "mean_short"
+        ],
+        [
+          1.0,
+          "mean_short"
+        ],
+        [
+          1.0,
+          "mean_short"
+        ],
+        [
+          1.0,
+          "mean_short"
+        ]
+      ]
+    },
+    "stage_times": {
+      "columns": [
+        "seconds",
+        "peak_rss_mb",
+        "share %"
+      ],
+      "index": [
+        "setup",
+        "load shared dataset",
+        "attack list",
+        "split",
+        "feature sets",
+        "folds",
+        "CBR definitions",
+        "CBR search",
+        "reference tuning",
+        "final models",
+        "test results + bootstrap",
+        "per scenario",
+        "retrieve + onset",
+        "revise",
+        "leave-scenario-out",
+        "explanation",
+        "case base + latency",
+        "end-to-end",
+        "end-to-end baselines",
+        "save artefacts"
+      ],
+      "data": [
+        [
+          0.2,
+          298.0,
+          0.0077366446
+        ],
+        [
+          12.4,
+          1499.0,
+          0.4796719663
+        ],
+        [
+          15.6,
+          2237.0,
+          0.6034582801
+        ],
+        [
+          0.3,
+          2237.0,
+          0.0116049669
+        ],
+        [
+          0.6,
+          2237.0,
+          0.0232099339
+        ],
+        [
+          0.2,
+          2237.0,
+          0.0077366446
+        ],
+        [
+          0.1,
+          2237.0,
+          0.0038683223
+        ],
+        [
+          311.6,
+          2237.0,
+          12.0536923136
+        ],
+        [
+          1799.6,
+          2237.0,
+          69.6143282658
+        ],
+        [
+          171.0,
+          2237.0,
+          6.6148311477
+        ],
+        [
+          1.9,
+          2237.0,
+          0.0734981239
+        ],
+        [
+          1.2,
+          2237.0,
+          0.0464198677
+        ],
+        [
+          92.7,
+          2237.0,
+          3.5859347801
+        ],
+        [
+          58.8,
+          2237.0,
+          2.2745735175
+        ],
+        [
+          70.3,
+          2237.0,
+          2.719430583
+        ],
+        [
+          5.9,
+          2237.0,
+          0.2282310162
+        ],
+        [
+          22.4,
+          2237.0,
+          0.8665041971
+        ],
+        [
+          19.7,
+          2237.0,
+          0.7620594948
+        ],
+        [
+          0.2,
+          2237.0,
+          0.0077366446
+        ],
+        [
+          0.4,
+          2237.0,
+          0.0154732892
+        ]
+      ]
+    },
+    "resources": {
+      "columns": [
+        "value"
+      ],
+      "index": [
+        "wall minutes",
+        "CPU minutes (process)",
+        "peak RSS (MB)",
+        "CPU count",
+        "n_jobs"
+      ],
+      "data": [
+        [
+          43.08
+        ],
+        [
+          65.36
+        ],
+        [
+          2237.0
+        ],
+        [
+          2.0
+        ],
+        [
+          2.0
+        ]
+      ]
+    }
+  }
+}

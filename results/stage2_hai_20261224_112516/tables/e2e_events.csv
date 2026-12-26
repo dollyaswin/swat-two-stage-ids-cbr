@@ -1,0 +1,14 @@
+event_id,scenario_id,attack_id,targets,attack type,rows,Stage 1 detected,Stage 1 delay (s),alarmed rows,A: scored rows,A: diagnosed (%),A: Normal (%),A: unknown (%),A: scenario acc (diagnosed),B: scenario in case base,B: component in case base,B: diagnosed (%),B: Normal (%),B: unknown (%),B: component acc (diagnosed),B: stage acc (diagnosed),B: majority diagnosis,B: majority same component
+46,46,A412,P1_B2016;P1_FCV01D;P1_TIT01,combined (2 primitives),157,True,12.0,112,19,68.42105263157895,31.57894736842105,0.0,1.0,False,True,15.178571428571427,81.25,3.571428571428571,0.0,0.29411764705882354,15.0,False
+47,47,A413,P1_LCV01D;P2_AutoSD;P2_SIT01,combined (2 primitives),154,True,6.0,103,2,0.0,0.0,100.0,,False,True,55.33980582524271,0.0,44.66019417475729,0.9122807017543859,1.0,44.0,True
+48,48,A414,P2_VTR02;P3_LCP01D;P3_LIT01,combined (2 primitives),78,True,31.0,47,30,0.0,0.0,100.0,,False,True,100.0,0.0,0.0,0.0,1.0,45.0,False
+49,49,A415,P2_VTR02,setpoint manipulation,78,True,32.0,46,30,0.0,0.0,100.0,,False,False,89.13043478260869,0.0,10.869565217391305,0.0,0.8048780487804879,45.0,False
+50,50,A416,P1_FCV03D;P1_FT03;P1_LIT01,manipulation + sensor spoofing,135,True,25.0,58,0,,,,,False,True,65.51724137931035,10.344827586206897,24.137931034482758,1.0,1.0,24.0,True
+51,51,A417,P1_PP04SP,setpoint manipulation,545,True,539.0,6,6,100.0,0.0,0.0,1.0,False,False,0.0,0.0,100.0,,,,
+52,52,A418,P1_B2016;P1_B3004,combined (2 primitives),343,True,9.0,285,23,100.0,0.0,0.0,1.0,False,True,62.4561403508772,0.0,37.54385964912281,0.29775280898876405,0.9438202247191011,32.0,False
+53,53,A419,P1_B2016;P3_LCP01D,combined (2 primitives),164,True,19.0,96,20,100.0,0.0,0.0,1.0,False,True,47.91666666666667,0.0,52.083333333333336,0.0,0.34782608695652173,17.0,False
+54,54,A420,P1_PCV01D,actuator manipulation,90,True,4.0,86,30,100.0,0.0,0.0,1.0,False,True,46.51162790697674,0.0,53.48837209302325,0.0,1.0,20.0,False
+55,55,A421,P1_PP04;P2_SCO;P2_SIT01,combined (2 primitives),153,True,9.0,35,0,,,,,False,True,34.285714285714285,0.0,65.71428571428571,0.0,1.0,31.0,False
+56,56,A422,P1_B2016;P1_PIT01;P2_AutoSD,combined (2 primitives),166,True,28.0,105,23,100.0,0.0,0.0,1.0,False,True,92.38095238095238,0.0,7.6190476190476195,0.0,1.0,24.0,False
+57,57,A423,P1_B3005;P2_SCO,combined (2 primitives),116,True,6.0,54,12,58.333333333333336,0.0,41.66666666666667,1.0,False,True,40.74074074074074,0.0,59.25925925925925,1.0,1.0,15.0,True
+58,58,A424,P1_FCV03D;P1_PP04,combined (2 primitives),87,True,40.0,34,17,100.0,0.0,0.0,1.0,False,True,35.294117647058826,0.0,64.70588235294117,0.9166666666666666,1.0,24.0,True

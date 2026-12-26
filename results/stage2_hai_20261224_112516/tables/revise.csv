@@ -1,0 +1,3 @@
+model,τ_N,τ_U,attack rows: diagnosis kept (%),attack rows: Normal operation (%),attack rows: unknown (%),correct diagnoses kept (%),wrong diagnoses caught (%),accuracy on kept diagnoses,Normal check rows: Normal operation (%),Normal check rows: Normal or unknown (%),Normal test-period rows: Normal operation (%),Normal test-period rows: Normal or unknown (%)
+CBR-KNN (tuned),1.3562890901790174,0.7760586350149876,46.44670050761421,20.159535895576504,33.393763596809286,52.324146441793495,97.24770642201835,0.9929742388758782,85.49,94.31,7.765,79.675
+Random Forest with Normal class (reference),,0.42000000000000004,20.159535895576504,74.54677302393038,5.293691080493111,79.2022792022792,100.0,1.0,99.88,99.895,12.735,86.835

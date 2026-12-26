@@ -1,0 +1,7 @@
+budget/h,compared with,events isolated: pipeline,events isolated: other,only pipeline,only other,exact p (two-sided)
+1.0,CBR only,4,0,4,0,0.125
+1.0,Single-stage multiclass LightGBM,4,0,4,0,0.125
+2.0,CBR only,4,0,4,0,0.125
+2.0,Single-stage multiclass LightGBM,4,0,4,0,0.125
+5.0,CBR only,4,0,4,0,0.125
+5.0,Single-stage multiclass LightGBM,4,1,3,0,0.25

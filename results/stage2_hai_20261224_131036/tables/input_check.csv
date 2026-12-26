@@ -1,0 +1,15 @@
+item,value
+shared dataset,/content/drive/MyDrive/RSBP/shared_dataset_hai_test_files
+fingerprint,5a5cae5450a9e33f
+parquet checksum ok,True
+fingerprint ok,True
+fingerprint keys,listed
+rows,361200
+features,386
+sensors,86
+Stage 1 run,stage1_hai_20261223_045406
+Stage 1 primary model,LightGBM (tuned)
+Stage 1 threshold,0.4772575474405384
+Stage 1 alarm rule,3-of-5
+Stage 1 feature configuration,base+drift
+hand-off fields filled from the run,none

@@ -1,0 +1,26 @@
+scenario_id,rows,train,gap,test,full gap,attacks,case attacks,test attacks,min distance case-test (s)
+1,854,764,0,90,True,5,"1, 8, 16, 18",54,203597.0
+2,1091,996,0,95,True,5,"2, 5, 14, 26",29,20829.0
+3,719,584,0,135,True,6,"3, 9, 22, 24, 41",50,53560.0
+4,2898,873,0,2025,True,6,"4, 12, 19, 21, 28",34,29374.0
+5,718,173,0,545,True,3,"6, 20",51,175558.0
+6,815,309,0,506,True,4,"7, 31, 36",39,9981.0
+7,336,297,0,39,True,4,"10, 15, 17",35,119818.0
+8,592,426,0,166,True,3,"11, 13",56,252424.0
+9,159,159,0,0,True,1,23,none (case base only),
+10,349,349,0,0,True,1,25,none (case base only),
+11,144,144,0,0,True,1,27,none (case base only),
+12,1371,1028,0,343,True,3,"30, 42",52,60170.0
+13,174,174,0,0,True,1,32,none (case base only),
+14,284,97,0,187,True,2,33,40,34697.0
+15,175,97,0,78,True,2,37,49,69514.0
+16,98,98,0,0,True,1,38,none (case base only),
+17,64,64,0,0,True,1,43,none (case base only),
+18,296,180,0,116,True,2,44,57,76030.0
+19,100,100,0,0,True,1,45,none (case base only),
+20,157,157,0,0,True,1,46,none (case base only),
+21,154,154,0,0,True,1,47,none (case base only),
+22,78,78,0,0,True,1,48,none (case base only),
+23,164,164,0,0,True,1,53,none (case base only),
+24,153,153,0,0,True,1,55,none (case base only),
+25,87,87,0,0,True,1,58,none (case base only),

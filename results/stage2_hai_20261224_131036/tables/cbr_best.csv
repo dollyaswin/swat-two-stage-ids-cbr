@@ -1,0 +1,9 @@
+item,value
+feature_set,no_raw
+weighting,none
+size,100
+k,3
+vote,uniform
+cv_f1_macro,0.16907131208391493
+cv_f1_macro_best_any_size,0.16907131208391493
+one_se,0.008452504553912159

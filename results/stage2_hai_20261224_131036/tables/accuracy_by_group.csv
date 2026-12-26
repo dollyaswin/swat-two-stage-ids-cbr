@@ -1,0 +1,12 @@
+grouping,group,test rows,CBR-KNN (tuned),Random Forest (tuned),Logistic Regression (tuned)
+attack type,actuator manipulation; combined (2 primitives); manipulation + sensor spoofing,2025,0.15209876543209877,0.11160493827160493,0.08839506172839506
+attack type,actuator manipulation; manipulation + sensor spoofing,135,0.4962962962962963,0.6888888888888889,0.8
+attack type,actuator manipulation; manipulation + sensor spoofing; setpoint manipulation,691,0.25180897250361794,0.2460202604920405,0.3675832127351664
+attack type,actuator manipulation; setpoint manipulation,545,0.0,0.0,0.0
+attack type,combined (2 primitives),812,0.06403940886699508,0.07142857142857142,0.0960591133004926
+attack type,manipulation + sensor spoofing; setpoint manipulation,39,0.1282051282051282,0.0,0.0
+attack type,setpoint manipulation,78,0.1282051282051282,0.0,0.0
+stage,P1,1901,0.15149921094160967,0.16885849552866913,0.2283008942661757
+stage,P1;P2,282,0.01773049645390071,0.0,0.02127659574468085
+stage,P2,117,0.1282051282051282,0.0,0.0
+stage,P3,2025,0.15209876543209877,0.11160493827160493,0.08839506172839506

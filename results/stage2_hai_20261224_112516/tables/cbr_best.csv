@@ -1,0 +1,9 @@
+item,value
+feature_set,stage1_primary
+weighting,mi
+size,100
+k,3
+vote,uniform
+cv_f1_macro,1.0
+cv_f1_macro_best_any_size,1.0
+one_se,0.0

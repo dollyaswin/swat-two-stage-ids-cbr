@@ -1,0 +1,7 @@
+item,value
+label level,attack
+split mode,within_scenario
+classes,58
+classes with test rows,58
+classes with a reduced gap,41
+test rows,2758

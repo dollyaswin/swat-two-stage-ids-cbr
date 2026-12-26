@@ -1,0 +1,14 @@
+event_id,events isolated by Pipeline: Stage 1 → CBR (Revise),"events isolated by Pipeline, CBR 'Normal' cancels the alarm","events isolated by Pipeline, updated Normal library (causal window)","events isolated by Pipeline, updated Normal library, CBR 'Normal' cancels the alarm",events isolated by Pipeline without Revise,events isolated by 1) Single-stage multiclass LightGBM,events isolated by 2) CBR only (no Stage 1),events isolated by 3) Stage 1 → Random Forest (tuned),events isolated by 3) Stage 1 → Logistic Regression (tuned),events isolated by 4) Stage 1 → top sensor of its explanation,events isolated by 5) Oracle Stage 1 → CBR (Revise),events isolated by 5) Oracle Stage 1 → CBR without Revise,events isolated by 6) Stage 1 → random scenario,events isolated by 6) Stage 1 → most frequent scenario (34)
+46,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+47,True,True,True,True,True,False,False,False,True,False,True,True,False,False
+48,False,False,False,False,False,False,False,False,False,False,False,False,False,True
+49,False,False,False,False,False,False,False,False,False,False,False,False,False,False
+50,True,True,True,True,True,False,False,False,False,False,True,True,False,False
+51,False,False,False,False,False,False,False,False,False,False,False,False,False,False
+52,False,False,False,False,False,False,False,False,False,False,False,False,False,False
+53,False,False,False,False,False,False,False,False,False,False,False,False,False,True
+54,False,False,False,False,False,False,False,False,False,False,False,False,False,False
+55,False,False,False,False,False,False,False,False,False,False,False,False,False,False
+56,False,False,False,False,False,False,False,False,False,False,False,False,False,False
+57,True,True,True,True,True,False,False,True,False,False,True,True,False,False
+58,True,True,True,True,True,False,False,False,True,False,False,False,False,False

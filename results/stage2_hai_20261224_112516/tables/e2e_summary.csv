@@ -1,0 +1,22 @@
+item,value
+Stage 1: events in test period,13.0
+Stage 1: events detected,13.0
+Stage 1: median delay (s),19.0
+alarmed rows,1189.0
+alarmed attack rows,1067.0
+alarmed Normal rows,122.0
+A: scored rows,212.0
+A: diagnosed (%),65.56603773584906
+A: voted Normal (%),2.8301886792452833
+A: unknown (%),31.60377358490566
+A: scenario acc (diagnosed),1.0
+A: component acc (diagnosed),1.0
+B: case-base scenarios,45.0
+B: test events with a new scenario,13.0
+B: new-scenario events whose component is in the case base,11.0
+B: alarmed attack rows diagnosed (%),56.888472352389876
+B: voted Normal (%),9.090909090909092
+B: unknown (%),34.02061855670103
+B: component acc (diagnosed),0.2899505766062603
+B: stage acc (diagnosed),0.9011532125205931
+"B: new-scenario events, majority diagnosis on same component",0.3333333333333333

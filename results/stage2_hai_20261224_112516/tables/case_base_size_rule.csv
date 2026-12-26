@@ -1,0 +1,5 @@
+size,cases,k,vote,CV F1-macro mean,CV F1-macro std,within 1 SE of best
+100,2194,3,uniform,1.0,0.0,True
+300,3448,3,uniform,1.0,0.0,True
+1000,4354,3,uniform,1.0,0.0,True
+0,4854,3,uniform,1.0,0.0,True

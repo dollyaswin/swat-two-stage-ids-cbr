@@ -1,0 +1,49 @@
+kind,name,caption,file,rows,exploratory
+table,run_info,Run information and library versions,tables/run_info.csv,12.0,False
+table,input_check,Input from Stage 1 (integrity checks and hand-off),tables/input_check.csv,14.0,False
+table,input_split,Rows per Stage 1 split,tables/input_split.csv,3.0,False
+table,class_map,"Attack -> class (label_level = 'loop', 25 classes)",tables/class_map.csv,58.0,False
+table,case_schema,"Case schema per scenario: solution part (targets, stages, attack type) and the rows available",tables/case_schema.csv,25.0,False
+table,data_summary,"Attack rows, scenario check and Normal rows used by Stage 2",tables/data_summary.csv,7.0,False
+table,explain_baseline_source,Explanation baseline per scenario (Normal rows shortly before the attack; global baseline only as fallback),tables/explain_baseline_source.csv,58.0,False
+table,split_per_scenario,"Case base / gap / test rows per class (split_mode 'by_attack', requested gap 120 rows)",tables/split_per_scenario.csv,25.0,False
+table,split_summary,Split summary (a reduced gap lets test windows overlap case rows of the same attack),tables/split_summary.csv,6.0,False
+table,feature_sets,Candidate feature sets (non-constant on the case base),tables/feature_sets.csv,5.0,False
+table,cv_folds,Purged CV folds on the case base (dropped: none),tables/cv_folds.csv,3.0,False
+table,unit_tests,Unit tests on synthetic inputs,tables/unit_tests.csv,1.0,False
+table,cbr_search_stage_a,Stage A: best k / vote per feature set and weighting (case base 300 cases per scenario),tables/cbr_search_stage_a.csv,15.0,False
+table,cbr_search_stage_b,Stage B: case-base size x k x vote for no_raw / none (size 0 = all cases),tables/cbr_search_stage_b.csv,32.0,False
+table,case_base_size_rule,"Case-base size: best 0.1691, 1 SE = 0.0085; rule 'one_se' -> size 100 (2421 attack cases)",tables/case_base_size_rule.csv,4.0,False
+table,cbr_best,Selected CBR configuration (CV),tables/cbr_best.csv,8.0,False
+table,ref_tuning_trials,"Tuning trials of the reference models (same folds, validation cap and objective as the CBR)",tables/ref_tuning_trials.csv,60.0,False
+table,ref_tuning_summary,"CV F1-macro before and after tuning, same folds and objective for every model. 'configurations evaluated' counts every k / vote variant of the CBR; 'distinct models fitted per fold' is the comparable search budget",tables/ref_tuning_summary.csv,4.0,False
+table,test_results,"Test results (4,325 attack rows, 12 scenarios)",tables/test_results.csv,11.0,False
+table,bootstrap_ci,"F1-macro with 95% block-bootstrap CI (150 blocks, B=1000), paired difference to the CBR and non-inferiority test",tables/bootstrap_ci.csv,11.0,False
+table,f1_subsets,"F1-macro on scenario subsets (auto-excluded, no attacked component among the sensors: none); same bootstrap resamples restricted to the subset",tables/f1_subsets.csv,2.0,False
+table,fair_comparison,Fair comparison: each CBR against references with the same tuning status (paired 95% block-bootstrap CI of CBR − reference; CV F1 on the same folds),tables/fair_comparison.csv,6.0,False
+table,per_scenario,Per-scenario results of the CBR (and RF recall for reference),tables/per_scenario.csv,25.0,False
+table,top_confusions,"Largest confusions of the CBR, with component and stage match",tables/top_confusions.csv,15.0,False
+figure,confusion_matrix_cbr,Normalised confusion matrix of the CBR on the test rows,figures/confusion_matrix_cbr.png,,False
+table,accuracy_by_group,Scenario accuracy per attack type and per stage,tables/accuracy_by_group.csv,11.0,False
+table,oof_per_fold,Out-of-fold F1-macro per fold (fixed configuration; fold 0 = start of every attack; scored scenarios only),tables/oof_per_fold.csv,3.0,False
+table,retrieve_onset,Retrieve: precedent hit rate; onset accuracy and time to a stable diagnosis (out-of-fold),tables/retrieve_onset.csv,2.0,False
+table,revise,"Revise: Normal operation / unknown / diagnosis (thresholds = 0.95 quantile on correct out-of-fold diagnoses; 20,000 Normal check rows, 20,000 Normal test-period rows)",tables/revise.csv,2.0,False
+table,revise_tradeoff,Trade-off of the CBR Revise thresholds,tables/revise_tradeoff.csv,5.0,False
+table,revise_unknown_draws,Leave-scenario-out: unknown scenarios caught per draw,tables/revise_unknown_draws.csv,6.0,False
+table,revise_unknown_summary,Leave-scenario-out summary (3 draws x 4 scenarios),tables/revise_unknown_summary.csv,2.0,False
+table,explain_baseline_choice,Explanation baseline chosen on the training rows -> 'local mean + global scale',tables/explain_baseline_choice.csv,3.0,False
+table,explain_attacked_point,Attacked-point hit@k per scenario on test rows (86 sensors; baseline 'local mean + global scale'),tables/explain_attacked_point.csv,12.0,False
+table,explain_attacked_point_summary,"Attacked-point hit@k vs random ranking (test rows, baseline 'local mean + global scale')",tables/explain_attacked_point_summary.csv,8.0,False
+table,explain_examples,Example diagnoses with precedents and deviating sensors,tables/explain_examples.csv,5.0,False
+table,case_base_size,Case-base size vs CV F1-macro and memory,tables/case_base_size.csv,4.0,False
+table,latency,Stage 2 latency (2 threads); HAI delivers 1 row per second,tables/latency.csv,3.0,False
+table,e2e_normal_update,"Normal library: static vs updated from a causal window (1800 s before the first alarm of each run, rows >= 600 s from any alarm, at most 300 rows; τ_N unchanged)",tables/e2e_normal_update.csv,4.0,False
+table,e2e_normal_update_info,"Updated Normal library: windows, sizes and contamination check",tables/e2e_normal_update_info.csv,11.0,False
+table,e2e_events,End-to-end per Stage 1 test event (Stage 1 detection; protocol A and B),tables/e2e_events.csv,13.0,False
+table,e2e_summary,End-to-end summary (Stage 1 → Stage 2),tables/e2e_summary.csv,21.0,False
+table,e2e_false_alarms,Stage 1 false alarms reaching Stage 2: how many the CBR recognises as Normal or unknown,tables/e2e_false_alarms.csv,7.0,False
+table,e2e_compute,Computing: Stage 1 as a filter in front of the CBR,tables/e2e_compute.csv,8.0,False
+table,artefacts,"Artefacts: size, local write time and copy time",tables/artefacts.csv,4.0,False
+table,feature_weights_top,Largest feature weights of the CBR distance (none),tables/feature_weights_top.csv,20.0,False
+table,stage_times,Wall time and peak memory per stage,tables/stage_times.csv,20.0,False
+table,resources,Resource use of the run,tables/resources.csv,5.0,False

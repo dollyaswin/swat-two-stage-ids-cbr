@@ -1,0 +1,14 @@
+compared with,events isolated: pipeline,events isolated: other,only pipeline,only other,exact p (two-sided)
+"Pipeline, CBR 'Normal' cancels the alarm",4,4,0,0,1.0
+"Pipeline, updated Normal library (causal window)",4,4,0,0,1.0
+"Pipeline, updated Normal library, CBR 'Normal' cancels the alarm",4,4,0,0,1.0
+Pipeline without Revise,4,4,0,0,1.0
+1) Single-stage multiclass LightGBM,4,0,4,0,0.125
+2) CBR only (no Stage 1),4,0,4,0,0.125
+3) Stage 1 → Random Forest (tuned),4,1,3,0,0.25
+3) Stage 1 → Logistic Regression (tuned),4,3,2,1,1.0
+4) Stage 1 → top sensor of its explanation,4,0,4,0,0.125
+5) Oracle Stage 1 → CBR (Revise),4,3,1,0,1.0
+5) Oracle Stage 1 → CBR without Revise,4,3,1,0,1.0
+6) Stage 1 → random scenario,4,0,4,0,0.125
+6) Stage 1 → most frequent scenario (34),4,2,4,2,0.6875
