@@ -1,0 +1,3 @@
+dataset,scenarios,CBR better,RF better,ties,median CBR - RF,Wilcoxon p (two-sided),sign test p (exact)
+HAI 22.04 (run A),17,2,9,6,-0.06878306878306883,0.05046060861109359,0.0654296875
+SWaT,32,13,12,7,0.0,0.7878671253468144,1.0

@@ -1,0 +1,3 @@
+Normal rows,rows,start,end,judged Normal operation (%),median d_norm (to nearest Normal case),median d_same (to voted scenario),median r_normal
+check rows (train period),20000,2021-07-10 00:00:07,2021-07-16 03:45:58,85.49,59.00957329810927,117.65621932380157,1.9796208077879065
+test-period rows,20000,2021-07-16 03:56:03,2021-07-17 00:00:00,7.765,121.10854439481079,117.99698554896447,0.9853728896489399

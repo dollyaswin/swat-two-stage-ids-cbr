@@ -1,0 +1,14 @@
+item,value
+features,256
+features giving 50% of the excess distance,18
+share of excess from the top-10% MI-weight features (%),34.30553631514719
+share of MI weight held by the top-10% features (%),23.075711668823768
+"Spearman(MI weight, |standardised mean shift|)",0.41425270237237355
+p,5.3930908389713036e-12
+"Spearman(MI weight, excess distance)",0.6417126605722504
+p ,4.1638774758194465e-31
+features with |standardised mean shift| > 1,13
+features with KS > 0.5,12
+largest single-feature share of the excess (%),4.905500451217245
+feature with the largest share,P2_VIBTR03_mean_15s
+largest single-feature share of the test-period distance (%),2.695756229842452

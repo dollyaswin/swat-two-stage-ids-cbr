@@ -1,0 +1,3 @@
+max_iter,chosen C,OOF threshold,OOF event recall,OOF false alarms/h,LR stays primary,final model n_iter_,final model converged,test events detected,test events,test false alarms/h,test median delay (s)
+1000,1.0,14.866458134371442,0.3333333333333333,0.2493269039312273,True,622,True,2,9,0.04248339017453592,193.0
+5000,1.0,14.866458134371442,0.3333333333333333,0.2493269039312273,True,622,True,2,9,0.04248339017453592,193.0
