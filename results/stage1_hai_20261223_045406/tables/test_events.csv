@@ -1,0 +1,14 @@
+event_id,scenario_id,attack_id,targets,attack_type,primitive_kind,duration_class,start,duration_s,xgb_tuned detected,lgb_tuned detected,xgb_default detected,lgb_default detected,xgb_hybrid detected,lgb_hybrid detected,lr detected,if detected,lgb_tuned delay_s,lgb_tuned max score
+46,46,A412,P1_FCV01D;P1_TIT01;P1_B2016,combined (2 primitives),two primitives,normal,2021-07-16 04:02:15,157.0,True,True,False,True,True,True,False,False,12.0,0.9755704417576172
+47,47,A413,P1_LCV01D;P2_AutoSD;P2_SIT01,combined (2 primitives),two primitives,normal,2021-07-16 04:59:13,154.0,True,True,True,True,True,True,False,False,6.0,0.9972316824162917
+48,48,A414,P2_VTR02;P3_LCP01D;P3_LIT01,combined (2 primitives),two primitives,normal,2021-07-16 07:20:12,78.0,True,True,True,True,True,True,True,False,31.0,0.9968645804779448
+49,49,A415,P2_VTR02,setpoint manipulation,single,normal,2021-07-16 09:17:12,78.0,True,True,False,True,True,True,True,False,32.0,0.9930354196640419
+50,50,A416,P1_FCV03D;P1_FT03;P1_LIT01,manipulation + sensor spoofing,single,normal,2021-07-16 10:39:50,135.0,True,True,True,True,True,True,False,False,25.0,0.9708987563016462
+51,51,A417,P1_PP04SP,setpoint manipulation,single,LT,2021-07-16 11:22:33,545.0,False,True,False,True,False,False,False,False,539.0,0.6463749744526182
+52,52,A418,P1_B2016;P1_B3004,combined (2 primitives),two primitives,normal,2021-07-16 13:23:10,343.0,True,True,True,True,True,True,False,True,9.0,0.9994864279397125
+53,53,A419,P1_B2016;P3_LCP01D,combined (2 primitives),two primitives,normal,2021-07-16 14:59:07,164.0,True,True,True,True,True,True,False,False,19.0,0.9907839301452948
+54,54,A420,P1_PCV01D,actuator manipulation,single,ST,2021-07-16 15:57:03,90.0,True,True,True,True,True,True,False,False,4.0,0.99524847482737
+55,55,A421,P2_SCO;P2_SIT01;P1_PP04,combined (2 primitives),two primitives,normal,2021-07-16 17:34:08,153.0,True,True,True,True,True,True,False,False,9.0,0.9289937592430495
+56,56,A422,P1_B2016;P1_PIT01;P2_AutoSD,combined (2 primitives),two primitives,normal,2021-07-16 20:08:07,166.0,True,True,True,True,True,True,False,False,28.0,0.9926603709692843
+57,57,A423,P1_B3005;P2_SCO,combined (2 primitives),two primitives,normal,2021-07-16 22:17:17,116.0,True,True,True,True,True,True,False,False,6.0,0.9974813337358552
+58,58,A424,P1_FCV03D;P1_PP04,combined (2 primitives),two primitives,normal,2021-07-16 23:05:16,87.0,True,True,True,True,True,True,False,False,40.0,0.9934914859073549

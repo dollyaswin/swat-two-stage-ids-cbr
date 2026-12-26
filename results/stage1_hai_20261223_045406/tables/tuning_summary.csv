@@ -1,0 +1,3 @@
+model,trials,pruned,CV PR-AUC trial 0 (defaults),best CV PR-AUC,best trial,best n_features
+xgb,30,9,0.20710000930282685,0.3050335907326048,26,317
+lgb,30,23,0.3093888252839327,0.3093888252839327,0,332

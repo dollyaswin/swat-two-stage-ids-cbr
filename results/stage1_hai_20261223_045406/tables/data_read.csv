@@ -1,0 +1,5 @@
+file,path,source,size (MB),separator,time column in file,label column in file,columns
+test1,test1.csv,local,50.5,",",timestamp,Attack,88
+test2,test2.csv,local,46.6,",",timestamp,Attack,88
+test3,test3.csv,local,35.1,",",timestamp,Attack,88
+test4,test4.csv,local,72.9,",",timestamp,Attack,88

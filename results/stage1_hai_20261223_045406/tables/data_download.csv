@@ -1,0 +1,11 @@
+file,action,size (MB),header ok,check
+test1,"already present, skipped",50.5,True,no pointer to compare
+test2,"already present, skipped",46.6,True,no pointer to compare
+test3,"already present, skipped",35.1,True,no pointer to compare
+test4,"already present, skipped",72.9,True,no pointer to compare
+train1,"already present, skipped",53.2,True,no pointer to compare
+train2,"already present, skipped",114.2,True,no pointer to compare
+train3,"already present, skipped",70.0,True,no pointer to compare
+train4,"already present, skipped",47.9,True,no pointer to compare
+train5,"already present, skipped",131.8,True,no pointer to compare
+train6,"already present, skipped",143.4,True,no pointer to compare

@@ -1,0 +1,9 @@
+item,value
+best gradient-boosting candidate,LightGBM (tuned)
+OOF event recall (best boosting),0.4594594594594595
+best candidate overall,LightGBM (tuned)
+OOF event recall (best overall),0.4594594594594595
+difference,0.0
+preference margin δ,0.05
+primary model,LightGBM (tuned)
+reason,boosting kept (difference <= δ)

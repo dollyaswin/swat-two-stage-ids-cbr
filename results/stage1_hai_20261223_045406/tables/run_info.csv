@@ -1,0 +1,19 @@
+item,value
+run,20261223_045406
+output folder,/content/drive/MyDrive/RSBP/stage1_hai_20261223_045406
+data folder,/content/drive/MyDrive/RSBP/dataset/hai-22.04
+attack list,/content/drive/MyDrive/RSBP/dataset/hai-22.04/hai_22.04_attack_list.csv
+data source,test_files
+random_state,42
+n_jobs,2
+python,3.13.18
+platform,Linux-6.6.159+-x86_64-with-glibc2.39
+numpy,2.4.6
+pandas,2.2.3
+scikit-learn,1.6.1
+xgboost,3.4.1
+lightgbm,4.6.0
+optuna,5.1.0
+shap,0.54.1
+xgboost device,cpu
+gpu,none
